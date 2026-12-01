@@ -52,8 +52,9 @@ class TransportTests(unittest.TestCase):
             path = Path(tmp) / "fixture.pt"
             torch.save(dict(clip_id=CLIP_ID, head_state_dict=weights, thresholds=thresholds,
                             val_agreement={}), path)
-            head, recovered = load_attribute_head(path, 512, "cpu")
+            head, recovered, agreement = load_attribute_head(path, 512, "cpu")
         self.assertEqual(recovered, thresholds)
+        self.assertEqual(agreement, {})
         self.assertEqual(head(torch.ones(512)).tolist(), [0., 1., 2., 3.])
         self.assertFalse(head.training)
         self.assertFalse(any(p.requires_grad for p in head.parameters()))

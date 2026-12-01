@@ -53,6 +53,9 @@ In the Kaggle Notebook (configured with a **Tesla T4 GPU** accelerator), two rea
   - Full held-out test run: **`120 requests × 2 = 240 PNG images`** saved under `outputs/baseline/test/no_refinement/` and `outputs/baseline/test/refinement/`, along with per-sample runtime and configuration metadata in `outputs/baseline/test/results.jsonl` (~`12.5 minutes` total on a single T4 GPU).
 
 ### Step 5: Automatic Evaluation (Section 6.1) & Figure Generation (`scripts/evaluate_and_plot_baseline.py`)
+
+The steps below describe how the original evaluator was built. The integrated script loads the recovered checkpoint and local models. See the [offline evaluator setup](../docs/transport_experiments.md#offline-evaluator-assets).
+
 1. **Attribute Correctness Evaluator (Frozen CLIP Linear Probe):**
    - Extracts `CLIP ViT-B/32` visual embeddings on the official CelebA **Training split (`partition = 0`)** to train binary classifiers for `Blond_Hair`, `Smiling`, `Eyeglasses`, and `Mustache`.
    - Verifies source-label agreement on the **80 Validation requests (`partition = 1`)** and fixes decision thresholds $\theta$:

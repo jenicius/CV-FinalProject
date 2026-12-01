@@ -7,11 +7,12 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from controller_data import (
-    ACTIONS, CONDITIONS, IMAGE_SIZE, REQUEST_FIELDS, SEED, atomic_write, edit_config,
-    identifier, read_jsonl, resolve_source, write_jsonl,
-)
 from path_config import DEFAULT_PATHS_CONFIG, validate_sd_turbo_paths
+from transport_common import (
+    ACTIONS, CONDITIONS, IMAGE_SIZE, SEED, candidate_key, edit_config,
+    identifier, read_json, resolve_source, write_json,
+)
+from transport_inference import attempt, candidate_records, load_pipeline, recover_journal
 
 
 def add_run_arguments(parser, *, manifest_required=False):
@@ -29,79 +30,7 @@ def add_run_arguments(parser, *, manifest_required=False):
 def result_key(row):
     if row["mode"] == "adaptive":
         return row["sample_id"], row["refinement_condition"]
-    return row["sample_id"], row["lambda"], row["tau"], row["refinement_condition"], row["seed"]
-
-
-def recover_journal(path):
-    if not path.is_file():
-        return {}
-    with path.open("rb+") as stream:
-        while True:
-            offset = stream.tell()
-            line = stream.readline()
-            if not line:
-                break
-            if not line.endswith(b"\n"):
-                stream.truncate(offset)
-                break
-    return {result_key(row): row for row in read_jsonl(path)}
-
-
-def load_pipeline(components, device):
-    import torch
-    from run_baseline_celeba import ChordEditPipeline
-
-    torch.backends.cudnn.benchmark = False
-    torch.backends.cudnn.deterministic = True
-    torch.backends.cudnn.allow_tf32 = False
-    torch.backends.cuda.matmul.allow_tf32 = False
-    return ChordEditPipeline.from_local_weights(
-        component_paths=components, device=device, torch_dtype=torch.float32,
-        image_size=IMAGE_SIZE, use_center_crop=True, compute_dtype=torch.float32,
-        use_attention_mask=False, use_safety_checker=False,
-    )
-
-
-def edit_image(pipeline, image, row, output_path, synchronize):
-    from run_baseline_celeba import reset_all_seeds
-
-    reset_all_seeds(SEED)
-    synchronize()
-    started = time.perf_counter()
-    try:
-        output = pipeline(
-            image=image, source_prompt=row["source_prompt"], target_prompt=row["target_prompt"],
-            edit_config=row["edit_config"], seed=SEED, output_type="pil",
-        )
-    finally:
-        synchronize()
-        row["runtime_sec"] = time.perf_counter() - started
-    atomic_write(output_path, lambda stream: output.images[0].save(stream, format="PNG"), binary=True)
-
-
-def edit_records(item, source, root, run, environment, prediction=None):
-    request = {field: item[field] for field in REQUEST_FIELDS}
-    if run["mode"] == "grid":
-        actions = ACTIONS
-    else:
-        index = prediction["predicted_action"]
-        action = ACTIONS[index] if index is not None else (None, None)
-        actions = (action,)
-    for lam, tau in actions:
-        folder = Path(f"lambda-{lam}_tau-{tau}") if run["mode"] == "grid" else Path()
-        for condition, cleanup in CONDITIONS.items():
-            relative = folder / condition / f"{item['sample_id']}.png"
-            config = edit_config(lam, tau, cleanup) if lam is not None else None
-            yield {
-                **request, **(prediction or {}),
-                "lambda": lam, "tau": tau, "t_start": config["t_start"] if config else None,
-                "t_delta": 0.15, "t_end": 0.30, "edit_config": config,
-                "refinement_condition": condition, "cleanup": cleanup, "seed": SEED,
-                "source_image_path": str(source), "output_image_path": str(root / relative),
-                "output_relative_path": relative.as_posix(), "image_size": IMAGE_SIZE,
-                "mode": run["mode"], "manifest_id": run["manifest_id"], "environment": environment,
-                "runtime_sec": None, "status": "failure", "error_message": None,
-            }
+    return candidate_key(row)
 
 
 def run_edits(args, paths, manifest, *, predictor_factory=None, checkpoint=None):
@@ -132,17 +61,21 @@ def run_edits(args, paths, manifest, *, predictor_factory=None, checkpoint=None)
         "seed": SEED, "image_size": IMAGE_SIZE, "sd_turbo_dir": str(paths.sd_turbo_dir.resolve()),
         "controller_checkpoint_sha256": checkpoint["controller_checkpoint_sha256"] if checkpoint else None,
     }
+    records_config = {
+        **run, "environment": environment,
+        "configuration_id": run["controller_checkpoint_sha256"] or identifier(run["actions"]),
+    }
     root.mkdir(parents=True, exist_ok=True)
     with FileLock(str(root / ".generation.lock"), timeout=0):
         info = root / "run.json"
         if info.is_file():
-            if json.loads(info.read_text(encoding="utf-8")) != run:
+            if read_json(info) != run:
                 raise ValueError(f"Run settings differ in {root}. Choose another --output-dir.")
         else:
-            atomic_write(info, lambda stream: json.dump(run, stream, indent=2))
+            write_json(info, run)
         journal = root / "attempts.jsonl"
         snapshot = root / "results.jsonl"
-        latest = recover_journal(journal)
+        latest = recover_journal(journal, result_key)
         by_sample = {}
         for key, row in latest.items():
             by_sample.setdefault(row["sample_id"], {})[key] = row
@@ -189,7 +122,13 @@ def run_edits(args, paths, manifest, *, predictor_factory=None, checkpoint=None)
                                 synchronize()
                                 prediction["controller_overhead_sec"] = time.perf_counter() - started
 
-                for row in edit_records(item, source, root, run, environment, prediction):
+                pairs = ACTIONS
+                if prediction is not None:
+                    index = prediction["predicted_action"]
+                    pairs = [ACTIONS[index] if index is not None else (None, None)]
+                for row in candidate_records(item, pairs, root, source, records_config):
+                    if prediction is not None:
+                        row.update(prediction)
                     if already_saved(row):
                         skipped += 1
                         continue
@@ -205,7 +144,7 @@ def run_edits(args, paths, manifest, *, predictor_factory=None, checkpoint=None)
                         if pipeline is None:
                             pipeline = load_pipeline(components, device)
                         try:
-                            edit_image(pipeline, image, row, output, synchronize)
+                            attempt(pipeline, row, image, output, device)
                             row["status"] = "success"
                         except Exception as exc:
                             row["error_message"] = f"{type(exc).__name__}: {exc}"
@@ -224,8 +163,9 @@ def run_edits(args, paths, manifest, *, predictor_factory=None, checkpoint=None)
                     latest[result_key(row)] = row
                 print(f"{sid}: saved={saved}, skipped={skipped}, failed={failed}", flush=True)
         rows = (
-            {**row, "output_image_path": str(root / row["output_relative_path"])}
+            {"configuration_id": records_config["configuration_id"], **row,
+             "output_image_path": str(root / row["output_relative_path"])}
             for row in latest.values()
         )
-        write_jsonl(snapshot, rows)
+        write_json(snapshot, rows, lines=True)
         print(f"Saved {saved}, skipped {skipped}, failed {failed}. Results at {snapshot}")

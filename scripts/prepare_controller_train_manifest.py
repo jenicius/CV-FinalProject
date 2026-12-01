@@ -4,9 +4,10 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from controller_data import SEED, validate_balanced_split, write_jsonl
+from controller_data import validate_balanced_split
 from path_config import DEFAULT_PATHS_CONFIG, load_project_paths, validate_celeba_paths
 from prepare_celeba_manifests import build_split_manifest, parse_attributes_file, parse_partition_file
+from transport_common import SEED, write_json
 
 
 def select_training_requests(celeba):
@@ -36,7 +37,7 @@ def main():
     validate_celeba_paths(paths)
     destination = paths.output_dir / "manifests" / "controller_train.jsonl"
     rows = select_training_requests(paths.celeba)
-    write_jsonl(destination, rows)
+    write_json(destination, rows, lines=True)
     print(f"Wrote {len(rows)} training requests to {destination}")
 
 

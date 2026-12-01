@@ -9,8 +9,8 @@ from pathlib import Path
 
 from path_config import DEFAULT_PATHS_CONFIG, load_project_paths, validate_sd_turbo_paths
 from transport_common import (
-    CONDITIONS, REQUEST_FIELDS, SEED, candidate_key, edit_config, identifier,
-    manifest_rows, read_json, read_rows, write_json,
+    CONDITIONS, IMAGE_SIZE, REQUEST_FIELDS, SEED, T_DELTA, T_END,
+    candidate_key, edit_config, identifier, manifest_rows, read_json, read_rows, resolve_source, write_json,
 )
 
 
@@ -25,7 +25,7 @@ def inference_arguments(parser, default_manifest=None):
     parser.set_defaults(overwrite=False)
 
 
-def recover_journal(path):
+def recover_journal(path, key=candidate_key):
     """A killed append can leave an unterminated final line. Earlier errors are fatal."""
     if not path.exists():
         return {}
@@ -38,7 +38,7 @@ def recover_journal(path):
             if not line.endswith(b"\n"):
                 stream.truncate(offset)
                 break
-    return {candidate_key(row): row for row in read_rows(path)}
+    return {key(row): row for row in read_rows(path)}
 
 
 def attempt(pipeline, row, image, out, device):
@@ -73,12 +73,12 @@ def candidate_records(item, pairs, root, source, experiment):
         folder = Path(f"lambda-{lam}_tau-{tau}") if experiment["mode"] == "grid" else Path()
         for condition, cleanup in CONDITIONS.items():
             relative = folder / condition / (item["sample_id"] + ".png")
-            cfg = edit_config(lam, tau, cleanup)
+            cfg = edit_config(lam, tau, cleanup) if lam is not None else None
             yield {
-                **request, "lambda": lam, "tau": tau, "t_start": cfg["t_start"],
-                "t_delta": cfg["t_delta"], "t_end": cfg["t_end"], "edit_config": cfg,
+                **request, "lambda": lam, "tau": tau, "t_start": cfg["t_start"] if cfg else None,
+                "t_delta": T_DELTA, "t_end": T_END, "edit_config": cfg,
                 "refinement_condition": condition, "cleanup": cleanup, "seed": SEED,
-                "image_size": 512, "source_image_path": str(source), "output_image_path": str(root / relative),
+                "image_size": IMAGE_SIZE, "source_image_path": str(source), "output_image_path": str(root / relative),
                 "output_relative_path": relative.as_posix(), "environment": experiment["environment"],
                 "manifest_id": experiment["manifest_id"], "mode": experiment["mode"],
                 "configuration_id": experiment["configuration_id"], "runtime_sec": None,
@@ -96,7 +96,7 @@ def load_pipeline(components, device):
     torch.backends.cuda.matmul.allow_tf32 = False
     return ChordEditPipeline.from_local_weights(
         component_paths=components, device=device, torch_dtype=torch.float32,
-        compute_dtype=torch.float32, image_size=512, use_center_crop=True,
+        compute_dtype=torch.float32, image_size=IMAGE_SIZE, use_center_crop=True,
         use_attention_mask=False, use_safety_checker=False,
     )
 
@@ -123,7 +123,7 @@ def run(args, mode, pairs_for, configuration_id):
     environment = collect_environment_metadata(paths.sd_turbo_dir.resolve(), device)
     experiment = dict(manifest_id=manifest_id, configuration_id=configuration_id, mode=mode,
                       images_dir=str(paths.celeba.images_dir.resolve()), environment=environment,
-                      seed=SEED, image_size=512)
+                      seed=SEED, image_size=IMAGE_SIZE)
     root.mkdir(parents=True, exist_ok=True)
     with FileLock(str(root / ".generation.lock"), timeout=0):
         info = root / "run.json"
@@ -138,10 +138,7 @@ def run(args, mode, pairs_for, configuration_id):
         with journal.open("a", encoding="utf-8") as log:
             for item, pairs in schedule:
                 sid = item["sample_id"]
-                source = paths.celeba.images_dir / item["filename"]
-                if item.get("image_path") and Path(item["image_path"]).is_file():
-                    source = Path(item["image_path"])
-                source = source.resolve()
+                source = resolve_source(paths, item)
                 image = None
                 for row in candidate_records(item, pairs, root, source, experiment):
                     out = Path(row["output_image_path"])

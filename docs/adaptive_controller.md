@@ -1,5 +1,7 @@
 # Adaptive ChordEdit transport controller
 
+See the [integrated transport workflow](transport_experiments.md) for shared configuration, offline evaluator assets, and the comparison sequence.
+
 The controller maps a source portrait and an edit direction to one transport action. Frozen CLIP ViT-B/32 projected image features (512 values) are L2-normalized and concatenated with an eight-way one-hot direction. A two-layer MLP with 128 units per layer, ReLU and 0.1 dropout produces six logits. Inference takes the first maximum in action order and uses that action for both refinement conditions.
 
 The zero-based action order is `(0.5, 0.65), (0.5, 0.75), (0.7, 0.65), (0.7, 0.75), (1.0, 0.65), (1.0, 0.75)`, with each pair giving `(lambda, tau)`. The direction order is black-to-blond, brown-to-blond, smile add/remove, eyeglasses add/remove, mustache add/remove.
@@ -28,9 +30,9 @@ The smoke run produces 12 records and the full run produces 4,800. Candidate gen
 
 Keep `run.json`, `attempts.jsonl` and the image tree together on writable storage between sessions. If restoring from a Kaggle input mount, copy the run directory to writable storage and use `--output-dir` to point at it. Resume skips recorded successes with an existing PNG and retries failures or missing images. Keep the same source and SD-Turbo mount paths when resuming. `--overwrite` regenerates the selected slice and retains the attempt history. The run writes the latest attempt for each candidate to `results.jsonl`. Each attempt contains the parameter values, seed, elapsed pipeline time, status, error and execution environment. Output paths also have a relative representation for portability.
 
-## 3. Score with the shared evaluator after branch integration
+## 3. Score with the shared evaluator
 
-This branch can generate candidates independently. After integration, use `scripts/generate_transport_candidates.py` from fixed tuning to generate the 960 outputs for the committed validation manifest. Reuse that run if it has already completed. Use the original recovered CelebA classifier checkpoint, its local CLIP snapshot and the `buffalo_l` assets for both splits.
+Candidate generation requires CelebA and SD-Turbo. Use `scripts/generate_transport_candidates.py` to generate the 960 outputs for the committed validation manifest. Reuse that run if it has already completed. Use the original recovered CelebA classifier checkpoint, its local CLIP snapshot and the `buffalo_l` assets for both splits.
 
 ```bash
 VALIDATION_RUN="$OUT/transport/grid/validation"

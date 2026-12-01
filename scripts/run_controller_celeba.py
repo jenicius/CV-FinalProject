@@ -4,9 +4,9 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from controller_data import file_digest, load_requests
 from controller_inference import add_run_arguments, run_edits
 from path_config import load_project_paths
+from transport_common import file_digest, manifest_rows
 
 
 def main():
@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--checkpoint", type=Path, required=True, help="Trained controller.pt")
     parser.add_argument("--clip-dir", type=Path, required=True, help="The local CLIP snapshot used in training")
     args = parser.parse_args()
-    requests = load_requests(args.manifest)
+    requests = manifest_rows(args.manifest, single_split=False)
     path = args.checkpoint.resolve()
     checkpoint = {
         "controller_checkpoint": str(path),

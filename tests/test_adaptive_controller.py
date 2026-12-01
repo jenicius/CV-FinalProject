@@ -13,12 +13,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import controller_inference
 import train_transport_controller
-from controller_data import (
-    ACTIONS, CONDITIONS, DIRECTIONS, OBJECTIVE, REQUEST_FIELDS, identifier, load_utilities, read_jsonl, write_jsonl,
-)
+from controller_data import load_utilities
 from path_config import CelebAPaths
 from prepare_celeba_manifests import PROMPTS, REQUIRED_ATTRIBUTES
 from prepare_controller_train_manifest import select_training_requests
+from transport_common import (
+    ACTIONS, CONDITIONS, DIRECTIONS, OBJECTIVE, REQUEST_FIELDS, identifier, read_rows, write_json,
+)
 
 HAS_RUNTIME = all(importlib.util.find_spec(module) for module in ("torch", "PIL", "filelock"))
 
@@ -67,12 +68,12 @@ class DataTests(unittest.TestCase):
                  "utility": (i / 4 - 2) / 2, "condition_utilities": {"no_refinement": -2, "refinement": i / 4}}
                 for i, (lam, tau) in enumerate(ACTIONS)
             ]
-            write_jsonl(path, reversed(rows))
+            write_json(path, reversed(rows), lines=True)
             utilities, evaluator = load_utilities(path, requests)
             self.assertEqual(utilities, [[row["utility"] for row in rows]])
             self.assertEqual(evaluator["checkpoint_sha256"], "hash")
-            write_jsonl(path, rows[:-1])
-            with self.assertRaisesRegex(ValueError, "missing 1 paired utilities"):
+            write_json(path, rows[:-1], lines=True)
+            with self.assertRaisesRegex(ValueError, "Missing 1 paired utilities"):
                 load_utilities(path, requests)
 
 
@@ -123,7 +124,7 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(predictor.call_count, 1)
             self.assertEqual(pipeline.call_count, 5)
             self.assertEqual([call.args for call in baseline.reset_all_seeds.call_args_list], [(42,)] * 5)
-            rows = list(read_jsonl(args.output_dir / "results.jsonl"))
+            rows = list(read_rows(args.output_dir / "results.jsonl"))
             self.assertEqual(len(rows), 2)
             self.assertEqual({row["refinement_condition"]: row["cleanup"] for row in rows}, CONDITIONS)
             self.assertEqual({(row["lambda"], row["tau"]) for row in rows}, {ACTIONS[3]})
@@ -151,13 +152,13 @@ class RuntimeTests(unittest.TestCase):
                 patch.object(controller_inference, "load_pipeline", return_value=pipeline) as load,
             ):
                 controller_inference.run_edits(args, paths, [request(source)])
-                first = list(read_jsonl(args.output_dir / "results.jsonl"))
+                first = list(read_rows(args.output_dir / "results.jsonl"))
                 self.assertEqual(first[0]["status"], "failure")
                 controller_inference.run_edits(args, paths, [request(source)])
                 controller_inference.run_edits(args, paths, [request(source)])
             self.assertEqual(load.call_count, 2)
             self.assertEqual(pipeline.call_count, 13)
-            rows = list(read_jsonl(args.output_dir / "results.jsonl"))
+            rows = list(read_rows(args.output_dir / "results.jsonl"))
             self.assertEqual(len(rows), 12)
             self.assertEqual(
                 {(row["lambda"], row["tau"], row["refinement_condition"]) for row in rows},

@@ -8,10 +8,10 @@ from functools import lru_cache
 from pathlib import Path
 
 from transport_common import (
-    CONDITIONS, OBJECTIVE, REQUEST_FIELDS, candidate_key, direction_name,
-    quality, read_rows, write_json,
+    CONDITIONS, GENERATION_FAILURE, OBJECTIVE, REQUEST_FIELDS, candidate_key, direction_name,
+    quality, read_rows, target_for, utility_record, write_json,
 )
-from transport_evaluator import FrozenEvaluator
+from transport_evaluator import FrozenEvaluator, center_crop_512
 
 
 def candidate_groups(records):
@@ -39,15 +39,12 @@ def candidate_groups(records):
 
 
 def rgb(path, crop_source=False):
-    from PIL import Image, ImageOps
+    from PIL import Image
 
-    with Image.open(path) as raw:
-        image = raw.convert("RGB")
     if crop_source:
-        side = min(image.size)
-        resample = Image.Resampling.LANCZOS
-        image = ImageOps.fit(image, (side, side), method=resample).resize((512, 512), resample)
-    return image
+        return center_crop_512(path)
+    with Image.open(path) as raw:
+        return raw.convert("RGB")
 
 
 def score(groups, evaluator, records_dir, images_dir=None):
@@ -60,15 +57,14 @@ def score(groups, evaluator, records_dir, images_dir=None):
         by_condition = {}
         for condition in CONDITIONS:
             row = pair[condition]
-            target = "Blond_Hair" if row["attribute"] == "Hair_Color" else row["attribute"]
-            present = row["direction"] != "remove"
+            target, present = target_for(row)
             threshold = evaluator.thresholds[target]
             measured = dict(row, objective=OBJECTIVE, evaluator_id=evaluator.id,
                             checkpoint_sha256=evaluator.assets["head_sha256"], target_attribute=target,
                             target_state=1 if present else -1, probability=None, threshold=threshold,
                             attribute_success=None, signed_margin=None, arcface_cosine_sim=None,
                             source_face_detected=None, output_face_detected=None, face_detection_failure=None,
-                            generation_failure=row["status"] == "failure", utility=-2.)
+                            generation_failure=row["status"] == "failure", utility=GENERATION_FAILURE)
             if row["status"] == "success":
                 # A relative path travels with its log when outputs are re-mounted.
                 output = records_dir / row.get("output_relative_path", row["output_image_path"])
@@ -85,11 +81,7 @@ def score(groups, evaluator, records_dir, images_dir=None):
                                 utility=utility)
             measurements.append(measured)
             by_condition[condition] = measured["utility"]
-        summary = {k: row[k] for k in (*REQUEST_FIELDS, "lambda", "tau", "seed")}
-        summary.update(manifest_id=row.get("manifest_id"), evaluator_id=evaluator.id,
-                       checkpoint_sha256=evaluator.assets["head_sha256"], objective=OBJECTIVE,
-                       condition_utilities=by_condition, utility=sum(by_condition.values()) / 2)
-        utilities.append(summary)
+        utilities.append(utility_record(pair["no_refinement"], by_condition, evaluator))
     return measurements, utilities
 
 

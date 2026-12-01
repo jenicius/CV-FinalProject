@@ -6,12 +6,10 @@ import math
 import os
 from pathlib import Path
 
-from controller_data import (
-    SEED, VALIDATION_MANIFEST, atomic_write, file_digest, identifier, load_requests, load_utilities,
-    validate_balanced_split,
-)
+from controller_data import load_utilities, validate_balanced_split
 from path_config import DEFAULT_PATHS_CONFIG, load_project_paths
 from prepare_celeba_manifests import parse_partition_file
+from transport_common import SEED, VALIDATION, atomic_write, file_digest, identifier, manifest_rows
 
 HYPERPARAMETERS = {
     "temperature": 0.25, "optimizer": "AdamW", "learning_rate": 1e-3, "weight_decay": 1e-4,
@@ -87,8 +85,8 @@ def main():
 
     paths = load_project_paths(args.paths_config)
     train_manifest = args.train_manifest or paths.output_dir / "manifests" / "controller_train.jsonl"
-    train_requests = load_requests(train_manifest)
-    validation_requests = load_requests(VALIDATION_MANIFEST)
+    train_requests = manifest_rows(train_manifest)
+    validation_requests = manifest_rows(VALIDATION)
     partitions = parse_partition_file(paths.celeba.partition_file)
     validate_balanced_split(train_requests, partitions, "train", 0, 50)
     validate_balanced_split(validation_requests, partitions, "validation", 1, 10)
@@ -129,7 +127,7 @@ def main():
         **model_spec(), "clip": spec, "seed": SEED, "hyperparameters": HYPERPARAMETERS, "environment": environment,
         "evaluator": evaluator,
         "training_manifest": {"path": str(train_manifest), "id": identifier(train_requests)},
-        "validation_manifest": {"path": str(VALIDATION_MANIFEST), "id": identifier(validation_requests)},
+        "validation_manifest": {"path": str(VALIDATION), "id": identifier(validation_requests)},
         "training_utilities_sha256": file_digest(args.train_utilities),
         "validation_utilities_sha256": file_digest(args.validation_utilities),
     }

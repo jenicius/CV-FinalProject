@@ -1,6 +1,6 @@
 # Fixed-parameter ChordEdit transport tuning
 
-Run the commands below from the repository root on `exp/tuned-transport`. They use the 80 requests in the committed `manifests/validation.jsonl`. Each request gets six actions and two refinement conditions, producing 960 candidate records and 480 paired utilities. The original default is included at λ = 1.0, τ = 0.75.
+Run the commands below from the repository root. See the [integrated transport workflow](transport_experiments.md) for common setup and offline evaluator assets. The sweep uses the 80 requests in the committed `manifests/validation.jsonl`. Each request gets six actions and two refinement conditions, producing 960 candidate records and 480 paired utilities. The original default is included at λ = 1.0, τ = 0.75.
 
 ## 1. Generate the validation candidates on Kaggle
 
@@ -61,9 +61,9 @@ Supply one JSON object per attempt. An action has two records, one for each refi
 | `source_image_path`, `output_image_path` | Absolute paths or paths relative to the records file. Optional `output_relative_path` takes precedence for portable image trees. |
 | `t_start`, `t_delta`, `t_end`, `cleanup` | Actual settings. Pair `no_refinement` with false and `refinement` with true. |
 | `runtime_sec`, `status`, `error_message` | Seconds for timed inference, null if inference never started. Status is `success` or `failure`. Failed rows retain the candidate key and reason. |
-| `manifest_id` | Optional for shared scoring, required for fixed validation selection. The grid runner emits it on every row. |
+| `manifest_id` | Required for fixed validation selection and controller training. The grid runner emits it on every row. |
 
-The checkpoint supplies `clip_id`, `head_state_dict` and `thresholds`. The classifier uses normalized projected CLIP embeddings, the original four-output linear head and sigmoid. The output order is Blond_Hair, Smiling, Eyeglasses, Mustache. Both hair directions target Blond_Hair presence. Addition succeeds at p ≥ θ and removal succeeds at p < θ. The source face is center-cropped to 512 as in baseline evaluation. Identity uses the largest detected face per image with a 256×256 detector input.
+The checkpoint supplies `clip_id`, `head_state_dict`, `thresholds` and `val_agreement`. The classifier uses normalized projected CLIP embeddings, the original four-output linear head and sigmoid. The output order is Blond_Hair, Smiling, Eyeglasses, Mustache. Both hair directions target Blond_Hair presence. Addition succeeds at p ≥ θ and removal succeeds at p < θ. The source face is center-cropped to 512 as in baseline evaluation. The shared baseline `FaceAnalysis` evaluator uses the largest detected face per image with a 256×256 detector input.
 
 For target presence, the signed margin is (p − θ)/(1 − θ). For absence it is (θ − p)/θ. Clip the margin to [−1, 1]. The fixed utility is **attribute success + 0.25 × margin + 0.5 × clip(cosine, 0, 1)**. A missing usable face yields −1 and a generation failure yields −2. Both conditions contribute equally to the paired utility, including their penalties.
 

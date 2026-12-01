@@ -1,11 +1,24 @@
-"""Local-only inference adapter for the original CelebA CLIP head and buffalo_l."""
+"""The original baseline's attribute and identity evaluation, with offline assets."""
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
-from transport_common import TARGET_ATTRS, file_digest, identifier
+from transport_common import CLIP_ID, IMAGE_SIZE, TARGET_ATTRS, file_digest, identifier
 
-CLIP_ID = "openai/clip-vit-base-patch32"
+EVALUATOR_PROTOCOL = "baseline-faceanalysis-v1"
+
+
+def center_crop_512(path):
+    from PIL import Image, ImageOps
+
+    with Image.open(path) as image:
+        rgb = image.convert("RGB")
+    side = min(rgb.size)
+    resample = getattr(Image, "Resampling", Image).LANCZOS
+    crop = ImageOps.fit(rgb, (side, side), method=resample, centering=(0.5, 0.5))
+    return crop.resize((IMAGE_SIZE, IMAGE_SIZE), resample=resample)
 
 
 def evaluator_assets(head, clip, buffalo):
@@ -27,14 +40,69 @@ def load_attribute_head(path, projection_dim, device):
     import torch
 
     state = torch.load(path, map_location="cpu", weights_only=True)
-    if state["clip_id"] != CLIP_ID:
-        raise ValueError(f"Expected checkpoint encoder {CLIP_ID}, found {state['clip_id']}")
-    thresholds = {a: float(state["thresholds"][a]) for a in TARGET_ATTRS}
+    if not isinstance(state, dict) or state.get("clip_id") != CLIP_ID:
+        raise ValueError(f"Expected the original classifier checkpoint for {CLIP_ID}: {path}")
+    try:
+        thresholds = {a: float(state["thresholds"][a]) for a in TARGET_ATTRS}
+        agreement = state["val_agreement"]
+        weights = state["head_state_dict"]
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid original CelebA classifier checkpoint format: {path}") from exc
     if not all(0 < t < 1 for t in thresholds.values()):
         raise ValueError("Frozen thresholds must lie strictly between zero and one")
     head = torch.nn.Linear(projection_dim, len(TARGET_ATTRS))
-    head.load_state_dict(state["head_state_dict"], strict=True)
-    return head.to(device).eval().requires_grad_(False), thresholds
+    head.load_state_dict(weights, strict=True)
+    return head.to(device).eval().requires_grad_(False), thresholds, agreement
+
+
+def local_face_analysis(detector, recognizer, device):
+    from insightface.app import FaceAnalysis
+
+    providers = ["CPUExecutionProvider"]
+    ctx = -1
+    if device.type == "cuda":
+        ctx = device.index or 0
+        providers.insert(0, ("CUDAExecutionProvider", {"device_id": ctx}))
+    # InsightFace 0.7.3 returns this pack directory immediately when it exists.
+    # Stage just the two explicit assets so no other ONNX model can be selected.
+    with TemporaryDirectory(prefix="chordedit-faceanalysis-") as directory:
+        models = Path(directory) / "models" / "buffalo_l"
+        models.mkdir(parents=True)
+        for asset in (detector, recognizer):
+            if not asset.is_file():
+                raise FileNotFoundError(f"Missing buffalo_l asset: {asset}")
+            destination = models / asset.name
+            try:
+                destination.symlink_to(asset.resolve())
+            except OSError:
+                shutil.copyfile(asset, destination)
+        app = FaceAnalysis(name="buffalo_l", root=directory, providers=providers,
+                           allowed_modules=["detection", "recognition"])
+        if not {"detection", "recognition"} <= app.models.keys():
+            raise ValueError("Expected the buffalo_l detector and ArcFace recognition models")
+        app.prepare(ctx_id=ctx, det_size=(256, 256))
+    return app
+
+
+def largest_face_embedding(app, image):
+    import numpy as np
+
+    rgb = np.asarray(image.convert("RGB"))
+    faces = app.get(rgb[:, :, ::-1].copy())
+    if not faces:
+        return None
+    face = max(faces, key=lambda f: (f.bbox[2] - f.bbox[0]) * (f.bbox[3] - f.bbox[1]))
+    embedding = face.normed_embedding
+    if embedding is None:
+        raw = face.embedding
+        if raw is None:
+            return None
+        norm = np.linalg.norm(raw)
+        if not np.isfinite(norm) or norm <= 0:
+            return None
+        embedding = raw / max(norm, 1e-8)
+    embedding = np.asarray(embedding, dtype=np.float32)
+    return embedding if np.isfinite(embedding).all() and np.any(embedding) else None
 
 
 class FrozenEvaluator:
@@ -42,7 +110,6 @@ class FrozenEvaluator:
         detector, recognition, weights = evaluator_assets(head, clip, buffalo)
         import torch
         from transformers import CLIPImageProcessor, CLIPVisionModelWithProjection
-        from insightface.model_zoo import get_model
 
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
         self.processor = CLIPImageProcessor.from_pretrained(str(clip), local_files_only=True)
@@ -54,49 +121,29 @@ class FrozenEvaluator:
         if (cfg.patch_size, cfg.hidden_size, cfg.num_hidden_layers, cfg.projection_dim) != (32, 768, 12, 512):
             raise ValueError(f"Expected CLIP ViT-B/32 vision architecture in {clip}")
         self.encoder.to(self.device).eval().requires_grad_(False)
-        self.head, self.thresholds = load_attribute_head(head, cfg.projection_dim, self.device)
-
-        providers = ["CPUExecutionProvider"]
-        ctx = -1
-        if self.device.type == "cuda":
-            ctx = self.device.index or 0
-            providers.insert(0, ("CUDAExecutionProvider", {"device_id": ctx}))
-        self.detector = get_model(str(detector.resolve()), providers=providers, download=False)
-        self.recognizer = get_model(str(recognition.resolve()), providers=providers, download=False)
-        self.detector.prepare(ctx, input_size=(256, 256), det_thresh=0.5)
-        self.recognizer.prepare(ctx)
+        self.head, self.thresholds, self.val_agreement = load_attribute_head(head, cfg.projection_dim, self.device)
+        self.face_analysis = local_face_analysis(detector, recognition, self.device)
         self.assets = {
-            "head_sha256": file_digest(head), "clip_id": CLIP_ID,
+            "head_sha256": file_digest(head), "clip_id": CLIP_ID, "protocol": EVALUATOR_PROTOCOL,
             "clip_files": {p.name: file_digest(p) for p in [clip / "config.json", clip / "preprocessor_config.json", *weights]},
             "buffalo_l": {p.name: file_digest(p) for p in (detector, recognition)},
         }
         self.id = identifier(self.assets)
 
-    def probability(self, image, attribute):
+    def predict_probs(self, images):
+        """Preserve the baseline's feature normalization, batch size, and sigmoid."""
         import torch
 
-        with torch.inference_mode():
-            inputs = self.processor(images=[image], return_tensors="pt").to(self.device)
-            embeds = self.encoder(**inputs).image_embeds
-            features = embeds / embeds.norm(dim=-1, keepdim=True).clamp(min=1e-8)
-            return self.head(features).sigmoid()[0, TARGET_ATTRS.index(attribute)].item()
+        features = []
+        with torch.no_grad():
+            for i in range(0, len(images), 32):
+                inputs = self.processor(images=images[i:i + 32], return_tensors="pt").to(self.device)
+                embeds = self.encoder(**inputs).image_embeds
+                features.append(embeds / embeds.norm(dim=-1, keepdim=True).clamp(min=1e-8))
+            return torch.sigmoid(self.head(torch.cat(features))).cpu().numpy()
+
+    def probability(self, image, attribute):
+        return float(self.predict_probs([image])[0, TARGET_ATTRS.index(attribute)])
 
     def embedding(self, image):
-        import numpy as np
-        from insightface.app.common import Face
-
-        bgr = np.asarray(image)[:, :, ::-1].copy()
-        boxes, landmarks = self.detector.detect(bgr)
-        if not len(boxes) or landmarks is None:
-            return None
-        areas = (boxes[:, 2] - boxes[:, 0]) * (boxes[:, 3] - boxes[:, 1])
-        i = int(areas.argmax())
-        points = landmarks[i]
-        if (areas[i] <= 0 or points.shape != (5, 2) or not np.isfinite(points).all()
-                or np.linalg.matrix_rank(points - points.mean(axis=0)) < 2):
-            return None
-        embedding = self.recognizer.get(bgr, Face(kps=points))
-        if embedding is None:
-            return None
-        norm = np.linalg.norm(embedding)
-        return embedding / norm if np.isfinite(norm) and norm > 0 else None
+        return largest_face_embedding(self.face_analysis, image)

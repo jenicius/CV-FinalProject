@@ -8,9 +8,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from controller_data import ACTIONS, DIRECTIONS, atomic_write, direction, file_digest, identifier, resolve_source
+from transport_common import ACTIONS, CLIP_ID, DIRECTIONS, atomic_write, direction, file_digest, identifier, resolve_source
 
-CLIP_ID = "openai/clip-vit-base-patch32"
 ARCHITECTURE = {"embedding_dim": 512, "hidden_sizes": [128, 128], "activation": "relu", "dropout": 0.1}
 CHECKPOINT_VERSION = 1
 

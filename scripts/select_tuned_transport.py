@@ -5,8 +5,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from transport_common import (
-    CONDITIONS, OBJECTIVE, PROMPTS, REQUEST_FIELDS, SEED, VALIDATION, direction_name, file_digest,
-    grid_pairs, identifier, manifest_rows, read_rows, write_json,
+    ACTIONS, DIRECTIONS, SEED, VALIDATION, direction_name, file_digest,
+    identifier, manifest_rows, read_rows, utility_matrix, write_json,
 )
 
 
@@ -19,46 +19,22 @@ def rank(group):
 
 def select(manifest, utilities):
     manifest_id = identifier(manifest)
-    requests = {r["sample_id"]: r for r in manifest}
     counts = Counter(direction_name(r) for r in manifest)
-    if (len(requests) != 80 or len({r["filename"] for r in manifest}) != 80
-            or counts != {"/".join(key): 10 for key in PROMPTS}
+    if (len({r["sample_id"] for r in manifest}) != 80 or len({r["filename"] for r in manifest}) != 80
+            or counts != {"/".join(key): 10 for key in DIRECTIONS}
             or any(r["split"] != "validation" for r in manifest)):
         raise ValueError("Selection requires the 80 distinct validation requests, ten per direction")
-    pairs = grid_pairs()
-    expected = {(sid, pair) for sid in requests for pair in pairs}
+    matrix, evaluator = utility_matrix(manifest, utilities)
     overall, groups = defaultdict(list), defaultdict(lambda: defaultdict(list))
-    evaluators = set()
-    for row in utilities:
-        sid, pair = row["sample_id"], (row["lambda"], row["tau"])
-        key = sid, pair
-        if key not in expected:
-            raise ValueError(f"Unexpected or duplicate sample/action: {key}")
-        expected.remove(key)
-        if (row["manifest_id"] != manifest_id or row["seed"] != SEED or row["objective"] != OBJECTIVE
-                or any(row[k] != requests[sid][k] for k in REQUEST_FIELDS)):
-            raise ValueError(f"Validation provenance or protocol mismatch for {key}")
-        cond = row["condition_utilities"]
-        value = row["utility"]
-        if (cond.keys() != CONDITIONS.keys() or not all(-2 <= u <= 1.75 for u in cond.values())
-                or value != sum(cond.values()) / 2):
-            raise ValueError(f"Invalid paired utility for {key}")
-        if not row["evaluator_id"] or not row["checkpoint_sha256"]:
-            raise ValueError("Missing evaluator identifiers")
-        evaluators.add((row["evaluator_id"], row["checkpoint_sha256"]))
-        overall[pair].append(value)
-        groups[direction_name(row)][pair].append(value)
-    if expected:
-        raise ValueError(f"Missing {len(expected)} validation sample/action rows. Complete the grid before selection.")
-    if len(evaluators) != 1:
-        raise ValueError("Mixed evaluator checkpoints or assets")
-    evaluator_id, checkpoint_id = evaluators.pop()
+    for request, values in zip(manifest, matrix):
+        for pair, value in zip(ACTIONS, values):
+            overall[pair].append(value)
+            groups[direction_name(request)][pair].append(value)
     global_scores, global_pair = rank(overall)
     direction_scores, chosen = {}, {}
     for name, group in sorted(groups.items()):
         direction_scores[name], chosen[name] = rank(group)
-    return {"schema_version": 1, "objective": OBJECTIVE, "manifest_id": manifest_id,
-            "evaluator_id": evaluator_id, "checkpoint_sha256": checkpoint_id, "seed": SEED,
+    return {"schema_version": 1, **evaluator, "manifest_id": manifest_id, "seed": SEED,
             "global": global_pair, "direction_specific": chosen,
             "scores": {"global": global_scores, "direction_specific": direction_scores},
             "limitation": "Each direction has only 10 validation requests. Its selected pair is a noisy estimate."}

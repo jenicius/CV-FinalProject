@@ -2,7 +2,7 @@
 import argparse
 from pathlib import Path
 
-from transport_common import OBJECTIVE, PROMPTS, SEED, direction_name, grid_pairs, identifier, read_json
+from transport_common import ACTIONS, DIRECTIONS, OBJECTIVE, SEED, direction_name, identifier, read_json
 from transport_inference import inference_arguments, run
 
 
@@ -10,11 +10,10 @@ def selected_actions(config, mode):
     if config["schema_version"] != 1 or config["objective"] != OBJECTIVE or config["seed"] != SEED:
         raise ValueError("Unsupported tuned transport configuration")
     directions = config["direction_specific"]
-    if set(directions) != {"/".join(key) for key in PROMPTS}:
+    if set(directions) != {"/".join(key) for key in DIRECTIONS}:
         raise ValueError("Expected eight direction-specific configurations")
-    allowed = grid_pairs()
     for choice in [config["global"], *directions.values()]:
-        if (choice["lambda"], choice["tau"]) not in allowed:
+        if (choice["lambda"], choice["tau"]) not in ACTIONS:
             raise ValueError(f"Selected pair is outside the experiment grid: {choice}")
 
     def pairs_for(row):
