@@ -91,7 +91,9 @@ def parse_partition_file(partition_path: Path) -> Dict[str, int]:
     return partitions
 
 
-def parse_attributes_file(attributes_path: Path) -> Dict[str, Dict[str, int]]:
+def parse_attributes_file(
+    attributes_path: Path, *, include_all: bool = False
+) -> Dict[str, Dict[str, int]]:
     """Parse official CelebA list_attr_celeba.txt into {filename: {attr_name: -1 | 1}}."""
     attributes: Dict[str, Dict[str, int]] = {}
     with attributes_path.open("r", encoding="utf-8") as f:
@@ -117,7 +119,8 @@ def parse_attributes_file(attributes_path: Path) -> Dict[str, Dict[str, int]]:
                 f"Attributes file {attributes_path} is missing required attribute columns: {missing_cols}"
             )
 
-        req_indices = {col: attr_names.index(col) for col in REQUIRED_ATTRIBUTES}
+        columns = attr_names if include_all else REQUIRED_ATTRIBUTES
+        req_indices = {col: attr_names.index(col) for col in columns}
         num_attrs = len(attr_names)
 
         for line_num, raw_line in enumerate(f, start=start_line_num):

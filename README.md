@@ -170,6 +170,10 @@ If you want to force a fresh run and overwrite existing outputs, pass `--overwri
 !python scripts/run_baseline_celeba.py --paths-config configs/paths.local.json --split validation --limit 4 --overwrite
 ```
 
+## 6. Transport Experiments on Kaggle
+
+The [integrated transport workflow](docs/transport_experiments.md) covers the validation sweep, shared offline evaluation, fixed selections, adaptive controller training, and paired inference.
+
 # Citation
 If you find our work helpful, please **star 🌟** this repo and **cite 📑** our paper. Thanks for your support!
 ```
