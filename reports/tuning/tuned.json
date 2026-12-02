@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "evaluator_id": "c8b362421ff4b492f71ae98186a0eddb96a7ea8116f0b024a4a44c8c88572424",
+  "checkpoint_sha256": "f8640fb7ed814ca862f17c752d8578abb688ae3f653f5160e96eebc7b5d68fd3",
+  "objective": "transport-utility-v1",
+  "manifest_id": "ddde04f6f4215f2256897c8511ad4d386f828cb18dcb8b9ab9f2409cd83deeb3",
+  "seed": 42,
+  "global": {
+    "lambda": 1.0,
+    "tau": 0.75
+  },
+  "direction_specific": {
+    "Eyeglasses/add": {
+      "lambda": 1.0,
+      "tau": 0.65
+    },
+    "Eyeglasses/remove": {
+      "lambda": 0.5,
+      "tau": 0.65
+    },
+    "Hair_Color/black_to_blond": {
+      "lambda": 1.0,
+      "tau": 0.75
+    },
+    "Hair_Color/brown_to_blond": {
+      "lambda": 1.0,
+      "tau": 0.75
+    },
+    "Mustache/add": {
+      "lambda": 1.0,
+      "tau": 0.65
+    },
+    "Mustache/remove": {
+      "lambda": 1.0,
+      "tau": 0.65
+    },
+    "Smiling/add": {
+      "lambda": 1.0,
+      "tau": 0.65
+    },
+    "Smiling/remove": {
+      "lambda": 1.0,
+      "tau": 0.75
+    }
+  },
+  "scores": {
+    "global": [
+      {
+        "lambda": 0.5,
+        "tau": 0.65,
+        "n": 80,
+        "mean_utility": 0.543206997881411
+      },
+      {
+        "lambda": 0.5,
+        "tau": 0.75,
+        "n": 80,
+        "mean_utility": 0.5568794779765591
+      },
+      {
+        "lambda": 0.7,
+        "tau": 0.65,
+        "n": 80,
+        "mean_utility": 0.6853480118103519
+      },
+      {
+        "lambda": 0.7,
+        "tau": 0.75,
+        "n": 80,
+        "mean_utility": 0.735238195813164
+      },
+      {
+        "lambda": 1.0,
+        "tau": 0.65,
+        "n": 80,
+        "mean_utility": 0.8123123900449549
+      },
+      {
+        "lambda": 1.0,
+        "tau": 0.75,
+        "n": 80,
+        "mean_utility": 0.8343427566493332
+      }
+    ],
+    "direction_specific": {
+      "Eyeglasses/add": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.6801773748585089
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.6091692876610197
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 1.1517955013484296
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 1.1600184744057644
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 1.4709970695897936
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 1.366527189856528
+        }
+      ],
+      "Eyeglasses/remove": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.14774219940106073
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.07001322135329247
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.14062553100908795
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.04672834612429142
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.1091453492641449
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.00456383153796196
+        }
+      ],
+      "Hair_Color/black_to_blond": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.08948660902678966
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.19620524061222872
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.20680490980545682
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.35476173379768927
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.2992254693061113
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.4280863679324588
+        }
+      ],
+      "Hair_Color/brown_to_blond": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.5246108387907346
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.6250483865539234
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.6510115504264832
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.7611104677120845
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.8408385038375854
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.9790628610799711
+        }
+      ],
+      "Mustache/add": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.9731880686349339
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 1.1096007200164926
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 1.2036837616728413
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 1.320814420365625
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 1.4566238021271096
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 1.4349509734660386
+        }
+      ],
+      "Mustache/remove": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.37267708101055846
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.3727070634337989
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.36948032589121305
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.42482696002857256
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.4692670547488061
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.41077077898450876
+        }
+      ],
+      "Smiling/add": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 1.1129348487647803
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.9744532018106838
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 1.1431728060269961
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 1.188810173733509
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 1.2275448915548623
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 1.1426461869938067
+        }
+      ],
+      "Smiling/remove": [
+        {
+          "lambda": 0.5,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.44483896256392147
+        },
+        {
+          "lambda": 0.5,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.49783870237103356
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.6162097083023077
+        },
+        {
+          "lambda": 0.7,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.6248349903377756
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.65,
+          "n": 10,
+          "mean_utility": 0.624856979931226
+        },
+        {
+          "lambda": 1.0,
+          "tau": 0.75,
+          "n": 10,
+          "mean_utility": 0.9081338633433915
+        }
+      ]
+    }
+  },
+  "limitation": "Each direction has only 10 validation requests. Its selected pair is a noisy estimate.",
+  "utility_table": {
+    "path": "/kaggle/working/validation_scores/utilities.jsonl",
+    "sha256": "cfadbbfd2879475f66167f028181c8751030564b9bf0b3db4fee5ff5091ecd5e"
+  }
+}
