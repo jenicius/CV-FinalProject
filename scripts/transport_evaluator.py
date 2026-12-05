@@ -65,8 +65,11 @@ def local_face_analysis(detector, recognizer, device):
         providers.insert(0, ("CUDAExecutionProvider", {"device_id": ctx}))
     # InsightFace 0.7.3 returns this pack directory immediately when it exists.
     # Stage just the two explicit assets so no other ONNX model can be selected.
-    with TemporaryDirectory(prefix="chordedit-faceanalysis-") as directory:
-        models = Path(directory) / "models" / "buffalo_l"
+    # Keep the staging directory alive with `app` so ONNX Runtime provider fallbacks
+    # (which reload the ONNX file from disk) still find the model files.
+    tmpdir = TemporaryDirectory(prefix="chordedit-faceanalysis-")
+    try:
+        models = Path(tmpdir.name) / "models" / "buffalo_l"
         models.mkdir(parents=True)
         for asset in (detector, recognizer):
             if not asset.is_file():
@@ -76,11 +79,15 @@ def local_face_analysis(detector, recognizer, device):
                 destination.symlink_to(asset.resolve())
             except OSError:
                 shutil.copyfile(asset, destination)
-        app = FaceAnalysis(name="buffalo_l", root=directory, providers=providers,
+        app = FaceAnalysis(name="buffalo_l", root=tmpdir.name, providers=providers,
                            allowed_modules=["detection", "recognition"])
         if not {"detection", "recognition"} <= app.models.keys():
             raise ValueError("Expected the buffalo_l detector and ArcFace recognition models")
         app.prepare(ctx_id=ctx, det_size=(256, 256))
+    except Exception:
+        tmpdir.cleanup()
+        raise
+    app._chordedit_staging_dir = tmpdir
     return app
 
 

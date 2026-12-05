@@ -1,0 +1,24 @@
+{
+  "evaluator_id": "c8b362421ff4b492f71ae98186a0eddb96a7ea8116f0b024a4a44c8c88572424",
+  "assets": {
+    "head_sha256": "f8640fb7ed814ca862f17c752d8578abb688ae3f653f5160e96eebc7b5d68fd3",
+    "clip_id": "openai/clip-vit-base-patch32",
+    "protocol": "baseline-faceanalysis-v1",
+    "clip_files": {
+      "config.json": "1db4366653be7cd094b1314bfb033d6508a803037a6d23918a40a4db1b96ee81",
+      "preprocessor_config.json": "205d45875859846dc1ca211b9a19f5db72f47e953b396954ee34d48d8e95c3c6",
+      "model.safetensors": "5a02bdb0437827d26e06fc21a8d5a963fa718fcc83619929f7912a3821018c5e"
+    },
+    "buffalo_l": {
+      "det_10g.onnx": "5838f7fe053675b1c7a08b633df49e7af5495cee0493c7dcf6697200b85b5b91",
+      "w600k_r50.onnx": "4c06341c33c2ca1f86781dab0e829f88ad5b64be9fba56e56bc9ebdefc619e43"
+    }
+  },
+  "thresholds": {
+    "Blond_Hair": 0.7,
+    "Smiling": 0.36,
+    "Eyeglasses": 0.3,
+    "Mustache": 0.55
+  },
+  "objective": "transport-utility-v1"
+}

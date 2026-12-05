@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import random
 import sys
 from pathlib import Path
@@ -186,15 +187,16 @@ def build_split_manifest(
         raise ValueError(f"target_per_family must be even to balance add/remove, got {target_per_family}.")
     half_target = target_per_family // 2
 
-    # Collect valid filenames in this partition whose image files exist on disk
+    # Collect valid filenames in this partition whose image files exist on disk.
+    # Listing images_dir once avoids 160k+ per-file stat() RPCs on network FUSE mounts (e.g. Kaggle /kaggle/input).
+    existing_entries = set(os.listdir(images_dir))
     split_filenames: List[str] = []
     for filename in sorted(attributes.keys()):
         if partitions.get(filename) != split_id:
             continue
         if filename in global_used_filenames:
             continue
-        img_path = images_dir / filename
-        if img_path.is_file():
+        if filename in existing_entries:
             split_filenames.append(filename)
 
     if not split_filenames:
