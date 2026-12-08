@@ -1,4 +1,4 @@
-# Evaluating Adaptive Transport Control for Facial Attribute Editing with ChordEdit
+# Adaptive Transport Control for Facial Attribute Editing with ChordEdit
 
 **Tang Xuan Bac, Vo Gia Huy, Le Dai King**  
 University of Science, Vietnam National University Ho Chi Minh City
@@ -7,7 +7,7 @@ University of Science, Vietnam National University Ho Chi Minh City
 
 ## Abstract
 
-Facial attribute editing requires modifying a requested visual property while preserving the subject's identity and minimizing unintended changes. ChordEdit enables inversion-free editing through a low-energy transport field derived from a pretrained diffusion model, but its default transport parameters are fixed across images and editing tasks. We investigate whether image-conditioned parameter selection improves this editing–preservation trade-off without fine-tuning the generator. Using a frozen SD-Turbo backbone, we train a lightweight controller to select transport strength and effective editing timestep from six candidate configurations. The controller is supervised offline by attribute-correctness and facial-identity measurements and compared against the original ChordEdit configuration and validation-selected fixed policies. Experiments cover 120 held-out CelebA requests spanning eight editing directions, with and without proximal refinement. Automatic evaluation is complemented by a blinded human audit of 144 outputs and a controlled GPU efficiency benchmark. Without refinement, adaptive control achieves 58/120 automatic attribute successes, compared with 56/120 for direction-specific tuning, but yields slightly lower mean ArcFace similarity (0.719 versus 0.727). With refinement, the corresponding success counts are 73/120 and 74/120. Human judgments do not establish a consistent adaptive advantage. Refinement substantially reduces severe visual artifacts but also decreases apparent identity retention. The controller adds approximately 11.4 ms per request and 0.328 GiB of allocated GPU memory on a Tesla T4. These results establish the feasibility of lightweight adaptive transport selection while showing that stronger validation-tuned fixed baselines remain difficult to outperform.
+Facial attribute editing requires modifying a requested visual property while preserving the subject's identity and minimizing unintended changes. ChordEdit enables inversion-free editing through a low-energy transport field derived from a pretrained diffusion model, but its default transport parameters are fixed across images and editing tasks. We propose **Adaptive Transport Control (ATC)**, a learned image-conditioned policy that selects ChordEdit's transport strength and effective editing timestep from six configurations without fine-tuning the generator. ATC combines frozen SD-Turbo generation with a separately trained lightweight parameter-selection network. The controller is supervised offline by attribute-correctness and facial-identity measurements and compared against the original ChordEdit configuration and validation-selected fixed policies. Experiments cover 120 held-out CelebA requests spanning eight editing directions, with and without proximal refinement. Automatic evaluation is complemented by a blinded human audit of 144 outputs and a controlled GPU efficiency benchmark. Without refinement, adaptive control achieves 58/120 automatic attribute successes, compared with 56/120 for direction-specific tuning, but yields slightly lower mean ArcFace similarity (0.719 versus 0.727). With refinement, the corresponding success counts are 73/120 and 74/120. Human judgments do not establish a consistent adaptive advantage. Refinement substantially reduces severe visual artifacts but also decreases apparent identity retention. The controller adds approximately 11.4 ms per request and 0.328 GiB of allocated GPU memory on a Tesla T4. These results establish ATC as a practical method for per-image transport selection, while demonstrating that this implementation does not consistently outperform strong validation-tuned fixed baselines.
 
 **Index Terms—** facial attribute editing, ChordEdit, image editing, diffusion models, adaptive parameter selection, identity preservation.
 
@@ -15,15 +15,15 @@ Facial attribute editing requires modifying a requested visual property while pr
 
 Text-guided facial attribute editing aims to modify a specified property of a portrait while preserving the identity and unrelated visual characteristics of its subject. Typical operations include changing hair color, adding eyeglasses, or modifying facial expressions. These objectives can conflict: an editing procedure that conservatively preserves the source image may fail to produce the requested attribute, whereas aggressive editing may alter facial structure or introduce artifacts.
 
-Recent inversion-free editing methods reuse pretrained generative models rather than training a separate transformation network for every editing task. ChordEdit [1] performs latent-space editing using a stabilized transport field constructed from source- and target-conditioned predictions. Its optional proximal refinement can further modify the output toward the target description. However, the same transport strength and effective editing timestep are ordinarily applied to different source images and editing requests.
+Recent inversion-free editing methods reuse pretrained generative models rather than training a separate transformation network for every editing task. ChordEdit [1] performs latent-space editing using a stabilized transport field constructed from source- and target-conditioned predictions; a follow-up study [2] examined its effective editing timestep. Its optional proximal refinement can further modify the output toward the target description. However, the same transport strength and effective editing timestep are ordinarily applied to different source images and editing requests.
 
-This motivates a practical question: can the transport parameters be selected individually for each source image, using a small learned controller, without modifying the pretrained generator?
+**We introduce Adaptive Transport Control (ATC)** to address this limitation. ATC is a source-image- and direction-conditioned policy trained to select ChordEdit transport parameters before generation, without modifying the pretrained model or performing an expensive per-image action search. Our contribution is the parameter-selection mechanism, not a replacement diffusion backbone or ChordEdit control field.
 
 An adaptive policy is not necessarily preferable to a fixed policy. If useful parameter choices are largely determined by the requested attribute, a validation-tuned direction-specific configuration may capture most of the available benefit. Moreover, an adaptive controller trained using automatic image-quality proxies may learn preferences that do not correspond to human assessments. A meaningful evaluation therefore requires strong fixed baselines and evidence beyond the controller's own training objective.
 
-We investigate adaptive transport parameter selection for four CelebA attribute families: hair color, smiling, eyeglasses, and mustache editing. The backbone and evaluation models remain frozen. Only a lightweight parameter-selection network is trained.
+We develop and train ATC for four CelebA attribute families: hair color, smiling, eyeglasses, and mustache editing. The backbone and evaluation models remain frozen. Only our proposed parameter-selection network is trained.
 
-Our study makes three contributions. First, we implement and evaluate a discrete transport controller using offline supervision from attribute-correctness and identity measurements, without fine-tuning ChordEdit. Second, we compare the learned policy with original and validation-tuned fixed configurations on identical held-out requests, including both refinement conditions. Third, we complement automatic scores with a blinded human audit and a controlled efficiency benchmark, allowing a direct examination of editing quality, perceptual limitations, and computational cost.
+Our contributions are threefold. **First**, we propose ATC, a lightweight learned method for selecting transport strength and effective timestep from frozen visual features and edit-direction encodings, trained with offline edit-quality supervision without fine-tuning ChordEdit. **Second**, we systematically compare ATC against the original and validation-tuned fixed policies, including direction-specific tuning, under independent refinement conditions. **Third**, we assess the method using held-out automatic scores, a blinded human audit, and controlled GPU latency and memory measurements, documenting both its capabilities and its negative results.
 
 Our results do not demonstrate a consistent advantage for adaptive control. Instead, they reveal that direction-specific tuning is a competitive baseline, that proximal refinement induces a substantial quality–identity trade-off, and that the controller's computational overhead is small relative to the underlying editing pipeline.
 
@@ -31,25 +31,23 @@ Our results do not demonstrate a consistent advantage for adaptive control. Inst
 
 ### A. Facial Attribute Editing
 
-Earlier facial attribute editing systems generally learned image-to-image transformations using adversarial or conditional generative objectives. StarGAN [3] provided a unified architecture for multi-domain translation, while STGAN [4] introduced selective transfer mechanisms for modifying specified attributes while limiting unwanted changes.
+Facial attribute editing has been addressed through learned multi-domain translation, latent manipulation, and text-conditioned generation. StarGAN [3] provided a unified model for multi-domain image translation, while STGAN [4] introduced selective transfer to better preserve unrelated image content. InterFaceGAN [5] uncovered semantic editing directions in learned face GAN latent spaces, and StyleCLIP [6] combined CLIP representations with StyleGAN to enable text-driven editing.
 
-These methods established facial attribute editing as a problem involving both target-attribute manipulation and preservation of unrelated image content. Our work addresses the same practical trade-off but operates on a pretrained diffusion-based editing backbone rather than training a new image generator.
+These systems demonstrate that target-attribute manipulation and preservation are competing objectives. Our ATC method addresses this trade-off through a different intervention: it selects an action for an existing frozen ChordEdit transport procedure rather than training a new face generator or modifying GAN latents.
 
-### B. Inversion-Free Editing and ChordEdit
+### B. Diffusion-Based Image Editing and ChordEdit
 
-Diffusion-based editing has enabled text-guided transformations using large pretrained models. InfEdit [5] and FlowEdit [6] investigate inversion-free editing procedures that avoid explicitly recovering the source image's full generative trajectory.
+Latent diffusion models [7] enable efficient text-conditioned image generation, while adversarial diffusion distillation [8] enables few-step generation in the family of methods underlying SD-Turbo. Other image-editing methods include the instruction-following InstructPix2Pix [9], cross-attention-based Prompt-to-Prompt [10], and inversion-based Null-text Inversion [11]. InfEdit [12] and FlowEdit [13] instead pursue inversion-free editing, avoiding explicit recovery of a complete generative trajectory.
 
-ChordEdit [1] uses a low-energy transport field to construct a stable editing direction from a pretrained one-step generator. Its transport mechanism can operate without generator fine-tuning and includes an optional target-conditioned proximal refinement stage.
+ChordEdit [1] constructs a low-energy latent transport field from pretrained source- and target-conditioned predictions, optionally followed by proximal refinement. Li et al. [2] analyzed the effective timestep and possible simplifications of ChordEdit's control field. Although these works motivate varying transport parameters, their results do not establish the benefit of a learned per-image selection policy.
 
-Li et al. [2] subsequently studied ChordEdit's behavior and examined simplifications related to an effective editing timestep. Their analysis motivates treating timestep selection as a meaningful component of an editing policy, although it does not establish that a learned parameter controller will improve practical editing results.
-
-Our work keeps ChordEdit's transport formulation intact. Rather than proposing a new generative backbone or control field, we study how its existing parameters can be selected using fixed or learned policies.
+**ATC is our proposed extension of ChordEdit's parameter-selection mechanism:** it learns which existing transport strength and effective timestep to apply to a particular source portrait and requested edit. The ChordEdit field, backbone, and proximal operation themselves are unchanged.
 
 ### C. Automatic Evaluation and Its Limitations
 
-CLIP [7] provides transferable visual representations that can support attribute classification, while ArcFace [9] produces discriminative face embeddings for identity comparison. Both are useful for scalable evaluation but measure properties through learned representations rather than direct human perception.
+CLIP [14] supplies transferable visual representations used in our controller and attribute evaluator. FaceNet [15] helped establish face-embedding similarity as a metric-learning approach to identity comparison; ArcFace [16] uses an additive angular-margin objective for discriminative facial identity embeddings. These representations enable scalable evaluation, but their scores do not constitute perceptual ground truth.
 
-This distinction becomes particularly important when the same automatic scores are used to supervise an adaptive controller and evaluate its performance. Improvements on such scores may reflect genuine editing improvements, evaluator-specific preferences, or both. We therefore use a held-out test set and a separate human audit to examine the agreement between automatic measurements and visual judgments.
+This matters because the same class of automatic scores supplies ATC's offline supervision and held-out evaluation. Improvements could reflect genuine editing quality, evaluator preferences, or both. We therefore additionally use blinded human judgments and report agreement and disagreements between measurement sources.
 
 ## III. Methodology
 
@@ -94,7 +92,7 @@ where $\lambda$ controls transport strength.
 
 The released default corresponds to $(\lambda,\tau)=(1.0,0.75)$ with $\delta=0.15$. We retain the pretrained SD-Turbo components, ChordEdit scheduler, and original time-indexing implementation throughout the study.
 
-### B. Transport Selection Policies
+### B. Transport Policies and Proposed Adaptive Selection
 
 We examine four transport-selection strategies.
 
@@ -104,7 +102,7 @@ We examine four transport-selection strategies.
 
 **Direction-specific tuning** independently selects a parameter pair for each of the eight editing directions using the corresponding validation examples.
 
-**Adaptive control** predicts a parameter pair from the source portrait and editing direction.
+**Proposed Adaptive Transport Control (ATC)** predicts a parameter pair from the source portrait and editing direction, as detailed below.
 
 The shared action space is
 
@@ -116,9 +114,9 @@ All strategies operate on the same frozen ChordEdit backbone and use the same pa
 
 The global validation-selected policy coincides with the original default $(1.0,0.75)$. Consequently, its generated outputs and automatic quality measurements are identical to those of original ChordEdit. We retain this result for completeness but do not treat global tuning as an independent improvement.
 
-### C. Adaptive Controller Architecture
+### C. Proposed ATC Controller Architecture
 
-The adaptive controller uses a frozen CLIP ViT-B/32 image encoder and an eight-dimensional one-hot representation of the requested editing direction.
+ATC uses a frozen CLIP ViT-B/32 image encoder [14] and an eight-dimensional one-hot representation of the requested editing direction.
 
 For source image $x$ and edit direction $d$, the input is
 
@@ -134,7 +132,7 @@ Unlike the initial proposal, the implemented controller does not include an expl
 
 The controller is evaluated once per source request; its selected transport action is reused for both refinement conditions. No per-image candidate grid search is performed at inference time.
 
-### D. Offline Controller Supervision
+### D. Offline Supervision for the Proposed Controller
 
 For each training request $i$, we generate candidate edits using all six actions under both refinement conditions. Each candidate is scored by a frozen attribute classifier and an ArcFace identity evaluator.
 
@@ -174,7 +172,7 @@ $$
 \bar U_i(a)=\frac{U_i^{(0)}(a)+U_i^{(1)}(a)}2.
 $$
 
-The supervision target is a softmax distribution over the six actions,
+Instead of choosing only the highest-scoring candidate, ATC uses a soft supervision distribution over actions. This is analogous to soft-target matching in knowledge distillation [17], except that our target distribution is constructed from measured edit utilities rather than output by a separately trained teacher network:
 
 $$
 p_i^*(a)=\frac{\exp(\bar U_i(a)/T)}{\sum_{b\in\mathcal A}\exp(\bar U_i(b)/T)},\qquad T=0.25.
@@ -211,7 +209,7 @@ Each transport-selection policy uses the same selected parameters for refinement
 
 ### A. Dataset and Editing Tasks
 
-We use aligned CelebA [8] portraits and their official train, validation, and test partitions. The study covers four attribute families and eight editing directions: black-to-blond hair, brown-to-blond hair, smile addition/removal, eyeglasses addition/removal, and mustache addition/removal.
+We use aligned CelebA [18] portraits and their official train, validation, and test partitions. The study covers four attribute families and eight editing directions: black-to-blond hair, brown-to-blond hair, smile addition/removal, eyeglasses addition/removal, and mustache addition/removal.
 
 The experiment uses 400 training requests, 80 validation requests, and 120 held-out test requests. Requests are balanced across directions, yielding 50 training, 10 validation, and 15 test requests per direction.
 
@@ -223,7 +221,7 @@ The training and validation candidate grids contain 4,800 and 960 generated outp
 
 ### B. Training and Model Selection
 
-The controller is trained with AdamW using learning rate $10^{-3}$, weight decay $10^{-4}$, batch size 64, and a maximum of 100 epochs. Early stopping uses validation KL divergence with patience 10.
+The controller is trained with AdamW [19] using learning rate $10^{-3}$, weight decay $10^{-4}$, batch size 64, and a maximum of 100 epochs. Early stopping uses validation KL divergence with patience 10.
 
 The selected checkpoint is from epoch 12, with best validation KL divergence 0.231018.
 
@@ -341,7 +339,7 @@ Although these differences are informative descriptively, the audit contains onl
 
 ### E. Inter-Rater Reliability and Evaluator Agreement
 
-Before adjudication, agreement between the two original raters was 95.1% for attribute correctness, 68.1% for apparent identity, and 88.9% for artifact severity. The corresponding Cohen's kappa coefficients were 0.897, 0.449, and 0.822.
+Using Cohen's kappa for categorical inter-rater agreement [20], we found that before adjudication agreement between the two original raters was 95.1% for attribute correctness, 68.1% for apparent identity, and 88.9% for artifact severity. The corresponding Cohen's kappa coefficients were 0.897, 0.449, and 0.822.
 
 Thus, attribute correctness and artifact severity were rated with substantially greater consistency than apparent identity preservation. The comparatively low identity agreement limits the precision of conclusions based on small differences in retained-identity counts.
 
@@ -381,9 +379,9 @@ The measured overhead suggests that adaptive parameter selection is computationa
 
 ## VI. Discussion
 
-### A. Does Adaptive Parameter Selection Improve Editing?
+### A. What Does the Proposed Controller Learn?
 
-The learned controller produces genuine input-dependent parameter choices, but this flexibility does not establish a consistent performance advantage.
+ATC learns a nonconstant policy and chooses different actions for some images even within the same edit direction. This is a concrete methodological capability, but the additional flexibility does not establish a consistent performance advantage.
 
 On automatic attribute success, adaptive control is ahead of direction-specific tuning by two requests without refinement and behind by one request with refinement. Their average ArcFace scores are similarly close. The human audit does not resolve this ambiguity in favor of adaptive control.
 
@@ -391,7 +389,7 @@ A plausible explanation is that the strongest transport actions for many request
 
 The controller's training target also combines imperfect attribute and identity proxies. Consequently, the learned action ranking may favor evaluator-specific trade-offs rather than perceptual improvements.
 
-We therefore interpret the experiment as evidence that adaptive control is technically feasible, not that its additional parameters are justified by superior editing quality.
+We therefore distinguish the methodological contribution—a feasible, lightweight learned policy for transport-parameter selection—from the unestablished claim that the extra complexity improves editing quality over strong fixed policies.
 
 ### B. Refinement Changes the Failure Profile
 
@@ -429,39 +427,59 @@ Several limitations affect interpretation.
 
 **Efficiency measurement.** GPU timings describe warmed inference in one software and hardware configuration. Peak allocated PyTorch memory is not equivalent to total physical VRAM usage. Benchmark runs were sequential, and loading time, storage I/O, and evaluator execution were excluded.
 
-Finally, facial image manipulation raises concerns about consent, privacy, representation, and misuse. The project uses CelebA for controlled academic evaluation; it does not establish that the system is suitable for identity-sensitive or deployment-critical applications. The release should contain permissible code, configurations, aggregated results, and derived visualizations only where compatible with dataset terms, rather than redistributing private face data or audit decoding keys.
+Finally, facial image manipulation raises concerns about consent, privacy, representation, and misuse. Prior work documented demographic performance disparities in commercial facial-analysis systems [21], motivating caution about subgroup reliability; those findings do not directly quantify bias in our ArcFace evaluator. The project uses CelebA for controlled academic evaluation; it does not establish that the system is suitable for identity-sensitive or deployment-critical applications. The release should contain permissible code, configurations, aggregated results, and derived visualizations only where compatible with dataset terms, rather than redistributing private face data or audit decoding keys.
 
 ## VII. Conclusion
 
-We evaluated whether a lightweight image-conditioned controller can improve facial attribute editing by selecting ChordEdit transport parameters without fine-tuning the pretrained generator. The controller learned nonconstant parameter choices and imposed only a small latency overhead, but it did not consistently outperform a simpler validation-tuned direction-specific policy.
+We introduced **Adaptive Transport Control (ATC)**, a learned image-conditioned method for selecting ChordEdit transport parameters without fine-tuning the pretrained generator. The controller learned nonconstant parameter choices and imposed only a small latency overhead, but it did not consistently outperform a simpler validation-tuned direction-specific policy.
 
 The most pronounced experimental effect came from proximal refinement, which improved target-attribute success and reduced severe visual artifacts while lowering automatic and human-assessed identity preservation. Difficult cases such as eyeglasses removal further demonstrated that preserving the source image and successfully performing the requested edit are distinct objectives.
 
-The central conclusion is therefore qualified: adaptive parameter selection is computationally practical, but the tested controller does not establish a better editing–preservation trade-off than well-tuned fixed alternatives. Future work should determine when image-level adaptation provides information beyond editing direction, improve the reliability of candidate-quality supervision, and investigate whether richer transport actions can overcome failures shared by all current configurations.
+Our proposed adaptive transport-selection method is computationally practical and makes image-dependent decisions, but the tested controller does not establish a better editing–preservation trade-off than well-tuned fixed alternatives. Future work should determine when image-level adaptation provides information beyond editing direction, improve the reliability of candidate-quality supervision, and investigate whether richer transport actions can overcome failures shared by all current configurations.
 
 ## References
 
-[1] L. Lu, X. Chen, M. Guo, S. Li, J. Wang, and Y. Shi, “ChordEdit: One-step low-energy transport for image editing,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 14398–14407, 2026.
+[1] L. Lu, X. Chen, M. Guo, S. Li, J. Wang, and Y. Shi, “ChordEdit: One-step low-energy transport for image editing,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 14398–14407, 2026. https://openaccess.thecvf.com/content/CVPR2026/html/Lu_ChordEdit_One-Step_Low-Energy_Transport_for_Image_Editing_CVPR_2026_paper.html.
 
-[2] M. Li, J. Moebel, and M. Wang, “Rethinking one-step image editing through ChordEdit: Reproduction, simplification, and new insights,” *arXiv preprint arXiv:2606.14042*, 2026.
+[2] M. Li, J. Moebel, and M. Wang, “Rethinking one-step image editing through ChordEdit: Reproduction, simplification, and new insights,” *arXiv:2606.14042*, 2026. https://arxiv.org/abs/2606.14042.
 
-[3] Y. Choi et al., “StarGAN: Unified generative adversarial networks for multi-domain image-to-image translation,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 8789–8797, 2018.
+[3] Y. Choi *et al.*, “StarGAN: Unified generative adversarial networks for multi-domain image-to-image translation,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 8789–8797, 2018.
 
-[4] M. Liu et al., “STGAN: A unified selective transfer network for arbitrary image attribute editing,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 3673–3682, 2019.
+[4] M. Liu *et al.*, “STGAN: A unified selective transfer network for arbitrary image attribute editing,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 3673–3682, 2019.
 
-[5] S. Xu, Y. Huang, J. Pan, Z. Ma, and J. Chai, “Inversion-free image editing with language-guided diffusion models,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 9452–9461, 2024.
+[5] Y. Shen, J. Gu, X. Tang, and B. Zhou, “Interpreting the latent space of GANs for semantic face editing,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2020. https://arxiv.org/abs/1907.10786.
 
-[6] V. Kulikov, M. Kleiner, I. Huberman-Spiegelglas, and T. Michaeli, “FlowEdit: Inversion-free text-based editing using pre-trained flow models,” in *Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)*, 2025.
+[6] O. Patashnik, Z. Wu, E. Shechtman, D. Cohen-Or, and D. Lischinski, “StyleCLIP: Text-driven manipulation of StyleGAN imagery,” in *Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)*, pp. 2085–2094, 2021. https://doi.org/10.1109/ICCV48922.2021.00209.
 
-[7] A. Radford et al., “Learning transferable visual models from natural language supervision,” in *Proc. 38th Int. Conf. Machine Learning (ICML)*, pp. 8748–8763, 2021.
+[7] R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer, “High-resolution image synthesis with latent diffusion models,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2022. https://arxiv.org/abs/2112.10752.
 
-[8] Z. Liu, P. Luo, X. Wang, and X. Tang, “Deep learning face attributes in the wild,” in *Proc. IEEE Int. Conf. Computer Vision (ICCV)*, pp. 3730–3738, 2015.
+[8] A. Sauer, D. Lorenz, A. Blattmann, and R. Rombach, “Adversarial diffusion distillation,” in *Proc. European Conf. Computer Vision (ECCV)*, 2024. https://doi.org/10.1007/978-3-031-73016-0_6.
 
-[9] J. Deng, J. Guo, N. Xue, and S. Zafeiriou, “ArcFace: Additive angular margin loss for deep face recognition,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 4690–4699, 2019.
+[9] T. Brooks, A. Holynski, and A. A. Efros, “InstructPix2Pix: Learning to follow image editing instructions,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2023. https://arxiv.org/abs/2211.09800.
 
-[10] Stability AI, “SD-Turbo,” model documentation, Hugging Face. https://huggingface.co/stabilityai/sd-turbo.
+[10] A. Hertz, R. Mokady, J. Tenenbaum, K. Aberman, Y. Pritch, and D. Cohen-Or, “Prompt-to-Prompt image editing with cross-attention control,” in *Proc. Int. Conf. Learning Representations (ICLR)*, 2023. https://arxiv.org/abs/2208.01626.
 
-[11] ChordEdit Authors, “ChordEdit: Official implementation,” GitHub repository. https://github.com/ChordEdit/ChordEdit.
+[11] R. Mokady, A. Hertz, K. Aberman, Y. Pritch, and D. Cohen-Or, “Null-text inversion for editing real images using guided diffusion models,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 6038–6047, 2023. https://doi.org/10.1109/CVPR52729.2023.00585.
+
+[12] S. Xu, Y. Huang, J. Pan, Z. Ma, and J. Chai, “Inversion-free image editing with language-guided diffusion models,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, 2024. https://doi.org/10.1109/CVPR52733.2024.00903.
+
+[13] V. Kulikov, M. Kleiner, I. Huberman-Spiegelglas, and T. Michaeli, “FlowEdit: Inversion-free text-based editing using pre-trained flow models,” in *Proc. IEEE/CVF Int. Conf. Computer Vision (ICCV)*, 2025. https://doi.org/10.1109/ICCV51701.2025.01834.
+
+[14] A. Radford *et al.*, “Learning transferable visual models from natural language supervision,” in *Proc. 38th Int. Conf. Machine Learning (ICML)*, pp. 8748–8763, 2021.
+
+[15] F. Schroff, D. Kalenichenko, and J. Philbin, “FaceNet: A unified embedding for face recognition and clustering,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR)*, 2015. https://doi.org/10.1109/CVPR.2015.7298682.
+
+[16] J. Deng, J. Guo, N. Xue, and S. Zafeiriou, “ArcFace: Additive angular margin loss for deep face recognition,” in *Proc. IEEE/CVF Conf. Computer Vision and Pattern Recognition (CVPR)*, pp. 4690–4699, 2019.
+
+[17] G. Hinton, O. Vinyals, and J. Dean, “Distilling the knowledge in a neural network,” *NIPS Deep Learning and Representation Learning Workshop*, 2015. https://arxiv.org/abs/1503.02531.
+
+[18] Z. Liu, P. Luo, X. Wang, and X. Tang, “Deep learning face attributes in the wild,” in *Proc. IEEE Int. Conf. Computer Vision (ICCV)*, pp. 3730–3738, 2015.
+
+[19] I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in *Proc. Int. Conf. Learning Representations (ICLR)*, 2019. https://openreview.net/forum?id=Bkg6RiCqY7.
+
+[20] J. Cohen, “A coefficient of agreement for nominal scales,” *Educational and Psychological Measurement*, vol. 20, no. 1, pp. 37–46, 1960. https://doi.org/10.1177/001316446002000104.
+
+[21] J. Buolamwini and T. Gebru, “Gender shades: Intersectional accuracy disparities in commercial gender classification,” in *Proc. 1st Conf. Fairness, Accountability and Transparency*, PMLR, vol. 81, pp. 77–91, 2018. https://proceedings.mlr.press/v81/buolamwini18a.html.
 
 ---
 
