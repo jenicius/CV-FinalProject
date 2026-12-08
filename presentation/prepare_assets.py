@@ -1,4 +1,4 @@
-"""Assemble slide data and optionally extract verified, private qualitative panels."""
+"""Assemble slide data and extract verified, private qualitative panels."""
 from __future__ import annotations
 
 import argparse
@@ -70,9 +70,6 @@ def prepare(celeba, kaggle):
         }
     BUILD.mkdir(parents=True, exist_ok=True)
     write_json(BUILD / "data.json", data)
-    if celeba is None:
-        return
-
     from PIL import Image
 
     output = BUILD / "private-images"
@@ -85,8 +82,10 @@ def prepare(celeba, kaggle):
         for name, (sid, variants) in CASES.items():
             filename = requests[sid]["filename"]
             jpg = source(filename).getvalue()
-            center_crop_512(BytesIO(jpg)).save(output / f"{name}-source.png")
-            record = {"source": {"filename": filename, "sha256": sha256(jpg).hexdigest()}, "edits": {}}
+            source_png = output / f"{name}-source.png"
+            center_crop_512(BytesIO(jpg)).save(source_png)
+            record = {"source": {"filename": filename, "sha256": sha256(jpg).hexdigest(),
+                                 "png_sha256": sha256(source_png.read_bytes()).hexdigest()}, "edits": {}}
             for key, method, condition in variants:
                 png = read_edit(archives, method, condition, sid)
                 with Image.open(BytesIO(png)) as image:
@@ -108,7 +107,7 @@ def prepare(celeba, kaggle):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--celeba", type=Path, help="Authorized aligned CelebA ZIP or extracted JPEG directory")
+    parser.add_argument("--celeba", type=Path, required=True, help="Authorized aligned CelebA ZIP or extracted JPEG directory")
     parser.add_argument("--kaggle", type=Path, default=ROOT / "kaggle_output")
     args = parser.parse_args()
     prepare(args.celeba, args.kaggle)

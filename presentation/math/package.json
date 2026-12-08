@@ -1,0 +1,7 @@
+{
+  "name": "chordedit-math-runtime",
+  "private": true,
+  "dependencies": {
+    "mathjax-full": "3.2.2"
+  }
+}

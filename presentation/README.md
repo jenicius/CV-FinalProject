@@ -1,12 +1,12 @@
 # ChordEdit research presentation
 
-[Slide specification](SLIDE_SPEC.md) · [Paper](../reports/paper/main.tex) · [Public PowerPoint](slides.pptx) · [Public preview](preview.pdf)
+[Approved scientific sequence](SLIDE_SPEC.md) · [Paper](../reports/paper/main.tex)
 
-The 16-slide PowerPoint follows the approved research sequence. The public version uses labeled placeholders in five slides. The local version, **slides-local.pptx**, shows the corresponding held-out portraits and outputs. Text, labels, diagrams, and the paired interval plot are native PowerPoint objects. Slide 10 contains an editable table, and slide 12 has an editable chart with an embedded workbook. The equations on slides 3–8 use editable typeset text and vector fraction rules. The photographs in the local deck are embedded PNGs.
+The final 19-slide presentation is generated at `presentation/slides.pptx`. It contains all six held-out comparisons, plus Conclusion, References, and Thank You slides. The PPTX opens independently of the asset directory. The deck and its rendered previews contain restricted CelebA material and stay outside Git.
 
-## Build
+## Regenerate
 
-Run the commands from the repository root. The generator uses the Codex workspace bundle with Node.js, @oai/artifact-tool, @napi-rs/canvas, JSZip, and Python 3.11 or later. The presentation skill supplies the layout and finalization helpers. Set the following PowerShell variables to the paths reported by the Codex workspace dependencies tool and the installed Presentations skill.
+Run these commands from the repository root. The build uses the Codex workspace bundle for Node.js, Python, @oai/artifact-tool, JSZip, @napi-rs/canvas, and sharp. The Presentations skill supplies the shared layout and validation helpers. Set the paths below to your installed locations.
 
     $env:RUNTIME_NODE_MODULES = 'C:\path\to\bundle\dependencies\node\node_modules'
     $env:RUNTIME_PYTHON = 'C:\path\to\bundle\dependencies\python\python.exe'
@@ -14,26 +14,24 @@ Run the commands from the repository root. The generator uses the Codex workspac
     $deckNode = 'C:\path\to\bundle\dependencies\node\bin\node.exe'
     $deckSoffice = 'C:\Program Files\LibreOffice\program\soffice.com'
 
-The public build uses the committed experiment records. The Python preparation step recomputes aggregates and the paired bootstrap from recorded measurements. It runs no generation, evaluation models, or GPU jobs.
+Install MathJax using the committed pnpm lockfile. The image-preparation step requires Pillow and access to an authorized aligned CelebA ZIP or extracted JPEG directory. By default it reads the recovered experiment archives from `kaggle_output/`. Use `--kaggle` to select another archive directory.
 
-    & $env:RUNTIME_PYTHON presentation/prepare_assets.py
-    & $deckNode presentation/generate_slides.mjs --public
-    & $env:RUNTIME_PYTHON presentation/render_previews.py presentation/slides.pptx presentation/renders/public --soffice $deckSoffice
-    Copy-Item -LiteralPath presentation/renders/public/slides.pdf -Destination presentation/preview.pdf
-
-For the local version, use an aligned CelebA ZIP or extracted JPEG directory you are authorized to access, plus the verified recovered archives in the ignored kaggle_output directory. The optional --kaggle argument overrides that directory. Pillow is required for this extraction. PDF and PNG previews require LibreOffice Impress and pypdfium2.
-
+    pnpm --dir presentation/math install --frozen-lockfile --ignore-scripts
     & $env:RUNTIME_PYTHON presentation/prepare_assets.py --celeba 'C:\path\to\img_align_celeba.zip'
-    & $deckNode presentation/generate_slides.mjs --local
-    & $env:RUNTIME_PYTHON presentation/render_previews.py presentation/slides-local.pptx presentation/renders/local --soffice $deckSoffice
+    & $deckNode presentation/generate_slides.mjs
+    & $env:RUNTIME_PYTHON presentation/render_previews.py presentation/slides.pptx presentation/renders/final --soffice $deckSoffice
 
-Each rendering command writes a 16-page PDF and one PNG per slide. The generator verifies the 16:9 canvas, notes, package integrity, and editable table and chart. Both exported decks were visually checked in LibreOffice and PDFium. The public files were checked for embedded portraits and the local PowerPoint’s images were matched byte for byte to the prepared PNG inputs. Microsoft PowerPoint was unavailable for a separate desktop check.
+Preparation recomputes aggregates and paired bootstrap summaries from the existing measurement files. It extracts the source portraits and archived edits without invoking evaluation models or GPU generation. Rendering requires LibreOffice Impress and PDFium via `pypdfium2` and writes a 19-page PDF plus one high-resolution PNG per slide. To check portability, copy the PPTX into an empty directory and render that copy. The original asset paths are build inputs only.
 
-## Image provenance and access
+## Mathematical typography
 
-The local slides reuse individual pixels from the paper’s archived examples. They use the evaluation crop for the source portraits and uniform display scaling for the archived 512 × 512 edits. The slides have separately editable labels and captions.
+[Generation source](generate_slides.mjs) stores the original LaTeX strings for equations, notation inside diagrams, and quantitative callouts. [MathJax 3.2.2](math/package.json) typesets them as self-contained SVG glyph outlines. Each equation is embedded in the PowerPoint package with a 4× PNG fallback for viewers without SVG support. LibreOffice’s PDF export preserves the equation artwork as vectors. Edit formulas in the source to regenerate them. The prose, table, charts, and diagram shapes remain native PowerPoint elements.
 
-| Slide | Held-out request | Displayed outputs |
+## Private image provenance
+
+The generator embeds the evaluation crops of the source portraits and the exact archived edit PNGs. The approved captions and panel order are preserved. [Paper selection notes](../reports/paper/qualitative_selection.md) · [Recorded archive checksums](../docs/chordedit_recovery_checksums.json)
+
+| Slide | Held-out request | Displayed images |
 |---:|---|---|
 | 2 | test_smiling_add_199657 | Source and Original with refinement off and on |
 | 4 | test_mustache_add_198278 | Direction-specific at (1.0, 0.65) and ATC at (1.0, 0.75), both refined |
@@ -42,6 +40,4 @@ The local slides reuse individual pixels from the paper’s archived examples. T
 | 13 | test_smiling_add_183361 | Source, Direction-specific, and ATC, unrefined |
 | 14 | test_eyeglasses_remove_201339 | Source, Direction-specific, and ATC, unrefined |
 
-Preparation verifies checksums for baseline_outputs.zip, tuning_test_images.zip, and controller_test_images.zip. It matches the archive journals to the held-out manifest and score files for filename, edit direction, prompts, seed 42, policy action, and refinement state. It also verifies the byte-exact ATC–Original match on slide 13 and the ATC–Direction-specific match on slide 14. The ignored .build/private-assets.json records archive members, hashes, prompts, conditions, and corresponding measurements. The speaker notes include per-case metadata and research sources. [Paper image selection](../reports/paper/qualitative_selection.md) · [Archive checksums](../docs/chordedit_recovery_checksums.json)
-
-The portrait-inclusive deck, intermediate assets, and local previews are Git-ignored. Keep them in authorized local storage under the [CelebA terms](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html). The public presentation and preview contain no portraits or individual audit records.
+The preparation script checks archive hashes, source and target prompts, seed 42, policy actions, and refinement states against the recovered journals and measured outcomes. It verifies the byte-exact ATC–Original match on slide 13 and the ATC–Direction-specific match on slide 14. The private `.build/private-assets.json` records image hashes and request metadata. Keep the complete deck, image staging, and generated previews in authorized local storage. [CelebA terms](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html)

@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 import pypdfium2
 
 
-def render(deck: Path, output: Path, soffice: str) -> None:
+def render(deck: Path, output: Path, soffice: str, expected_slides: int) -> None:
     output.mkdir(parents=True, exist_ok=True)
     pdf = output / f"{deck.stem}.pdf"
     with TemporaryDirectory(prefix=".chordedit-render-", dir=output) as temp:
@@ -22,8 +22,8 @@ def render(deck: Path, output: Path, soffice: str) -> None:
         )
         staged_pdf = staging / pdf.name
         with pypdfium2.PdfDocument(staged_pdf) as document:
-            if len(document) != 16:
-                raise ValueError(f"{pdf}: expected 16 slides, got {len(document)}")
+            if len(document) != expected_slides:
+                raise ValueError(f"{pdf}: expected {expected_slides} slides, got {len(document)}")
             for idx, page in enumerate(document, 1):
                 try:
                     page.render(scale=2).to_pil().save(output / f"slide-{idx:02}.png")
@@ -37,5 +37,6 @@ if __name__ == "__main__":
     parser.add_argument("deck", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--soffice", default="soffice")
+    parser.add_argument("--expected-slides", type=int, default=19)
     args = parser.parse_args()
-    render(args.deck.resolve(), args.output.resolve(), args.soffice)
+    render(args.deck.resolve(), args.output.resolve(), args.soffice, args.expected_slides)

@@ -33,5 +33,8 @@ rater_[0-9]*.csv
 
 # Local slide builds, especially portrait-inclusive decks and previews.
 /presentation/.build/
+/presentation/math/node_modules/
+/presentation/slides.pptx
 /presentation/slides-local.pptx
+/presentation/preview.pdf
 /presentation/renders/

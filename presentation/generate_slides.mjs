@@ -3,6 +3,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { addEquationFallbacks, equation } from "./math/equation_art.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(here);
@@ -17,6 +18,7 @@ const require = createRequire(path.join(modules, "_chordedit.cjs"));
 const { Presentation, PresentationFile } = await import(pathToFileURL(require.resolve("@oai/artifact-tool")).href);
 const { createCanvas } = require("@napi-rs/canvas");
 const JSZip = require("jszip");
+const sharp = require("sharp");
 const container = path.join(skill, "container_tools");
 const { makeSpeakerNotesParagraphs, finalizePresentation } = await import(pathToFileURL(path.join(container, "artifact_tool_utils.mjs")).href);
 const { defineLayoutSlot, fillLayoutSlot, addSlideNumber } = await import(pathToFileURL(path.join(container, "native_layout_slots.mjs")).href);
@@ -28,23 +30,33 @@ const H = 720;
 const X = 70;
 const BW = 1140;
 const C = {
-  white: "#FFFFFF", ink: "#192534", muted: "#4B5D70", blue: "#255786",
-  tint: "#EAF2F9", pale: "#F2F5F8", line: "#D5DEE7", grayBar: "#8595A6",
+  white: "#FFFFFF", paper: "#F8FAFC", ink: "#1F2937", muted: "#52637A", blue: "#285D93",
+  navy: "#142B49", darkNavy: "#0D1B2A", accent: "#3776B6", ice: "#C9DAEC",
+  tint: "#EBF2FA", pale: "#F1F5F9", line: "#D4DFEA", grayBar: "#8497AD",
 };
 const FONT = "Arial";
-const MATH = FONT;
 const OFF = "no_refinement";
 const ON = "refinement";
+const tex = String.raw;
+const centered = { align: "center" };
+const centeredInline = { align: "center", display: false };
+const researchTitle = "Adaptive Transport Control for\nFacial Attribute Editing with ChordEdit";
+const references = [
+  ["chord", "[1]", "L. Lu et al.", "ChordEdit: One-Step Low-Energy Transport for Image Editing", "CVPR, 2026", "https://arxiv.org/abs/2602.19083"],
+  ["followup", "[2]", "M. Li, J. Moebel, and M. Wang", "Rethinking One-Step Image Editing through ChordEdit: Reproduction, Simplification, and New Insights", "arXiv:2606.14042, 2026", "https://doi.org/10.48550/arXiv.2606.14042"],
+  ["clip", "[3]", "A. Radford et al.", "Learning Transferable Visual Models from Natural Language Supervision", "ICML, 2021", "https://proceedings.mlr.press/v139/radford21a.html"],
+  ["face", "[4]", "J. Deng, J. Guo, N. Xue, and S. Zafeiriou", "ArcFace: Additive Angular Margin Loss for Deep Face Recognition", "CVPR, 2019", "https://doi.org/10.1109/CVPR.2019.00482"],
+  ["celeba", "[5]", "Z. Liu, P. Luo, X. Wang, and X. Tang", "Deep Learning Face Attributes in the Wild", "ICCV, 2015", "https://doi.org/10.1109/ICCV.2015.425"],
+  ["sd", "[6]", "A. Sauer, D. Lorenz, A. Blattmann, and R. Rombach", "Adversarial Diffusion Distillation", "ECCV 2024 proceedings, Springer, 2025", "https://doi.org/10.1007/978-3-031-73016-0_6"],
+];
 const sources = {
-  paper: "[1] Tang, Vo, and Le, project manuscript, reports/paper/main.tex.",
-  chord: "[2] Lu et al., ChordEdit, project bibliography; https://arxiv.org/abs/2602.19083.",
-  clip: "[3] Radford et al., Learning Transferable Visual Models from Natural Language Supervision; https://proceedings.mlr.press/v139/radford21a.html.",
-  face: "[4] Deng et al., ArcFace; https://openaccess.thecvf.com/content_CVPR_2019/html/Deng_ArcFace_Additive_Angular_Margin_Loss_for_Deep_Face_Recognition_CVPR_2019_paper.html.",
-  celeba: "[5] Liu et al., CelebA; https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html.",
-  archive: "[6] reports/paper/qualitative_selection.md; docs/chordedit_recovery_checksums.json; manifests/test.jsonl.",
-  uncertainty: "[7] reports/paper/appendices/generated_tables.tex; scripts/build_paper_appendix.py.",
-  audit: "[8] reports/paper/human_audit_aggregates.json; docs/blinded_audit.md.",
-  efficiency: "[9] reports/efficiency/efficiency_*.json; reports/paper/offline_workload.json.",
+  ...Object.fromEntries(references.map(([key, number, authors, title, venue, url]) =>
+    [key, number + " " + authors + " " + title + ". " + venue + ". " + url])),
+  paper: "Tang, Vo, and Le, project manuscript, reports/paper/main.tex.",
+  archive: "Qualitative case selection and verified recovered archives. reports/paper/qualitative_selection.md, docs/chordedit_recovery_checksums.json, manifests/test.jsonl.",
+  uncertainty: "Paired bootstrap and per-direction results. reports/paper/appendices/generated_tables.tex, scripts/build_paper_appendix.py.",
+  audit: "Audit aggregates and protocol. reports/paper/human_audit_aggregates.json, docs/blinded_audit.md.",
+  efficiency: "Benchmark records and offline workload. reports/efficiency/efficiency_*.json, reports/paper/offline_workload.json.",
 };
 const noLine = { fill: "none", width: 0, style: "solid" };
 const position = (left, top, width, height) => ({ left, top, width, height });
@@ -81,7 +93,12 @@ function node(s, x, y, w, h, heading, caption = "", treatment = "plain") {
   label(s, heading, x + 7, y + (caption ? 7 : 0), w - 14, caption ? h / 2 : h, 15, {
     align: "center", bold: true, color: ink,
   });
-  if (caption) label(s, caption, x + 4, y + h / 2, w - 8, h / 2 - 4, 14, { align: "center", color: C.muted });
+  if (typeof caption === "string" && caption) {
+    label(s, caption, x + 4, y + h / 2, w - 8, h / 2 - 4, 14, { align: "center", color: C.muted });
+  } else if (caption?.latex) {
+    equation(s, heading + " notation", caption.latex, x + 6, y + h * 0.7, w - 12, 14,
+      { ...centeredInline, color: C.muted });
+  }
   return box;
 }
 function section(s, value, x, y, w = 500) {
@@ -109,144 +126,63 @@ function panels(s, key, entries, x, y, side, gap, images) {
   entries.forEach(([variant, caption], i) => {
     const left = x + i * (side + gap);
     const id = key + "-" + variant;
-    if (images.has(id)) {
-      const bytes = images.get(id);
-      s.images.add({ name: id, alt: caption + " for " + data.cases[key].sample_id,
-        blob: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
-        contentType: "image/png", fit: "contain", position: position(left, y, side, side) });
+    const bytes = images.get(id);
+    if (!bytes) throw new Error("Missing verified experimental asset " + id);
+    s.images.add({ name: id, alt: (caption.latex ?? caption) + " for " + data.cases[key].sample_id,
+      blob: bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+      contentType: "image/png", fit: "contain", position: position(left, y, side, side) });
+    if (caption.latex) {
+      equation(s, "Timestep for " + id, caption.latex, left, y + side + 20, side, 16, centeredInline);
     } else {
-      shape(s, id + " private portrait placeholder", left, y, side, side, C.pale, border());
-      label(s, "Portrait withheld", left + 3, y + side / 2 - 17, side - 6, 34, side < 125 ? 10.5 : 13,
-        { align: "center", color: C.muted });
+      label(s, caption, left - 5, y + side + 4, side + 10, 30, 14, { align: "center", bold: true });
     }
-    label(s, caption, left - 5, y + side + 4, side + 10, 30, side < 135 ? 12 : 14, { align: "center", bold: true });
   });
 }
 const source = ["source", "Source"];
 const defaultPanels = [source, ["direction", "Direction-specific"], ["atc", "ATC"]];
 
-// Math is authored as editable vector text and fraction rules. The small layout
-// tree makes the distinction between an operator, a script, and a fraction explicit.
-const roman = value => ({ value, upright: true });
-const script = (base, sub, sup) => ({ base, sub, sup });
-const frac = (numerator, denominator) => ({ numerator, denominator });
-const eq = (...parts) => parts;
-const op = value => roman(" " + value + " ");
-const sub = (base, index) => script(base, index);
-const sup = (base, index) => script(base, null, index);
-const halfPt = size => Math.round(size * 2) / 2;
-function mathWidth(value, size, italic) {
-  canvas.font = (italic ? "italic " : "") + (size * 4 / 3) + "px " + JSON.stringify(MATH);
-  return canvas.measureText(value).width;
-}
-function mathBox(part, rawSize) {
-  const size = halfPt(rawSize);
-  const px = size * 4 / 3;
-  if (Array.isArray(part)) {
-    const parts = part.filter(item => item !== null).map(item => mathBox(item, size));
-    let x = 0;
-    const marks = parts.flatMap(p => {
-      const result = p.marks.map(mark => ({ ...mark, x: mark.x + x }));
-      x += p.width;
-      return result;
-    });
-    return { width: x, marks };
-  }
-  if (part.numerator) {
-    const above = mathBox(part.numerator, size * 0.92);
-    const below = mathBox(part.denominator, size * 0.92);
-    const width = Math.max(above.width, below.width) + 11;
-    const center = (box, y) => box.marks.map(mark => ({ ...mark, x: mark.x + (width - box.width) / 2, y: mark.y + y }));
-    return { width, marks: [
-      ...center(above, -px * 0.59), { rule: true, x: 0, y: 0, width }, ...center(below, px * 0.59),
-    ] };
-  }
-  if (part.base) {
-    const base = mathBox(part.base, size);
-    const above = part.sup ? mathBox(part.sup, size * 0.66) : { width: 0, marks: [] };
-    const below = part.sub ? mathBox(part.sub, size * 0.66) : { width: 0, marks: [] };
-    const attach = (box, y) => box.marks.map(mark => ({ ...mark, x: mark.x + base.width, y: mark.y + y }));
-    return { width: base.width + Math.max(above.width, below.width) + 0.8, marks: [
-      ...base.marks, ...attach(above, -px * 0.34), ...attach(below, px * 0.32),
-    ] };
-  }
-  const value = typeof part === "string" ? part : part.value;
-  const italic = typeof part === "string" && /[A-Za-zα-ω]/u.test(value);
-  const padLeft = value.match(/^ +/)?.[0].length ?? 0;
-  const padRight = value.match(/ +$/)?.[0].length ?? 0;
-  const visible = value.trim();
-  const dx = padLeft * px * 0.24;
-  const width = dx + mathWidth(visible, size, italic) + padRight * px * 0.24;
-  return { width, marks: visible ? [{ value: visible, italic, size, x: dx, y: 0, px, width: width - dx }] : [] };
-}
-function equation(s, name, expression, x, mid, w, size = 25, align = "left") {
-  const box = mathBox(expression, size);
-  if (box.width > w + 1) throw new Error(name + " exceeds its equation frame (" + box.width + " > " + w + ")");
-  const left = x + (align === "center" ? (w - box.width) / 2 : 0);
-  box.marks.forEach((m, index) => {
-    if (m.rule) {
-      line(s, name + " fraction rule " + index, left + m.x, mid + m.y, m.width, 1.45, C.ink);
-    } else {
-      label(s, m.value, left + m.x, mid + m.y - m.px * 0.72, m.width + 9, m.px * 1.44, m.size,
-        { name: name + " / " + (index + 1) + " " + m.value, face: MATH, italic: m.italic });
-    }
-  });
-}
-const z0 = sub("z", "0");
-const zt = sub("z", "t");
-const ztr = sub("z", roman("tr"));
-const zc = sub("z", "c");
-const cs = sub("c", "s");
-const ct = sub("c", "t");
-const tc = sub("t", "c");
-const P = sub("P", "θ");
-const R = sub("R", "θ");
-const uhat = sub("u\u0302", "θ");
-const sigma = t => sub("σ", t);
-const alpha = t => sub("α", t);
-const utility = (letter, condition) => script(letter, "i", eq("(", condition, ")"));
-const action = eq("(", "a", ")");
-const ubar = sub("U\u0304", "i");
-const calA = roman("𝒜");
-const calL = roman("ℒ");
-const pi = sub("π", "ψ");
-const prob = script("p", "i", roman("∗"));
-const y = condition => sup("y", eq("(", condition, ")"));
-const arg = eq(sub(roman("arg max"), eq("a", op("∈"), calA)));
-
 function titleLayouts(deck) {
   const master = deck.masters.add("ChordEdit");
   const cover = deck.layouts.add("Research cover");
   const content = deck.layouts.add("Research content");
-  for (const layout of [cover, content]) layout.setParentLayoutId(master.id);
+  const closing = deck.layouts.add("Research closing");
+  for (const layout of [cover, content, closing]) layout.setParentLayoutId(master.id);
+  shape(content, "Navy header", 0, 0, W, 101, C.navy);
+  line(content, "Header accent", 0, 101, W, 4, C.accent);
   const coverTitle = defineLayoutSlot(cover, {
     name: "Title", type: "title", index: 0, position: position(X, 161, 1125, 226),
-    style: font(45, { bold: true, vertical: "top", wrap: "square" }),
+    style: font(45, { bold: true, color: C.white, vertical: "top", wrap: "square" }),
   });
   const title = defineLayoutSlot(content, {
-    name: "Title", type: "title", index: 0, position: position(X, 54, BW, 62),
-    style: font(32, { bold: true }),
+    name: "Title", type: "title", index: 0, position: position(X, 16, BW, 67),
+    style: font(32, { bold: true, color: C.white }),
+  });
+  const closeTitle = defineLayoutSlot(closing, {
+    name: "Title", type: "title", index: 0, position: position(X, 198, BW, 107),
+    style: font(64, { bold: true, color: C.white, align: "center" }),
   });
   addSlideNumber(content, { position: position(1176, 659, 34, 26), style: font(12, { align: "right", color: C.muted }) });
-  return { cover, coverTitle, content, title };
+  return { cover, coverTitle, content, title, closing, closeTitle };
 }
 function newSlide(deck, layout, slot, value) {
-  const s = deck.slides.add({ layoutId: layout.id, background: { fill: C.white } });
+  const regular = layout.name === "Research content";
+  const s = deck.slides.add({ layoutId: layout.id, background: { fill: regular ? C.paper : C.darkNavy } });
   const title = fillLayoutSlot(s, slot, value);
-  if (layout.name === "Research content") {
+  if (regular) {
     canvas.font = 'bold 42.6667px Arial';
     const width = canvas.measureText(value).width;
-    if (width > 1100) title.text.style = font(Math.max(28, Math.floor((32 * 1100 / width) * 2) / 2), { bold: true });
+    if (width > 1100) {
+      title.text.style = font(Math.max(28, Math.floor((32 * 1100 / width) * 2) / 2), { bold: true, color: C.white });
+    }
   }
   return s;
 }
 
 function introduction(deck, layout, images) {
-  const s = newSlide(deck, layout.cover, layout.coverTitle,
-    "Adaptive Transport Control for\nFacial Attribute Editing with ChordEdit");
-  line(s, "Cover rule", X, 414, 72, 4, C.blue);
-  label(s, "Tang Xuan Bac · Vo Gia Huy · Le Dai King", X, 439, BW, 42, 22, { bold: true });
-  label(s, "University of Science, Vietnam National University Ho Chi Minh City", X, 487, BW, 37, 20, { color: C.muted });
+  const s = newSlide(deck, layout.cover, layout.coverTitle, researchTitle);
+  line(s, "Cover rule", X, 414, 88, 4, C.accent);
+  label(s, "Tang Xuan Bac, Vo Gia Huy, and Le Dai King", X, 439, BW, 42, 22, { bold: true, color: C.white });
+  label(s, "University of Science, Vietnam National University Ho Chi Minh City", X, 487, BW, 37, 20, { color: C.ice });
   note(s, ["Introduce Adaptive Transport Control as the proposed method for learned ChordEdit parameter selection."], ["paper", "chord"]);
 
   const o = newSlide(deck, layout.content, layout.title, "Facial Attribute Editing Has Competing Objectives");
@@ -284,36 +220,45 @@ function chordedit(deck, l, images) {
   link(s, t, residual, "right", "left", "elbow");
   link(s, c, residual, "right", "left", "elbow");
   section(s, "Noising the encoded portrait", X, 411, 515);
-  equation(s, "Noisy latent", eq(z0, op("="), "E(x),", roman("   "), zt, op("="), alpha("t"), z0,
-    op("+"), sigma("t"), "ε,", roman("   "), "ε", op("∼"), "𝒩", roman("(0,"), "I", roman(")")), X, 477, 554, 22);
+  equation(s, "Noisy latent", tex`z_0=E(x),\; z_t=\alpha_t z_0+\sigma_t\epsilon,\;
+    \epsilon\sim\mathcal N(0,I)`, X, 477, 556, 23);
   section(s, "One clean-latent estimate per prompt", 655, 411, 555);
-  equation(s, "Clean prediction", eq(P, "(", zt, ", t, c)", op("="),
-    frac(eq(zt, op("−"), sigma("t"), sub("ε\u0302", "θ"), "(", zt, ", t, c)"), alpha("t"))), 655, 477, 550, 24);
-  line(s, "Residual separator", X, 543, BW);
-  equation(s, "Residual", eq(R, "(", z0, ", t)", op("="), P, "(", zt, ", t, ", ct, ")",
-    op("−"), P, "(", zt, ", t, ", cs, ")"), X, 597, BW, 30, "center");
-  foot(s, "The frozen predictor sees the same noisy latent under both prompts.");
+  equation(s, "Clean prediction", tex`P_\theta(z_t,t,c)=
+    \frac{z_t-\sigma_t\hat{\epsilon}_\theta(z_t,t,c)}{\alpha_t}`, 655, 490, 550, 28);
+  shape(s, "Residual equation highlight", X, 551, BW, 91, C.tint);
+  equation(s, "Source–target residual", tex`R_\theta(z_0,t)=P_\theta(z_t,t,c_{\mathrm{t}})-P_\theta(z_t,t,c_{\mathrm{s}})`,
+    X, 597, BW, 35, centered);
+  foot(s, "The frozen SD-Turbo backbone sees the same noisy latent under both prompts [1, 6].");
   note(s, ["E is the frozen VAE encoder. Pθ is a clean-latent estimate formed with the pretrained noise predictor.",
-    "Use the same normalized timestep and noise realization under both prompts. The subtraction is target minus source."], ["paper", "chord"]);
+    "Use the same normalized timestep and noise realization under both prompts. The subtraction is target minus source."], ["paper", "chord", "sd"]);
 
   const p = newSlide(deck, l.content, l.title, "Two Parameters Control ChordEdit’s Edit");
   section(p, "Stabilized transport field", X, 146, 620);
-  equation(p, "Stabilized field", eq(uhat, "(", z0, "; τ, δ)", op("="),
-    frac(eq("(τ + δ)", R, "(", z0, ", τ)", op("+"), "δ", R, "(", z0, ", τ + δ)"), "τ + 2δ")),
-    X, 224, 652, 24);
+  equation(p, "Stabilized field", tex`\hat u_\theta(z_0;\tau,\delta)=
+    \frac{(\tau+\delta)R_\theta(z_0,\tau)+\delta R_\theta(z_0,\tau+\delta)}{\tau+2\delta}`,
+    X, 224, 682, 25);
   section(p, "Transport update", X, 305, 620);
-  equation(p, "Transport update", eq(ztr, op("="), z0, op("+"), "λ", uhat, "(", z0, "; τ, δ)"),
-    X, 369, 650, 29);
+  equation(p, "Transport update", tex`z_{\mathrm{tr}}=z_0+\lambda\hat u_\theta(z_0;\tau,\delta)`,
+    X, 364, 650, 32);
   const start = node(p, X, 426, 164, 55, "Encoded latent");
   const end = node(p, 511, 426, 186, 55, "Transported latent", "", "active");
   link(p, start, end);
-  label(p, "λ scales the step · τ sets the time", 237, 398, 271, 30, 12.5, { align: "center", color: C.muted });
-  label(p, "Fixed offset δ = 0.15 · Original default (λ, τ) = (1.0, 0.75)", X, 514, 670, 37, 16);
+  equation(p, "Transport parameter roles", tex`\lambda\ \text{scales the step},\quad\tau\ \text{sets the timestep}`,
+    237, 400, 271, 12, { ...centeredInline, color: C.muted });
+  label(p, "Fixed offset", X, 513, 110, 37, 15, { color: C.muted });
+  equation(p, "Fixed offset", tex`\delta=0.15`, 186, 532, 99, 16, { display: false });
+  label(p, "Original default", 312, 513, 132, 37, 15, { color: C.muted });
+  equation(p, "Released default action", tex`(\lambda,\tau)=(1.0,0.75)`, 459, 532, 235, 16, { display: false });
   section(p, "A matched mustache edit", 760, 146, 442);
-  panels(p, "timestep", [["early", "τ = 0.65"], ["late", "τ = 0.75"]], 760, 196, 208, 26, images);
-  label(p, "Same λ = 1.0 and refinement on.\nThe classifier accepts only τ = 0.75.", 760, 452, 440, 83, 17,
+  panels(p, "timestep", [["early", { latex: tex`\tau=0.65` }], ["late", { latex: tex`\tau=0.75` }]],
+    760, 196, 208, 26, images);
+  label(p, "Both use", 760, 449, 88, 29, 16);
+  equation(p, "Matched strength", "\\lambda=1.0", 851, 464, 103, 16, { display: false });
+  label(p, "with refinement on.", 932, 449, 266, 29, 16);
+  label(p, "Only the later timestep passes the classifier.", 760, 490, 449, 40, 16,
     { wrap: "square", vertical: "top" });
   take(p, "ATC learns which pair to use for a given portrait and direction.");
+  foot(p, "Stabilized field and released default from ChordEdit [1].");
   note(p, [
     "The two residual evaluations are at τ and τ + δ. The released default uses λ = 1.0, τ = 0.75 and δ = 0.15.",
     "The matched comparison fixes λ, the refinement state, seed and prompts. A distinct mustache is visible in the later-timestep result.",
@@ -322,31 +267,31 @@ function chordedit(deck, l, images) {
 }
 
 function controller(deck, l) {
-  const s = newSlide(deck, l.content, l.title, "Our Method · Adaptive Transport Control");
+  const s = newSlide(deck, l.content, l.title, "Adaptive Transport Control");
   const input1 = node(s, X, 157, 138, 60, "Portrait");
   const input2 = node(s, X, 250, 138, 60, "Edit direction");
-  const clip = node(s, 245, 150, 196, 74, "CLIP ViT-B/32", "Frozen · 512-D", "frozen");
+  const clip = node(s, 245, 150, 196, 74, "CLIP ViT-B/32", "Frozen, 512-D", "frozen");
   const hot = node(s, 245, 243, 196, 74, "One-hot encoding", "8-D direction");
   const concat = node(s, 477, 195, 146, 77, "Concatenate", "520-D input");
-  const mlp = node(s, 658, 195, 157, 77, "Trainable MLP", "128 → 128 → 6", "active");
-  const choose = node(s, 850, 195, 154, 77, "Argmax", "Six logits → (λ, τ)");
+  const mlp = node(s, 658, 195, 157, 77, "Trainable MLP", { latex: tex`128\to128\to6` }, "active");
+  const choose = node(s, 850, 195, 154, 77, "Argmax", { latex: tex`(\lambda,\tau)` });
   const edit = node(s, 1039, 195, 171, 77, "ChordEdit", "Frozen generator", "frozen");
   link(s, input1, clip); link(s, input2, hot);
   link(s, clip, concat, "right", "left", "elbow");
   link(s, hot, concat, "right", "left", "elbow");
   link(s, concat, mlp); link(s, mlp, choose); link(s, choose, edit);
   section(s, "Image and direction features", X, 360, 535);
-  equation(s, "Controller input", eq("h(x, d)", op("="), roman("["), frac(eq(sub("f", "I"), "(x)"),
-    eq("‖", sub("f", "I"), "(x)", sub(roman("‖"), "2"))), roman(" ; "), sub("e", "d"),
-    roman("]"), op("∈"), sup(roman("ℝ"), "520")), X, 433, 550, 23);
+  equation(s, "Controller feature vector", tex`h(x,d)=
+    \left[\frac{f_I(x)}{\lVert f_I(x)\rVert_2};\,e_d\right]\in\mathbb R^{520}`,
+    X, 444, 535, 27);
   section(s, "Learned action policy", 650, 360, 550);
-  equation(s, "Selected action", eq(sup("a", roman("∗")), "(x, d)", op("="), arg, roman(" "), pi,
-    "(a", op("∣"), "h(x, d))"),
-    650, 433, 550, 24);
+  equation(s, "Selected action", tex`a^*(x,d)=\operatorname*{arg\,max}_{a\in\mathcal A}\,
+    \pi_\psi\!\left(a\mid h(x,d)\right)`, 650, 444, 560, 28);
   section(s, "Six candidate actions", X, 523);
-  equation(s, "Action grid", eq(calA, op("="), roman("{0.5, 0.7, 1.0}"), op("×"), roman("{0.65, 0.75}"),
-    roman(",   |"), calA, roman("| = 6")), 345, 539, 860, 25);
+  equation(s, "Action grid", tex`\mathcal A=\{0.5,0.7,1.0\}\times\{0.65,0.75\},
+    \qquad |\mathcal A|=6`, 345, 539, 860, 27);
   take(s, "Inference selects one action and runs the frozen editor once.");
+  foot(s, "Frozen CLIP image features [3]. ChordEdit supplies the editor [1].");
   note(s, [
     "The projected CLIP ViT-B/32 image embedding is L2 normalized and concatenated with an eight-dimensional one-hot edit direction.",
     "Only the MLP trains. It has two 128-unit hidden layers with ReLU and dropout during training, then six logits. There is no inference-time action search or generator fine-tuning.",
@@ -354,24 +299,27 @@ function controller(deck, l) {
 
   const v = newSlide(deck, l.content, l.title, "Every Candidate Receives an Automatic Utility");
   section(v, "Target success", X, 175, 340);
-  equation(v, "Target-success indicator", eq(utility("A", "r"), action, op("="), roman("𝟙"),
-    roman("[threshold met]")), X, 238, 363, 22);
-  label(v, "Frozen attribute classifier", X, 288, 351, 26, 15, { color: C.muted });
+  equation(v, "Target-success indicator", tex`A_i^{(r)}(a)=\mathbf 1\,[\text{threshold met}]`, X, 238, 363, 23);
+  label(v, "Frozen attribute classifier [3]", X, 288, 351, 26, 15, { color: C.muted });
   section(v, "Signed confidence margin", 465, 175, 348);
-  equation(v, "Margin range", eq(utility("m", "r"), action, op("∈"), roman("[−1, 1]")), 465, 238, 348, 24);
+  equation(v, "Margin range", tex`m_i^{(r)}(a)\in[-1,1]`, 465, 238, 348, 25);
   label(v, "Threshold-normalized and clipped", 465, 288, 348, 26, 15, { color: C.muted });
   section(v, "Identity similarity", 855, 175, 354);
-  equation(v, "ArcFace similarity", eq(utility("s", "r"), action, op("="), "ϕ(", sub("x", "i"), ")",
-    sup(roman(""), roman("⊤")), "ϕ(", utility("y", "r"), action, ")"), 855, 238, 353, 23);
-  label(v, "Frozen ArcFace · cosine on valid faces", 855, 288, 354, 26, 15, { color: C.muted });
+  equation(v, "ArcFace similarity", tex`s_i^{(r)}(a)=\phi(x_i)^\top\phi\!\left(y_i^{(r)}(a)\right)`,
+    855, 238, 353, 22.5);
+  label(v, "ArcFace cosine on valid faces [4]", 855, 288, 354, 26, 15, { color: C.muted });
   shape(v, "Utility equation background", X, 352, BW, 142, C.tint);
   section(v, "Valid-face utility", X + 25, 369, 310);
-  equation(v, "Candidate utility", eq(utility("U", "r"), action, op("="), utility("A", "r"), action,
-    op("+"), roman("0.25 "), utility("m", "r"), action, op("+"), roman("0.5 clip("),
-    utility("s", "r"), action, roman(", 0, 1)")), X + 25, 438, BW - 50, 30, "center");
-  label(v, "Unusable face pair  −1     ·     Generation failure  −2", X, 524, BW, 46, 18, { color: C.muted });
+  equation(v, "Candidate utility", tex`U_i^{(r)}(a)=A_i^{(r)}(a)+0.25\,m_i^{(r)}(a)+
+    0.5\,\operatorname{clip}\left(s_i^{(r)}(a),0,1\right)`, X + 25, 438, BW - 50, 32, centered);
+  label(v, "Unusable face pair", X, 524, 180, 46, 18, { color: C.muted });
+  equation(v, "Utility for an unusable face pair", "-1", 285, 548, 56, 20, { display: false });
+  label(v, "Generation failure", 381, 524, 181, 46, 18, { color: C.muted });
+  equation(v, "Utility for a generation failure", "-2", 585, 548, 56, 20, { display: false });
   take(v, "The utility is an automatic proxy for candidate quality.");
-  foot(v, "i = request · a = action · r = refinement state (off or on)");
+  equation(v, "Utility notation", tex`i=\text{request},\quad a=\text{action},\quad r\in\{0,1\}`,
+    X, 675, 335, 13, { display: false, color: C.muted });
+  label(v, "Refinement states are off and on.", 411, 661, 430, 25, 13, { color: C.muted });
   note(v, [
     "For attribute presence, classifier probability at or above the frozen threshold succeeds. For absence, the probability must be strictly below the threshold.",
     "The margin changes sign across the target threshold. It divides the desired-side difference by 1 − threshold for presence or by threshold for absence, then clips to [−1, 1].",
@@ -382,29 +330,26 @@ function controller(deck, l) {
 function supervision(deck, l) {
   const s = newSlide(deck, l.content, l.title, "Soft Action Targets Supervise the Controller");
   const stages = [
-    ["Generate edits", "6 actions × 2 states", "plain"],
+    ["Generate edits", "6 actions, both states", "plain"],
     ["Score each edit", "Frozen evaluators", "frozen"],
     ["Average utility", "Across both states", "plain"],
-    ["Apply softmax", "Temperature 0.25", "plain"],
+    ["Apply softmax", { latex: tex`T=0.25` }, "plain"],
     ["Fit the MLP", "KL matching", "active"],
   ].map(([heading, detail, treatment], i) => node(s, X + 234 * i, 154, 204, 77, heading, detail, treatment));
   stages.slice(1).forEach((stage, i) => link(s, stages[i], stage));
-  section(s, "Utility averaged over refinement states", X, 284, 495);
-  equation(s, "Average utility", eq(ubar, action, op("="),
-    frac(eq(utility("U", "0"), action, op("+"), utility("U", "1"), action), roman("2"))),
-    X, 359, 476, 25);
-  section(s, "Soft target for each action", 590, 284, 608);
-  equation(s, "Soft target", eq(prob, action, op("="), frac(
-    eq(roman("exp("), ubar, action, roman("/"), "T", ")"),
-    eq(sub(roman("∑"), eq("b", op("∈"), calA)), roman(" exp("), ubar, "(b)", roman("/"), "T", ")")),
-    roman(",   "), "T", op("="), roman("0.25")), 590, 359, 615, 25);
-  line(s, "Objective separator", X, 443, BW);
-  section(s, "Minimize over controller weights ψ", X, 469, 650);
-  equation(s, "KL objective", eq(calL, "(ψ)", op("="), frac(roman("1"), "N"),
-    roman(" "), script(roman("∑"), "i = 1", "N"), roman(" "), sub("D", roman("KL")),
-    "(", prob, roman(" ‖ "), pi, roman("(· ∣ "), sub("h", "i"), roman("))")),
-    X, 550, BW, 30, "center");
-  foot(s, "hᵢ = h(xᵢ, dᵢ) · At inference, ATC picks the highest-scoring action.");
+  section(s, "Utility averaged over refinement states", X, 264, 495);
+  equation(s, "Average utility", tex`\bar U_i(a)=\frac{U_i^{(0)}(a)+U_i^{(1)}(a)}{2}`, X, 363, 476, 29);
+  section(s, "Soft target for each action", 590, 264, 608);
+  equation(s, "Soft target", tex`p_i^*(a)=\frac{\exp\bigl(\bar U_i(a)/T\bigr)}
+    {\sum_{b\in\mathcal A}\exp\bigl(\bar U_i(b)/T\bigr)}`, 590, 363, 615, 27);
+  shape(s, "KL equation highlight", X, 454, BW, 174, C.tint);
+  section(s, "Minimize over controller weights", X + 24, 468, 650);
+  equation(s, "KL objective", tex`\mathcal L(\psi)=\frac{1}{N}\sum_{i=1}^N
+    D_{\mathrm{KL}}\!\left(p_i^*\,\middle\|\,\pi_\psi(\cdot\mid h_i)\right)`,
+    X + 24, 551, BW - 48, 34, centered);
+  equation(s, "Input to the controller at request i", tex`h_i=h(x_i,d_i)`, X, 675, 132, 13,
+    { display: false, color: C.muted });
+  label(s, "At inference, ATC picks the highest-scoring action.", 214, 661, 830, 25, 13, { color: C.muted });
   note(s, [
     "For each training request all six actions are generated and evaluated in both refinement states. Average the valid or failure utility over the two states.",
     "Temperature 0.25 yields a soft distribution over actions. Minimize the mean KL divergence from that target distribution to the MLP policy. The deployment policy uses argmax and invokes ChordEdit once for the requested refinement state.",
@@ -414,16 +359,14 @@ function supervision(deck, l) {
   const start = node(p, 475, 151, 330, 66, "One selected transport action", "", "active");
   const latent = node(p, 475, 251, 330, 63, "Same transported latent");
   link(p, start, latent, "bottom", "top");
-  const left = node(p, 110, 370, 420, 60, "Refinement off · decode");
-  const right = node(p, 700, 370, 465, 60, "Refinement on · clean up and decode", "", "active");
+  const left = node(p, 110, 370, 420, 60, "Direct decoding", "Refinement off");
+  const right = node(p, 700, 370, 465, 60, "Cleanup and decoding", "Refinement on", "active");
   link(p, latent, left, "bottom", "top", "elbow");
   link(p, latent, right, "bottom", "top", "elbow");
-  equation(p, "Unrefined output", eq(y("0"), op("="), "D(", ztr, ")"),
-    110, 492, 420, 30, "center");
-  equation(p, "Cleanup noising", eq(zc, op("="), alpha(tc), ztr, op("+"), sigma(tc), "ε",
-    roman(",    "), tc, op("="), roman("0.30")), 700, 477, 465, 24, "center");
-  equation(p, "Refined output", eq(y("1"), op("="), "D(", P, "(", zc, ", ", tc, ", ", ct, "))"),
-    700, 532, 465, 26, "center");
+  equation(p, "Unrefined output", tex`y^{(0)}=D(z_{\mathrm{tr}})`, 110, 505, 420, 32, centered);
+  equation(p, "Cleanup noising", tex`z_c=\alpha_{t_c}z_{\mathrm{tr}}+\sigma_{t_c}\epsilon,\quad t_c=0.30`,
+    700, 475, 465, 24, centered);
+  equation(p, "Refined output", tex`y^{(1)}=D\!\left(P_\theta(z_c,t_c,c_{\mathrm{t}})\right)`, 700, 535, 465, 28, centered);
   take(p, "The action stays fixed. Cleanup reuses the transport noise.");
   note(p, [
     "The selected action and resulting transported latent are held fixed. The off branch decodes the transported latent with the frozen VAE decoder D.",
@@ -445,11 +388,11 @@ function protocol(deck, l) {
     label(s, String(n), x, 148, 345, 72, 41, { bold: true, color: C.blue });
     label(s, name, x, 226, 345, 34, 19);
   });
-  label(s, "CelebA · 8 directions across 4 attribute families · generation seed 42", X, 285, BW, 42, 19, { color: C.muted });
+  label(s, "CelebA [5], 8 directions across 4 attribute families, generation seed 42", X, 285, BW, 42, 19, { color: C.muted });
   line(s, "Protocol separator", X, 343, BW);
-  section(s, "Matched policies × refinement off and on", X, 365, 590);
+  section(s, "Four policies with refinement off and on", X, 365, 590);
   const rows = [
-    ["Original ChordEdit", "Released default  (1.0, 0.75)"],
+    ["Original ChordEdit", "Released default"],
     ["Global tuned", "Same pair and exact same outputs"],
     ["Direction-specific tuned", "One validation-tuned pair per direction"],
     ["Proposed ATC", "One image- and direction-conditioned pair"],
@@ -459,6 +402,7 @@ function protocol(deck, l) {
     label(s, name, X, y, 255, 37, 16, { bold: true });
     label(s, rule, 327, y, 380, 37, 15, { color: C.muted });
   });
+  equation(s, "Original policy parameters", tex`(1.0,0.75)`, 489, 426, 145, 17, { display: false, color: C.muted });
   section(s, "Measures", 752, 365, 445);
   [
     "Frozen CLIP linear-head target success",
@@ -472,7 +416,7 @@ function protocol(deck, l) {
   ], ["paper", "celeba", "clip", "face", "archive", "efficiency"]);
 }
 
-const signed = (n, digits = 2) => (n < 0 ? "−" : "+") + Math.abs(n).toFixed(digits);
+const signed = (n, digits = 2) => (n < 0 ? "-" : "+") + Math.abs(n).toFixed(digits);
 const fmt = n => n.toFixed(3);
 function outcomeTable(s) {
   const methods = data.automatic.methods;
@@ -521,9 +465,10 @@ function pairedPlot(s) {
     line(s, "Confidence interval lower cap", px(row.low), y - 7, 1.5, 16, C.blue);
     line(s, "Confidence interval upper cap", px(row.high), y - 7, 1.5, 16, C.blue);
     shape(s, "Paired point estimate", px(row.mean) - 6, y - 5, 12, 12, C.blue, noLine, "ellipse");
-    shape(s, "Interval annotation background", px(row.mean) - 106, y - 32, 212, 21, C.white);
-    label(s, signed(row.mean) + " [" + signed(row.low) + ", " + signed(row.high) + "]",
-      px(row.mean) - 106, y - 34, 212, 24, 13, { align: "center", color: C.blue });
+    shape(s, "Interval annotation background", px(row.mean) - 106, y - 32, 212, 21, C.paper);
+    const delta = signed(row.mean) + "\\;[" + signed(row.low) + "," + signed(row.high) + "]";
+    equation(s, "Paired success interval, refinement " + (i === 0 ? "off" : "on"), delta,
+      px(row.mean) - 106, y - 22, 212, 13.5, { ...centeredInline, color: C.blue });
   });
   label(s, "95% descriptive, stratified request bootstrap", 660, 472, 540, 35, 15, { color: C.muted });
 }
@@ -547,11 +492,13 @@ function results(deck, l, images) {
     { wrap: "square", vertical: "top" });
   const off = data.automatic.methods.original[OFF];
   const on = data.automatic.methods.original[ON];
-  const h = [[off.success + " → " + on.success, "Automatic successes / 120"],
-    [fmt(off.arcface) + " → " + fmt(on.arcface), "Mean ArcFace cosine"]];
+  const change = (before, after) => "\\mathbf{" + before + "}\\longrightarrow\\mathbf{" + after + "}";
+  const h = [[change(off.success, on.success), "Successful edits out of 120"],
+    [change(fmt(off.arcface), fmt(on.arcface)), "Mean ArcFace cosine"]];
   h.forEach(([value, caption], i) => {
     const top = 207 + i * 142;
-    label(p, value, 898, top, 303, 67, i === 0 ? 41 : 31, { bold: true, color: C.blue });
+    equation(p, caption + " before and after refinement", value, 898, top + 33, 312, i === 0 ? 41 : 31,
+      { display: false, color: C.blue });
     label(p, caption, 898, top + 68, 305, 37, 16, { color: C.muted });
   });
   take(p, "Refinement raises target success and lowers mean ArcFace across all three policies.");
@@ -619,11 +566,14 @@ function qualitative(deck, l, images) {
   label(g, "Glasses remain visible in both outputs.", X, 491, 790, 44, 19);
   const directionCases = data.glassesDirection;
   const mean = fmt(directionCases.direction_specific[OFF].arcface);
-  label(g, directionCases.direction_specific[OFF].success + " / " + directionCases.direction_specific[OFF].n,
-    880, 201, 320, 74, 43, { bold: true, color: C.blue });
+  const unrefined = directionCases.direction_specific[OFF];
+  equation(g, "Eyeglasses removal success count",
+    "\\mathbf{" + unrefined.success + "\\,/\\," + unrefined.n + "}",
+    880, 238, 320, 43, { display: false, color: C.blue });
   label(g, "Automatic successes for every\npolicy, with refinement off or on", 880, 282, 320, 71, 16,
     { wrap: "square", vertical: "top" });
-  label(g, mean, 880, 365, 320, 68, 40, { bold: true, color: C.blue });
+  equation(g, "Eyeglasses removal mean ArcFace", "\\mathbf{" + mean + "}",
+    880, 399, 320, 40, { display: false, color: C.blue });
   label(g, "Mean ArcFace for\nDirection-specific, refinement off", 880, 438, 327, 66, 16,
     { wrap: "square", vertical: "top" });
   take(g, "The result applies to the selected test-time policies.", 573);
@@ -636,27 +586,32 @@ function qualitative(deck, l, images) {
   ], ["paper", "archive", "uncertainty", "face"]);
 }
 
-function end(deck, l) {
+function efficiency(deck, l) {
   const s = newSlide(deck, l.content, l.title, "ATC Adds Little Online Time and Needs Offline Work");
   const eff = data.efficiency.methods;
   const a = eff.adaptive;
   const online = a.feature_sec + a.mlp_sec;
   const mem = a.peak_gib - eff.original.peak_gib;
-  section(s, "Online · Tesla T4, FP32", X, 151, 800);
+  section(s, "Online cost on a Tesla T4 in FP32", X, 151, 800);
+  const metric = (value, unit) => "\\mathbf{" + value + "}\\,\\mathrm{" + unit + "}";
   const metrics = [
-    [(1000 * online).toFixed(2) + " ms", "Total controller / request"],
-    ["+" + mem.toFixed(3) + " GiB", "Peak allocated GPU memory"],
-    [a.pipeline_s[OFF].toFixed(2) + " / " + a.pipeline_s[ON].toFixed(2) + " s", "ChordEdit pipeline · off / on"],
+    [metric((1000 * online).toFixed(2), "ms"), "Total controller time per request"],
+    [metric("+" + mem.toFixed(3), "GiB"), "Peak allocated GPU memory"],
+    [metric(a.pipeline_s[OFF].toFixed(2) + "\\,/\\," + a.pipeline_s[ON].toFixed(2), "s"),
+      "Pipeline time, refinement off and on"],
   ];
   metrics.forEach(([value, description], i) => {
     const x = X + 389 * i;
-    label(s, value, x, 184, 379, 81, i === 2 ? 32 : 39, { bold: true, color: C.blue });
-    label(s, description, x, 271, 370, 33, 16, { color: C.muted });
+    equation(s, description, value, x, 222, 379, i === 2 ? 34 : 41, { display: false, color: C.blue });
+    label(s, description, x, 265, 368, 48, 16, { color: C.muted, wrap: "square", vertical: "top" });
   });
-  label(s, "Controller breakdown   " + (1000 * a.feature_sec).toFixed(2) + " ms frozen CLIP features  +  " +
-    (1000 * a.mlp_sec).toFixed(2) + " ms MLP and selection", X, 329, BW, 44, 19);
+  section(s, "Controller breakdown", X, 331, 255);
+  equation(s, "Frozen CLIP time", metric((1000 * a.feature_sec).toFixed(2), "ms"), 325, 344, 108, 18, { display: false });
+  label(s, "Frozen CLIP features", 440, 323, 255, 43, 17);
+  equation(s, "MLP and selection time", metric((1000 * a.mlp_sec).toFixed(2), "ms"), 727, 344, 97, 18, { display: false });
+  label(s, "MLP and action selection", 832, 323, 360, 43, 17);
   line(s, "Cost separator", X, 395, BW);
-  section(s, "Offline · generate and score candidate outputs", X, 426, 800);
+  section(s, "Offline generation and scoring", X, 426, 800);
   [['training', "training outputs"], ['validation', "shared validation outputs"]].forEach(([key, name], i) => {
     const x = X + 496 * i;
     label(s, nfmt(data.workload[key].generated), x, 461, 470, 66, 32, { bold: true, color: C.blue });
@@ -668,46 +623,90 @@ function end(deck, l) {
     "Component timings are rounded independently. Additional memory is the difference in peak allocated PyTorch GPU memory between ATC and Original.",
     "Both offline grids were generated and scored. The validation grid is reused for fixed-policy tuning and controller model selection. Feature caching and MLP fitting add offline work without verified standalone wall-time estimates.",
   ], ["paper", "efficiency"]);
-
-  const e = newSlide(deck, l.content, l.title, "What Does the Source Image Add?");
-  const claims = [
-    ["Contribution", "ATC learns to select ChordEdit transport parameters from the image and edit direction while the generator stays frozen."],
-    ["Evidence", "ATC varies its actions with low online cost. It shows no consistent gain over Direction-specific tuning."],
-    ["Refinement", "Attribute success and visual quality can improve as apparent identity retention falls."],
-  ];
-  claims.forEach(([heading, body], i) => {
-    const y = 150 + i * 100;
-    section(e, heading, X, y, 210);
-    label(e, body, 278, y - 2, 925, 68, 20, { wrap: "square", vertical: "top" });
-  });
-  line(e, "Limitations separator", X, 452, BW);
-  section(e, "Limitations", X, 472, 200);
-  label(e, "120 test requests, one seed, imperfect automatic proxies, unverified audit blinding,\nand no learned direction-only controller ablation.",
-    278, 468, 925, 74, 16.5, { wrap: "square", vertical: "top" });
-  shape(e, "Closing question background", X, 558, BW, 91, C.tint);
-  label(e, "When does image-specific information add value\nbeyond direction-specific parameter selection?",
-    X + 20, 565, BW - 40, 75, 22, { bold: true, color: C.blue, align: "center", wrap: "square" });
-  note(e, [
-    "The action counts confirm nonconstant choices. Without a learned direction-only control, this experiment cannot isolate the contribution of image information from other differences in the decision rule.",
-    "Close with the research question on screen.",
-  ], ["paper", "uncertainty", "audit", "efficiency"]);
 }
 
-async function loadImages(local) {
+function closing(deck, l) {
+  const e = newSlide(deck, l.content, l.title, "What Does the Source Image Add?");
+  const claims = [
+    ["What we observed", "ATC sometimes selects different actions for images within the same edit direction."],
+    ["Open comparison", "A learned direction-only controller would help isolate the value of the image features."],
+    ["Evidence limits", "120 test requests, one generation seed, imperfect automatic proxies, and unverified audit blinding."],
+  ];
+  claims.forEach(([heading, body], i) => {
+    const y = 160 + i * 107;
+    section(e, heading, X, y, 240);
+    label(e, body, 320, y - 2, 875, 70, 21, { wrap: "square", vertical: "top" });
+    if (i < claims.length - 1) line(e, heading + " separator", X, y + 79, BW);
+  });
+  shape(e, "Research question background", X, 527, BW, 103, C.tint);
+  label(e, "When does image-specific information add value\nbeyond direction-specific parameter selection?",
+    X + 20, 538, BW - 40, 80, 23, { bold: true, color: C.navy, align: "center", wrap: "square" });
+  foot(e, "Related work revisits the ChordEdit backbone [2].");
+  note(e, [
+    "The action counts confirm nonconstant choices. Without a learned direction-only control, this experiment cannot isolate the contribution of image information from other differences in the decision rule.",
+    "Li et al. give a follow-up analysis of the ChordEdit backbone. The open comparison here is specific to the proposed controller.",
+  ], ["paper", "followup", "uncertainty", "audit"]);
+
+  const c = newSlide(deck, l.content, l.title, "Conclusion");
+  const conclusions = [
+    ["Contribution", "Adaptive Transport Control learns to select ChordEdit transport parameters from the source image and edit direction while keeping the generator frozen."],
+    ["Main result", "ATC selects actions with low online overhead and shows no consistent improvement over validation-tuned direction‑specific control."],
+    ["Refinement trade-off", "Proximal refinement substantially changes the balance among attribute correctness, identity preservation, and visual quality."],
+  ];
+  conclusions.forEach(([heading, body], i) => {
+    const y = 153 + 154 * i;
+    if (i) line(c, "Conclusion separator " + i, X, y - 16, BW);
+    line(c, heading + " accent", X, y + 5, 4, 103, C.accent);
+    label(c, heading, X + 23, y, 340, 40, 20, { bold: true, color: C.navy });
+    label(c, body, 431, y + 7, 763, 102, 22, { wrap: "square", vertical: "top" });
+  });
+  note(c, [
+    "The contribution is the conditional parameter-selection method. The results do not show consistent superiority over the tuned direction-specific comparison.",
+    "Remind the audience to interpret automatic and human evidence in light of the caveats on the preceding slides.",
+  ], ["paper", "uncertainty", "audit", "efficiency"]);
+
+  const b = newSlide(deck, l.content, l.title, "References");
+  line(b, "Bibliography column divider", 635, 144, 1, 495, C.line);
+  references.forEach(([, number, authors, title, venue], i) => {
+    const x = i < 3 ? X : 669;
+    const y = 155 + 165 * (i % 3);
+    label(b, number, x, y, 42, 31, 16, { bold: true, color: C.blue });
+    label(b, authors, x + 49, y, 478, 31, 16, { color: C.muted });
+    label(b, title, x + 49, y + 36, 480, 78, 17, { bold: true, color: C.navy, wrap: "square", vertical: "top" });
+    label(b, venue, x + 49, y + 121, 480, 29, 15, { italic: true, color: C.muted });
+    if (i % 3 !== 2) line(b, number + " bibliography separator", x + 49, y + 153, 480);
+  });
+  note(b, [], references.map(([key]) => key));
+
+  const t = newSlide(deck, l.closing, l.closeTitle, "Thank You");
+  label(t, "Questions & Discussion", X, 319, BW, 61, 25, { color: C.ice, align: "center" });
+  line(t, "Closing accent", (W - 88) / 2, 414, 88, 4, C.accent);
+  label(t, researchTitle, X, 459, BW, 96, 23, { color: C.white, align: "center", wrap: "square" });
+  note(t, ["Invite questions and discussion."], ["paper"]);
+}
+
+function hashBytes(bytes) {
+  return createHash("sha256").update(bytes).digest("hex");
+}
+
+async function loadImages() {
   const images = new Map();
-  if (!local) return images;
+  const evidence = JSON.parse(await fs.readFile(path.join(build, "private-assets.json"), "utf8"));
   for (const [key, c] of Object.entries(data.cases)) {
+    if (evidence[key]?.sample_id !== c.sample_id) throw new Error("Mismatched image provenance for " + key);
     const variants = [...Object.keys(c.variants), ...(key === "timestep" ? [] : ["source"])];
     for (const variant of variants) {
       const name = key + "-" + variant;
-      images.set(name, await fs.readFile(path.join(build, "private-images", name + ".png")));
+      const png = await fs.readFile(path.join(build, "private-images", name + ".png"));
+      const expected = variant === "source" ? evidence[key].source.png_sha256 : evidence[key].edits[variant].sha256;
+      if (hashBytes(png) !== expected) throw new Error("Image differs from the verified PNG: " + name);
+      images.set(name, png);
     }
   }
   return images;
 }
 
-async function setChartWorkbookFont(deckPath) {
-  const pkg = await JSZip.loadAsync(await fs.readFile(deckPath));
+async function completePackage(pkg) {
   const parts = Object.keys(pkg.files).filter(name => /^ppt\/.*charts\/embeddings\/[^/]+\.xlsx$/u.test(name));
   if (parts.length !== 1) throw new Error("Expected one embedded chart workbook.");
   const workbook = await JSZip.loadAsync(await pkg.file(parts[0]).async("nodebuffer"));
@@ -717,15 +716,17 @@ async function setChartWorkbookFont(deckPath) {
   const patched = styles.replace(/<x:font\s*\/>/u, '<x:font><x:sz val="11"/><x:name val="Arial"/></x:font>');
   if (patched === styles && !styles.includes('val="Arial"')) throw new Error("Unexpected chart workbook font record.");
   workbook.file(stylesPath, patched);
+  const worksheet = "xl/worksheets/sheet1.xml";
+  const sheetXml = await workbook.file(worksheet).async("string");
+  workbook.file(worksheet, sheetXml.replace("</x:sheetData>",
+    '<x:row r="7"><x:c r="A7" t="inlineStr"><x:is><x:t>Source: reports/paper/human_audit_aggregates.json, methods.original</x:t></x:is></x:c></x:row></x:sheetData>'));
   pkg.file(parts[0], await workbook.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
-  await fs.writeFile(deckPath, await pkg.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  console.log("Embedded equation SVGs with compatibility images: " + await addEquationFallbacks(pkg, sharp));
 }
 
 async function main() {
-  const args = process.argv.slice(2);
-  if (args.length !== 1 || !["--public", "--local"].includes(args[0])) throw new Error("Use --public or --local.");
-  const local = args[0] === "--local";
-  const images = await loadImages(local);
+  if (process.argv.length !== 2) throw new Error("Usage: node presentation/generate_slides.mjs");
+  const images = await loadImages();
   const deck = Presentation.create({ slideSize: { width: W, height: H } });
   const layout = titleLayouts(deck);
   introduction(deck, layout, images);
@@ -735,20 +736,23 @@ async function main() {
   protocol(deck, layout);
   results(deck, layout, images);
   qualitative(deck, layout, images);
-  end(deck, layout);
-  const name = local ? "slides-local" : "slides";
+  efficiency(deck, layout);
+  closing(deck, layout);
+  const name = "slides";
   const candidatePath = path.join(build, name + "-draft.pptx");
   const finalDir = await fs.mkdtemp(path.join(build, "validated-" + name + "-"));
   const finalPath = path.join(finalDir, name + ".pptx");
   await (await PresentationFile.exportPptx(deck)).save(candidatePath);
-  await setChartWorkbookFont(candidatePath);
+  const pkg = await JSZip.loadAsync(await fs.readFile(candidatePath));
+  await completePackage(pkg);
+  await fs.writeFile(candidatePath, await pkg.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
   const requirements = {
     workspaceDir: root, candidatePath, finalPath, pythonExecutable: python,
     integrityValidatorPath: path.join(container, "inspect_presentation_package_integrity.py"),
     layoutValidatorPath: path.join(container, "inspect_presentation_layout_geometry.py"),
     layoutArgs: ["--expected-slide-size-emu", "12192000,6858000", "--validate-bullet-geometry",
       "--require-native-table-slide", "10"],
-    explicitTotalSlideCount: 16, requiredNativeTableOwnerSlides: [10], requiredNativeChartOwnerSlides: [12],
+    explicitTotalSlideCount: 19, requiredNativeTableOwnerSlides: [10], requiredNativeChartOwnerSlides: [12],
     requiredEmbeddedWorkbookChartOwnerSlides: [12],
     fontPolicy: { basis: "design", families: [FONT] }, verifyArtifactToolImport: true,
     receiptPath: path.join(build, name + "-validation.json"),
@@ -766,7 +770,7 @@ async function main() {
   }
   const outputPath = path.join(here, name + ".pptx");
   await fs.copyFile(validated, outputPath);
-  const hash = async filename => createHash("sha256").update(await fs.readFile(filename)).digest("hex");
+  const hash = async filename => hashBytes(await fs.readFile(filename));
   if (await hash(validated) !== await hash(outputPath)) throw new Error("Published deck differs from the validated bytes.");
   console.log(outputPath);
 }
