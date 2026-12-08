@@ -4,6 +4,17 @@ __pycache__/
 *.pyc
 configs/paths.local.json
 kaggle_output/
-outputs/chordedit_audit/adjudication_packet/images
-outputs/chordedit_audit/rating_packets/rater_1/images
-outputs/chordedit_audit/rating_packets/rater_2/images
+
+# Generated ChordEdit audit data, including new rounds and local replays.
+/outputs/chordedit_audit*/
+
+# Private audit artifacts and rater exports at custom output locations.
+rating_packets/
+adjudication_packet/
+blinding_key.txt
+decoding_key.json
+reconciled_ratings.json
+**/private/selection.json
+recovery_inventory.json
+ratings-*.csv
+rater_[0-9]*.csv

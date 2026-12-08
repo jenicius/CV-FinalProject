@@ -1,0 +1,45 @@
+{
+  "test_manifest_id": "1b5ec5c45856c51afb00a9bd9c48e9a4b52d2a5f7257dbfe852ce9aec37ef33b",
+  "archives": {
+    "baseline_outputs.zip": {
+      "bytes": 69399440,
+      "sha256": "2a8abf8a5316397b0b25b0f24d87bd8b68954021a190055f8f77bcfb6301d37b",
+      "pngs": 248
+    },
+    "controller_scores_and_ckpt.zip": {
+      "bytes": 872727,
+      "sha256": "ed00ffa2366e3d98cc0e6adf818a6af23ab8a3011a2d09bec3dc5444b450d449",
+      "pngs": 0
+    },
+    "controller_test_images.zip": {
+      "bytes": 67221064,
+      "sha256": "257fe819026fc4b962cbe15d6cdf961fc08ac44c75b2880ee15a8aa500299cf3",
+      "pngs": 240
+    },
+    "controller_train_candidates.zip": {
+      "bytes": 1317402985,
+      "sha256": "066243a9ea2d553257da491101f1d7c7e10e21cef2437980ff52cdbd2cb80ec3",
+      "pngs": 4800
+    },
+    "tuning_smoke.zip": {
+      "bytes": 3796088,
+      "sha256": "8177346a2c29b2295393c9704245410aa0c53d9d9e0fca009379b54d7bef6557",
+      "pngs": 12
+    },
+    "tuning_test_images.zip": {
+      "bytes": 134799913,
+      "sha256": "cb438f4d803c240fd3f79df1672bf3508fe5981a873d49681a92372a0566b237",
+      "pngs": 480
+    },
+    "tuning_validation.zip": {
+      "bytes": 263390850,
+      "sha256": "5cb64b963dd91223a8acbec50a57ce7a45d5a3ebf036feea417bad436d22183d",
+      "pngs": 960
+    }
+  },
+  "verification_counts": {
+    "decoded_held_out_source_images": 120,
+    "decoded_held_out_edit_images": 960,
+    "byte_identical_baseline_global_outputs": 240
+  }
+}
