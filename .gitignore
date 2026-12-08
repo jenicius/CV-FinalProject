@@ -18,3 +18,15 @@ reconciled_ratings.json
 recovery_inventory.json
 ratings-*.csv
 rater_[0-9]*.csv
+
+# Local IEEE build products. The source build can embed restricted CelebA images.
+/reports/paper/main.pdf
+/reports/paper/main.aux
+/reports/paper/main.bbl
+/reports/paper/main.blg
+/reports/paper/main.fdb_latexmk
+/reports/paper/main.fls
+/reports/paper/main.log
+/reports/paper/main.out
+/reports/paper/main.synctex.gz
+/reports/paper/figures/qualitative_*.png

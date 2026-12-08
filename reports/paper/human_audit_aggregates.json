@@ -1,0 +1,77 @@
+{
+  "methods": {
+    "original": {
+      "no_refinement": {
+        "n": 24,
+        "correct": 12,
+        "retained": 16,
+        "severe": 20,
+        "joint": 2
+      },
+      "refinement": {
+        "n": 24,
+        "correct": 18,
+        "retained": 10,
+        "severe": 3,
+        "joint": 6
+      }
+    },
+    "direction_specific": {
+      "no_refinement": {
+        "n": 24,
+        "correct": 12,
+        "retained": 17,
+        "severe": 13,
+        "joint": 6
+      },
+      "refinement": {
+        "n": 24,
+        "correct": 17,
+        "retained": 11,
+        "severe": 2,
+        "joint": 5
+      }
+    },
+    "adaptive": {
+      "no_refinement": {
+        "n": 24,
+        "correct": 12,
+        "retained": 17,
+        "severe": 16,
+        "joint": 3
+      },
+      "refinement": {
+        "n": 24,
+        "correct": 18,
+        "retained": 11,
+        "severe": 2,
+        "joint": 6
+      }
+    }
+  },
+  "items": 144,
+  "initial_ratings": 288,
+  "disputed_items": 59,
+  "disputed_fields": 69,
+  "inter_rater": {
+    "attribute_correctness": {
+      "agreement": 0.951389,
+      "kappa": 0.897394
+    },
+    "apparent_identity": {
+      "agreement": 0.680556,
+      "kappa": 0.449102
+    },
+    "artifacts": {
+      "agreement": 0.888889,
+      "kappa": 0.822359
+    }
+  },
+  "human_automatic": {
+    "agreement": 0.881944,
+    "kappa": 0.763889,
+    "agree": 127,
+    "human_only": 17,
+    "automatic_only": 0
+  }
+}
