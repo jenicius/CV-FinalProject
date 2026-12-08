@@ -40,6 +40,16 @@ def policies(condition, name):
                  for label, method in zip(("Original", "Direction-specific", "ATC"), AUDIT_METHODS))
 
 
+def gallery_comparison(variants):
+    methods = {method for _, method, _ in variants}
+    conditions = {condition for _, _, condition in variants}
+    if len(variants) == 2 and len(methods) == 1 and conditions == CONDITIONS.keys():
+        return "Refinement comparison", variants[0][0].split(" | ")[0]
+    if len(variants) == 3 and methods == set(AUDIT_METHODS) and len(conditions) == 1:
+        return "Policy comparison", f"refinement {'on' if ON in conditions else 'off'}"
+    raise ValueError("Expected a fixed-policy or fixed-refinement gallery comparison")
+
+
 # Each group contains two previously undisplayed requests for each of two directions.
 GALLERY = {
     "hair": (
@@ -176,7 +186,7 @@ def combined_panel(cases):
 
 
 def gallery_panel(cases):
-    side, gap, stride = 288, 11, 346
+    side, gap, stride = 288, 11, 340
     width = side * 4 + gap * 3
     panel = Image.new("RGB", (width, stride * len(cases)), "white")
     draw = ImageDraw.Draw(panel)
@@ -187,8 +197,8 @@ def gallery_panel(cases):
         draw.text((1, y + 1), f"({letter}) {title}", font=heading, fill="#162635")
         x = (width - (len(columns) * side + (len(columns) - 1) * gap)) // 2
         for name, img in columns:
-            panel.paste(img.resize((side, side), Image.Resampling.LANCZOS), (x, y + 29))
-            draw.text((x + side / 2, y + 331), name, font=font, anchor="mm", fill="#162635")
+            panel.paste(img.resize((side, side), Image.Resampling.LANCZOS), (x, y + 28))
+            draw.text((x + side / 2, y + 326), name, font=font, anchor="mm", fill="#162635")
             x += side + gap
     return panel
 
@@ -249,8 +259,10 @@ def main():
         for name, specs in GALLERY.items():
             panels = []
             for letter, (title, sid, variants, observation) in zip("abcd", specs):
-                panel, record = prepare_case(letter, title, requests[sid], variants, source, scores, archives, ratings)
-                record.update(group=name, rationale=observation)
+                comparison, fixed = gallery_comparison(variants)
+                heading = f"{title}  |  {comparison} ({fixed})"
+                panel, record = prepare_case(letter, heading, requests[sid], variants, source, scores, archives, ratings)
+                record.update(group=name, comparison=comparison, held_fixed=fixed, rationale=observation)
                 panels.append(panel)
                 gallery_records.append(record)
             gallery_panel(panels).save(figures / f"qualitative_gallery_{name}.png")

@@ -291,7 +291,7 @@ Appendix~\ref{app:controller} records the controller configuration, checkpoint s
 
 \subsection{Automatic Evaluation}
 
-Target-attribute correctness is measured using a frozen CLIP-based linear attribute classifier with validation-fixed thresholds. The primary reported statistic is the number of outputs classified as satisfying the requested target attribute.
+Target-attribute correctness is measured using a frozen CLIP-based linear attribute classifier with validation-fixed thresholds (Appendix~\ref{app:attribute-evaluator}). The primary reported statistic is the number of outputs classified as satisfying the requested target attribute.
 
 Identity preservation is measured using ArcFace cosine similarity between source and edited faces. When either image lacks a usable detected face, the pair is excluded from the cosine mean and the detection failure is reported separately.
 
@@ -320,6 +320,7 @@ For the adaptive method, CLIP feature extraction and MLP prediction were measure
 The benchmark measures warmed online execution. Appendix~\ref{app:efficiency} specifies its timing boundaries and accounts separately for offline work.
 
 \section{Results}
+\label{sec:results}
 
 \subsection{Automatic Editing Performance}
 

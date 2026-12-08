@@ -28,3 +28,29 @@ Direction & Fixed & 1 & 2 & 3 & 4 & 5 & 6 \\
 \parbox{\columnwidth}{\footnotesize Indices 1--6 represent $(0.50,0.65)$, $(0.50,0.75)$, $(0.70,0.65)$,
 $(0.70,0.75)$, $(1.00,0.65)$, and $(1.00,0.75)$ in order. Fixed gives the direction-specific index.}
 \end{table}
+
+\subsection{Frozen attribute evaluator}
+\label{app:attribute-evaluator}
+
+The shared attribute evaluator feeds $\ell_2$-normalized, 512-dimensional CLIP ViT-B/32 image embeddings to a linear layer with four binary outputs. The evaluator notebook sampled up to 500 positive and 500 negative portraits per attribute from CelebA's official training partition. The union contained 3,962 unique portraits. The CLIP encoder stayed frozen while the linear layer was fitted for 300 full-batch AdamW steps (learning rate 0.05, weight decay 0.001) using class-weighted binary cross-entropy.
+
+Each threshold was selected on the 80 official validation source portraits by taking the first maximum in label agreement over the ascending grid 0.30--0.70 in steps of 0.01. Table~\ref{tab:evaluator-thresholds} records the saved thresholds and agreement on those same calibration portraits. The scorer applies the sigmoid probability and uses $p\geq\theta$ for a target attribute's presence and $p<\theta$ for its absence.
+
+\begin{table}[!htbp]
+\caption{Frozen attribute thresholds and source-label agreement on the 80 calibration portraits}
+\label{tab:evaluator-thresholds}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Attribute & Threshold & Agreement \\
+\midrule
+\texttt{Blond\_Hair} & 0.700 & 92.50\% \\
+\texttt{Smiling} & 0.360 & 95.00\% \\
+\texttt{Eyeglasses} & 0.300 & 98.75\% \\
+\texttt{Mustache} & 0.550 & 95.00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The retrained head, pinned CLIP snapshot, and evaluator configuration were shared across controller candidate scoring, fixed-policy selection, and held-out scoring, including the rescored Original outputs. The saved checkpoint hash and evaluator identifier match the recorded measurements. Held-out requests test how the policy transfers to new portraits under the same evaluator. The descriptive human judgments offer a separate comparison for evaluator-specific behavior, subject to the audit limitations in Appendix~\ref{app:human}.
