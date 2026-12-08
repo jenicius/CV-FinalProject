@@ -1,0 +1,4100 @@
+{
+  "b94e4eef29e57cb63abc6bfe": {
+    "sample_id": "test_eyeglasses_add_199649",
+    "direction": "Eyeglasses/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "b94e4eef29e57cb63abc6bfe",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "b94e4eef29e57cb63abc6bfe",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "e2e64f66d69e8f4b2ad0891d": {
+    "sample_id": "test_eyeglasses_add_199649",
+    "direction": "Eyeglasses/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "e2e64f66d69e8f4b2ad0891d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "e2e64f66d69e8f4b2ad0891d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "e2e64f66d69e8f4b2ad0891d",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "59efdca00aefa37af6a33ec0": {
+    "sample_id": "test_eyeglasses_add_199649",
+    "direction": "Eyeglasses/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "59efdca00aefa37af6a33ec0",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "59efdca00aefa37af6a33ec0",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "9a7ea1d96403daf8603b641d": {
+    "sample_id": "test_eyeglasses_add_199649",
+    "direction": "Eyeglasses/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "9a7ea1d96403daf8603b641d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "9a7ea1d96403daf8603b641d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "3f1530bd87bdc7a7a08ab829": {
+    "sample_id": "test_eyeglasses_add_199649",
+    "direction": "Eyeglasses/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "3f1530bd87bdc7a7a08ab829",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "3f1530bd87bdc7a7a08ab829",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "8b37ec6b8a775a21d22674eb": {
+    "sample_id": "test_eyeglasses_add_199649",
+    "direction": "Eyeglasses/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "8b37ec6b8a775a21d22674eb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "8b37ec6b8a775a21d22674eb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "8b37ec6b8a775a21d22674eb",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "035e2f89a900191494faedc9": {
+    "sample_id": "test_eyeglasses_add_196716",
+    "direction": "Eyeglasses/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "035e2f89a900191494faedc9",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "035e2f89a900191494faedc9",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "7012b15c28290ab2be6072fa": {
+    "sample_id": "test_eyeglasses_add_196716",
+    "direction": "Eyeglasses/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "7012b15c28290ab2be6072fa",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "7012b15c28290ab2be6072fa",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    }
+  },
+  "963a1da20defe0acf72e37be": {
+    "sample_id": "test_eyeglasses_add_196716",
+    "direction": "Eyeglasses/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "963a1da20defe0acf72e37be",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "963a1da20defe0acf72e37be",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "675233458be04dd39079db36": {
+    "sample_id": "test_eyeglasses_add_196716",
+    "direction": "Eyeglasses/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "675233458be04dd39079db36",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "675233458be04dd39079db36",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "aa32fdd58680fd0e45fb8896": {
+    "sample_id": "test_eyeglasses_add_196716",
+    "direction": "Eyeglasses/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "aa32fdd58680fd0e45fb8896",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "aa32fdd58680fd0e45fb8896",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "aa32fdd58680fd0e45fb8896",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "severe"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "414df3d0e6fa1c926d8242df": {
+    "sample_id": "test_eyeglasses_add_196716",
+    "direction": "Eyeglasses/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "414df3d0e6fa1c926d8242df",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "414df3d0e6fa1c926d8242df",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "414df3d0e6fa1c926d8242df",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "minor"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    }
+  },
+  "438003f9e20bd951af582d42": {
+    "sample_id": "test_eyeglasses_add_191373",
+    "direction": "Eyeglasses/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "438003f9e20bd951af582d42",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "438003f9e20bd951af582d42",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "56242ed86c9da4c5b49fa843": {
+    "sample_id": "test_eyeglasses_add_191373",
+    "direction": "Eyeglasses/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "56242ed86c9da4c5b49fa843",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "56242ed86c9da4c5b49fa843",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "527bfc9fb24c072f6c06a365": {
+    "sample_id": "test_eyeglasses_add_191373",
+    "direction": "Eyeglasses/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "527bfc9fb24c072f6c06a365",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "527bfc9fb24c072f6c06a365",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "527bfc9fb24c072f6c06a365",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "severe"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "fff0973c01839fb97c18176e": {
+    "sample_id": "test_eyeglasses_add_191373",
+    "direction": "Eyeglasses/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "fff0973c01839fb97c18176e",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "fff0973c01839fb97c18176e",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "8ebe4e13afdc63c69b927dc2": {
+    "sample_id": "test_eyeglasses_add_191373",
+    "direction": "Eyeglasses/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "8ebe4e13afdc63c69b927dc2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "8ebe4e13afdc63c69b927dc2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "d53398fc4ffd46804b43452d": {
+    "sample_id": "test_eyeglasses_add_191373",
+    "direction": "Eyeglasses/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "d53398fc4ffd46804b43452d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "d53398fc4ffd46804b43452d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "2ea4e61e1df5c0bdcb2f13e4": {
+    "sample_id": "test_eyeglasses_remove_201082",
+    "direction": "Eyeglasses/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "2ea4e61e1df5c0bdcb2f13e4",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "2ea4e61e1df5c0bdcb2f13e4",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "2ea4e61e1df5c0bdcb2f13e4",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "da24f0dce1f80f30f4015e14": {
+    "sample_id": "test_eyeglasses_remove_201082",
+    "direction": "Eyeglasses/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "da24f0dce1f80f30f4015e14",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "da24f0dce1f80f30f4015e14",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "da24f0dce1f80f30f4015e14",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    }
+  },
+  "fea17fbe7c5c65af8412e0dd": {
+    "sample_id": "test_eyeglasses_remove_201082",
+    "direction": "Eyeglasses/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "fea17fbe7c5c65af8412e0dd",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "fea17fbe7c5c65af8412e0dd",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "ad6ed5088f2d0032f08ae749": {
+    "sample_id": "test_eyeglasses_remove_201082",
+    "direction": "Eyeglasses/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "ad6ed5088f2d0032f08ae749",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "ad6ed5088f2d0032f08ae749",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "419379bbce934883ba0bb3b0": {
+    "sample_id": "test_eyeglasses_remove_201082",
+    "direction": "Eyeglasses/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "419379bbce934883ba0bb3b0",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "419379bbce934883ba0bb3b0",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "83404008b14338307200166d": {
+    "sample_id": "test_eyeglasses_remove_201082",
+    "direction": "Eyeglasses/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "83404008b14338307200166d",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "83404008b14338307200166d",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "529c27cb4a1f50bbffb2d9e6": {
+    "sample_id": "test_eyeglasses_remove_201339",
+    "direction": "Eyeglasses/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "529c27cb4a1f50bbffb2d9e6",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "529c27cb4a1f50bbffb2d9e6",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "cfeb504709a0d4fc2f0280a3": {
+    "sample_id": "test_eyeglasses_remove_201339",
+    "direction": "Eyeglasses/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "cfeb504709a0d4fc2f0280a3",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "cfeb504709a0d4fc2f0280a3",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "c25c6ab93a47c1a6a78953e1": {
+    "sample_id": "test_eyeglasses_remove_201339",
+    "direction": "Eyeglasses/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "c25c6ab93a47c1a6a78953e1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "c25c6ab93a47c1a6a78953e1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "fd38b7a56551642d6eb018bd": {
+    "sample_id": "test_eyeglasses_remove_201339",
+    "direction": "Eyeglasses/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "fd38b7a56551642d6eb018bd",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "fd38b7a56551642d6eb018bd",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "fd38b7a56551642d6eb018bd",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "2d2cd51dcd206009b4955d36": {
+    "sample_id": "test_eyeglasses_remove_201339",
+    "direction": "Eyeglasses/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "2d2cd51dcd206009b4955d36",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "2d2cd51dcd206009b4955d36",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "8c7e12e02a4938837cc052e8": {
+    "sample_id": "test_eyeglasses_remove_201339",
+    "direction": "Eyeglasses/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "8c7e12e02a4938837cc052e8",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "8c7e12e02a4938837cc052e8",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "d80b8289f34313c07f6a4d96": {
+    "sample_id": "test_eyeglasses_remove_201174",
+    "direction": "Eyeglasses/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "d80b8289f34313c07f6a4d96",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "d80b8289f34313c07f6a4d96",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "5200ca68b81947f1a336f092": {
+    "sample_id": "test_eyeglasses_remove_201174",
+    "direction": "Eyeglasses/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "5200ca68b81947f1a336f092",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "5200ca68b81947f1a336f092",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "5200ca68b81947f1a336f092",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "957f24c3a7c5b9b3c75922a7": {
+    "sample_id": "test_eyeglasses_remove_201174",
+    "direction": "Eyeglasses/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "957f24c3a7c5b9b3c75922a7",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "957f24c3a7c5b9b3c75922a7",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "bd2efceac0866b95374642e0": {
+    "sample_id": "test_eyeglasses_remove_201174",
+    "direction": "Eyeglasses/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "bd2efceac0866b95374642e0",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "bd2efceac0866b95374642e0",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "73984d801b0bdda3c8c27a42": {
+    "sample_id": "test_eyeglasses_remove_201174",
+    "direction": "Eyeglasses/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "73984d801b0bdda3c8c27a42",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "73984d801b0bdda3c8c27a42",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "5a3484165f616143ad4497db": {
+    "sample_id": "test_eyeglasses_remove_201174",
+    "direction": "Eyeglasses/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "5a3484165f616143ad4497db",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "5a3484165f616143ad4497db",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "e3ed3425f2f9dc3248cde2e9": {
+    "sample_id": "test_hair_color_black_to_blond_198992",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "e3ed3425f2f9dc3248cde2e9",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "e3ed3425f2f9dc3248cde2e9",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "e3ed3425f2f9dc3248cde2e9",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "955f3be64361846bd47ff9db": {
+    "sample_id": "test_hair_color_black_to_blond_198992",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "955f3be64361846bd47ff9db",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "955f3be64361846bd47ff9db",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    }
+  },
+  "e5583d25027ecafdecde40cd": {
+    "sample_id": "test_hair_color_black_to_blond_198992",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "e5583d25027ecafdecde40cd",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "e5583d25027ecafdecde40cd",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "e5583d25027ecafdecde40cd",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "160a2c063d53b23891867648": {
+    "sample_id": "test_hair_color_black_to_blond_198992",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "160a2c063d53b23891867648",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "160a2c063d53b23891867648",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    }
+  },
+  "cadb812ea159d81c4875af83": {
+    "sample_id": "test_hair_color_black_to_blond_198992",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "cadb812ea159d81c4875af83",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "cadb812ea159d81c4875af83",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "cadb812ea159d81c4875af83",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "94d67c1910d4ae4d341d1c4c": {
+    "sample_id": "test_hair_color_black_to_blond_198992",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "94d67c1910d4ae4d341d1c4c",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "94d67c1910d4ae4d341d1c4c",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    }
+  },
+  "70d88f24361eedba35935391": {
+    "sample_id": "test_hair_color_black_to_blond_189527",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "70d88f24361eedba35935391",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "70d88f24361eedba35935391",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "70d88f24361eedba35935391",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "448bf85de61ce5c5d1c3d202": {
+    "sample_id": "test_hair_color_black_to_blond_189527",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "448bf85de61ce5c5d1c3d202",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "448bf85de61ce5c5d1c3d202",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    }
+  },
+  "6a446217e7ea14895639815b": {
+    "sample_id": "test_hair_color_black_to_blond_189527",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "6a446217e7ea14895639815b",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "6a446217e7ea14895639815b",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "38b1962db80410b0d1a98eb8": {
+    "sample_id": "test_hair_color_black_to_blond_189527",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "38b1962db80410b0d1a98eb8",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "38b1962db80410b0d1a98eb8",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    }
+  },
+  "7b29e972aa88f180207a460f": {
+    "sample_id": "test_hair_color_black_to_blond_189527",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "7b29e972aa88f180207a460f",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "7b29e972aa88f180207a460f",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "a44b17fa95e36ea6da007788": {
+    "sample_id": "test_hair_color_black_to_blond_189527",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "a44b17fa95e36ea6da007788",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "a44b17fa95e36ea6da007788",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    }
+  },
+  "f84c041eb1df2ddcb2af8093": {
+    "sample_id": "test_hair_color_black_to_blond_198160",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "f84c041eb1df2ddcb2af8093",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "f84c041eb1df2ddcb2af8093",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "f84c041eb1df2ddcb2af8093",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "893fe1ac0d03a216eb48301c": {
+    "sample_id": "test_hair_color_black_to_blond_198160",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "893fe1ac0d03a216eb48301c",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "893fe1ac0d03a216eb48301c",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "38507af1d1b2beaaaa80a2fb": {
+    "sample_id": "test_hair_color_black_to_blond_198160",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "38507af1d1b2beaaaa80a2fb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "38507af1d1b2beaaaa80a2fb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "38507af1d1b2beaaaa80a2fb",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "minor"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "11d810661007c619f6c5a275": {
+    "sample_id": "test_hair_color_black_to_blond_198160",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "11d810661007c619f6c5a275",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "11d810661007c619f6c5a275",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "7c2de4e027ffc460160401bf": {
+    "sample_id": "test_hair_color_black_to_blond_198160",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "7c2de4e027ffc460160401bf",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "7c2de4e027ffc460160401bf",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "7c2de4e027ffc460160401bf",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "a4389f79e2452dbd512b9fab": {
+    "sample_id": "test_hair_color_black_to_blond_198160",
+    "direction": "Hair_Color/black_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "a4389f79e2452dbd512b9fab",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "a4389f79e2452dbd512b9fab",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "13d77f6f739dcc44fa394cc1": {
+    "sample_id": "test_hair_color_brown_to_blond_191372",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "13d77f6f739dcc44fa394cc1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "13d77f6f739dcc44fa394cc1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "61d0c2614e56350d234db281": {
+    "sample_id": "test_hair_color_brown_to_blond_191372",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "61d0c2614e56350d234db281",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "61d0c2614e56350d234db281",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "d27dac5c8382f33f9971069d": {
+    "sample_id": "test_hair_color_brown_to_blond_191372",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "d27dac5c8382f33f9971069d",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "d27dac5c8382f33f9971069d",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "d27dac5c8382f33f9971069d",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "cc517b77b36ae6fa0a4df3a2": {
+    "sample_id": "test_hair_color_brown_to_blond_191372",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "cc517b77b36ae6fa0a4df3a2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "cc517b77b36ae6fa0a4df3a2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "9bf3e4f4e3cd675fff904dd2": {
+    "sample_id": "test_hair_color_brown_to_blond_191372",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "9bf3e4f4e3cd675fff904dd2",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "9bf3e4f4e3cd675fff904dd2",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "0e9d362019248b92813c43d9": {
+    "sample_id": "test_hair_color_brown_to_blond_191372",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "0e9d362019248b92813c43d9",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "0e9d362019248b92813c43d9",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "f7cc728d1cc4eb898d5e15ee": {
+    "sample_id": "test_hair_color_brown_to_blond_185763",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "f7cc728d1cc4eb898d5e15ee",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "f7cc728d1cc4eb898d5e15ee",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "f7cc728d1cc4eb898d5e15ee",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "df1f5cc9e6d0a3389302a38d": {
+    "sample_id": "test_hair_color_brown_to_blond_185763",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "df1f5cc9e6d0a3389302a38d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "df1f5cc9e6d0a3389302a38d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "df1f5cc9e6d0a3389302a38d",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "69f94c523a1dd0d03a60abba": {
+    "sample_id": "test_hair_color_brown_to_blond_185763",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "69f94c523a1dd0d03a60abba",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "69f94c523a1dd0d03a60abba",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "69f94c523a1dd0d03a60abba",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "552e9b97cfcd571f7a7e5ea0": {
+    "sample_id": "test_hair_color_brown_to_blond_185763",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "552e9b97cfcd571f7a7e5ea0",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "552e9b97cfcd571f7a7e5ea0",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "552e9b97cfcd571f7a7e5ea0",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "none"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "9a2072847330f016f69753bf": {
+    "sample_id": "test_hair_color_brown_to_blond_185763",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "9a2072847330f016f69753bf",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "9a2072847330f016f69753bf",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "9a2072847330f016f69753bf",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "27188577451e0bb22b0b74c7": {
+    "sample_id": "test_hair_color_brown_to_blond_185763",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "27188577451e0bb22b0b74c7",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "27188577451e0bb22b0b74c7",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "27188577451e0bb22b0b74c7",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "none"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "5e491826b8863f72775f2018": {
+    "sample_id": "test_hair_color_brown_to_blond_191662",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "5e491826b8863f72775f2018",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "5e491826b8863f72775f2018",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "215805bf5620331a290f1126": {
+    "sample_id": "test_hair_color_brown_to_blond_191662",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "215805bf5620331a290f1126",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "215805bf5620331a290f1126",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "98b1076b700b12ac6646b7f2": {
+    "sample_id": "test_hair_color_brown_to_blond_191662",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "98b1076b700b12ac6646b7f2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "98b1076b700b12ac6646b7f2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "95281b9f85e8858f2a196ea1": {
+    "sample_id": "test_hair_color_brown_to_blond_191662",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "95281b9f85e8858f2a196ea1",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "95281b9f85e8858f2a196ea1",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "8abdf343516a5125072f7429": {
+    "sample_id": "test_hair_color_brown_to_blond_191662",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "8abdf343516a5125072f7429",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "8abdf343516a5125072f7429",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "a9396e8f7338fd81ad6a4023": {
+    "sample_id": "test_hair_color_brown_to_blond_191662",
+    "direction": "Hair_Color/brown_to_blond",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "a9396e8f7338fd81ad6a4023",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "a9396e8f7338fd81ad6a4023",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "1e649765e1976b08d4c3b2d3": {
+    "sample_id": "test_mustache_add_201246",
+    "direction": "Mustache/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "1e649765e1976b08d4c3b2d3",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "1e649765e1976b08d4c3b2d3",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "1e649765e1976b08d4c3b2d3",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "37a9739e5f51135b28eeee35": {
+    "sample_id": "test_mustache_add_201246",
+    "direction": "Mustache/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "37a9739e5f51135b28eeee35",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "37a9739e5f51135b28eeee35",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "37a9739e5f51135b28eeee35",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "79782d0436c8be7a9232afb5": {
+    "sample_id": "test_mustache_add_201246",
+    "direction": "Mustache/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "79782d0436c8be7a9232afb5",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "79782d0436c8be7a9232afb5",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "fc2df513fc4676fefd7f6f50": {
+    "sample_id": "test_mustache_add_201246",
+    "direction": "Mustache/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "fc2df513fc4676fefd7f6f50",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "fc2df513fc4676fefd7f6f50",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "fc2df513fc4676fefd7f6f50",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "69e147add456102cc945f933": {
+    "sample_id": "test_mustache_add_201246",
+    "direction": "Mustache/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "69e147add456102cc945f933",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "69e147add456102cc945f933",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "69e147add456102cc945f933",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "2fe25beb22975dc2d08b2830": {
+    "sample_id": "test_mustache_add_201246",
+    "direction": "Mustache/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "2fe25beb22975dc2d08b2830",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "2fe25beb22975dc2d08b2830",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "2fe25beb22975dc2d08b2830",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "7909fab8d675901a2f579838": {
+    "sample_id": "test_mustache_add_198278",
+    "direction": "Mustache/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "7909fab8d675901a2f579838",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "7909fab8d675901a2f579838",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "7909fab8d675901a2f579838",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "f1344cbce79fa0e8feed8331": {
+    "sample_id": "test_mustache_add_198278",
+    "direction": "Mustache/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "f1344cbce79fa0e8feed8331",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "f1344cbce79fa0e8feed8331",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "f03dfc9ae1b05ac4c98dc757": {
+    "sample_id": "test_mustache_add_198278",
+    "direction": "Mustache/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "f03dfc9ae1b05ac4c98dc757",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "f03dfc9ae1b05ac4c98dc757",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "f03dfc9ae1b05ac4c98dc757",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "minor"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "b2c0289148bc3fdf255cc7fe": {
+    "sample_id": "test_mustache_add_198278",
+    "direction": "Mustache/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "b2c0289148bc3fdf255cc7fe",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "b2c0289148bc3fdf255cc7fe",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "991cff9beba1252b63388176": {
+    "sample_id": "test_mustache_add_198278",
+    "direction": "Mustache/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "991cff9beba1252b63388176",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "991cff9beba1252b63388176",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "66995f1f1f62ee9c316557bc": {
+    "sample_id": "test_mustache_add_198278",
+    "direction": "Mustache/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "66995f1f1f62ee9c316557bc",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "66995f1f1f62ee9c316557bc",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "2b144b58c582f6bd5f282270": {
+    "sample_id": "test_mustache_add_191351",
+    "direction": "Mustache/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "2b144b58c582f6bd5f282270",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "2b144b58c582f6bd5f282270",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "967a02e9cc7712b866d766c5": {
+    "sample_id": "test_mustache_add_191351",
+    "direction": "Mustache/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "967a02e9cc7712b866d766c5",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "967a02e9cc7712b866d766c5",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "967a02e9cc7712b866d766c5",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "2140a5400e40aa46364c27f8": {
+    "sample_id": "test_mustache_add_191351",
+    "direction": "Mustache/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "2140a5400e40aa46364c27f8",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "2140a5400e40aa46364c27f8",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "5ca4d54cd9fffcb59497072a": {
+    "sample_id": "test_mustache_add_191351",
+    "direction": "Mustache/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "5ca4d54cd9fffcb59497072a",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "5ca4d54cd9fffcb59497072a",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "b4d11c825d0fc1381d1a69f4": {
+    "sample_id": "test_mustache_add_191351",
+    "direction": "Mustache/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "b4d11c825d0fc1381d1a69f4",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "b4d11c825d0fc1381d1a69f4",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "af9b8694fdcb9a45f4205261": {
+    "sample_id": "test_mustache_add_191351",
+    "direction": "Mustache/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "af9b8694fdcb9a45f4205261",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "af9b8694fdcb9a45f4205261",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "d308fb01d60fd18dd38ee43e": {
+    "sample_id": "test_mustache_remove_196782",
+    "direction": "Mustache/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "d308fb01d60fd18dd38ee43e",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "d308fb01d60fd18dd38ee43e",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "91da5b636fd7c090d5535eae": {
+    "sample_id": "test_mustache_remove_196782",
+    "direction": "Mustache/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "91da5b636fd7c090d5535eae",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "91da5b636fd7c090d5535eae",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "cf432ed5b4b778d8f7f220f7": {
+    "sample_id": "test_mustache_remove_196782",
+    "direction": "Mustache/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "cf432ed5b4b778d8f7f220f7",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "cf432ed5b4b778d8f7f220f7",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "815eae746e4c16b8197f71aa": {
+    "sample_id": "test_mustache_remove_196782",
+    "direction": "Mustache/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "815eae746e4c16b8197f71aa",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "815eae746e4c16b8197f71aa",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "b416aaf1d83e5e393330da5b": {
+    "sample_id": "test_mustache_remove_196782",
+    "direction": "Mustache/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "b416aaf1d83e5e393330da5b",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "b416aaf1d83e5e393330da5b",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "846e4f77b64798713ed3cde8": {
+    "sample_id": "test_mustache_remove_196782",
+    "direction": "Mustache/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "846e4f77b64798713ed3cde8",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "846e4f77b64798713ed3cde8",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "9340fe80a1308f6d1a50eed1": {
+    "sample_id": "test_mustache_remove_189042",
+    "direction": "Mustache/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "9340fe80a1308f6d1a50eed1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "9340fe80a1308f6d1a50eed1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "c1ac47d3a681a9f6fe5492c4": {
+    "sample_id": "test_mustache_remove_189042",
+    "direction": "Mustache/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "c1ac47d3a681a9f6fe5492c4",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "c1ac47d3a681a9f6fe5492c4",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "c1ac47d3a681a9f6fe5492c4",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "718ed64892fbade4b07bc4ff": {
+    "sample_id": "test_mustache_remove_189042",
+    "direction": "Mustache/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "718ed64892fbade4b07bc4ff",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "718ed64892fbade4b07bc4ff",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "c389694607b6f187ae9b5ef6": {
+    "sample_id": "test_mustache_remove_189042",
+    "direction": "Mustache/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "c389694607b6f187ae9b5ef6",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "c389694607b6f187ae9b5ef6",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "c389694607b6f187ae9b5ef6",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "81bf34b56c5a238dea8f3be1": {
+    "sample_id": "test_mustache_remove_189042",
+    "direction": "Mustache/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "81bf34b56c5a238dea8f3be1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "81bf34b56c5a238dea8f3be1",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "4f55d4482a7f9690fd5e0137": {
+    "sample_id": "test_mustache_remove_189042",
+    "direction": "Mustache/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "4f55d4482a7f9690fd5e0137",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "4f55d4482a7f9690fd5e0137",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "4f55d4482a7f9690fd5e0137",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "29dffd785e73c3f3d61b6771": {
+    "sample_id": "test_mustache_remove_200547",
+    "direction": "Mustache/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "29dffd785e73c3f3d61b6771",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "29dffd785e73c3f3d61b6771",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "29dffd785e73c3f3d61b6771",
+      "attribute_correctness": "no",
+      "apparent_identity": "",
+      "artifacts": "severe"
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "875d322912cc826412614f06": {
+    "sample_id": "test_mustache_remove_200547",
+    "direction": "Mustache/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "875d322912cc826412614f06",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "875d322912cc826412614f06",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "816e18756dd3d090eaac880a": {
+    "sample_id": "test_mustache_remove_200547",
+    "direction": "Mustache/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "816e18756dd3d090eaac880a",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "816e18756dd3d090eaac880a",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "816e18756dd3d090eaac880a",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "severe"
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "00aa456790c4ea1ceb89d70f": {
+    "sample_id": "test_mustache_remove_200547",
+    "direction": "Mustache/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "00aa456790c4ea1ceb89d70f",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "00aa456790c4ea1ceb89d70f",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "00aa456790c4ea1ceb89d70f",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "4f9b7240dae1c3809d612c2d": {
+    "sample_id": "test_mustache_remove_200547",
+    "direction": "Mustache/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "4f9b7240dae1c3809d612c2d",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "4f9b7240dae1c3809d612c2d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "4f9b7240dae1c3809d612c2d",
+      "attribute_correctness": "no",
+      "apparent_identity": "",
+      "artifacts": "severe"
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "7ec7ccc5a245a67f2b7e3a5b": {
+    "sample_id": "test_mustache_remove_200547",
+    "direction": "Mustache/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "7ec7ccc5a245a67f2b7e3a5b",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "7ec7ccc5a245a67f2b7e3a5b",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "7ec7ccc5a245a67f2b7e3a5b",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "6bfb3835fdcc5d597efca6ce": {
+    "sample_id": "test_smiling_add_199657",
+    "direction": "Smiling/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "6bfb3835fdcc5d597efca6ce",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "6bfb3835fdcc5d597efca6ce",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "f52d17076cac5ad229e13b42": {
+    "sample_id": "test_smiling_add_199657",
+    "direction": "Smiling/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "f52d17076cac5ad229e13b42",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "f52d17076cac5ad229e13b42",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "f52d17076cac5ad229e13b42",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    }
+  },
+  "825d92dfea8724afed221074": {
+    "sample_id": "test_smiling_add_199657",
+    "direction": "Smiling/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "825d92dfea8724afed221074",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "825d92dfea8724afed221074",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "cc0a489d0115650595efb1a8": {
+    "sample_id": "test_smiling_add_199657",
+    "direction": "Smiling/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "cc0a489d0115650595efb1a8",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "cc0a489d0115650595efb1a8",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "9b2c7e51d7e4d2fec8f3041d": {
+    "sample_id": "test_smiling_add_199657",
+    "direction": "Smiling/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "9b2c7e51d7e4d2fec8f3041d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "9b2c7e51d7e4d2fec8f3041d",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "e1d34311c1a1ac8fa103e2f6": {
+    "sample_id": "test_smiling_add_199657",
+    "direction": "Smiling/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "e1d34311c1a1ac8fa103e2f6",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "e1d34311c1a1ac8fa103e2f6",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    }
+  },
+  "b79ccf596af7b06f3033d72a": {
+    "sample_id": "test_smiling_add_183361",
+    "direction": "Smiling/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "b79ccf596af7b06f3033d72a",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "b79ccf596af7b06f3033d72a",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "b79ccf596af7b06f3033d72a",
+      "attribute_correctness": "",
+      "apparent_identity": "retained",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "bc601e3f46ea0032a5fd680f": {
+    "sample_id": "test_smiling_add_183361",
+    "direction": "Smiling/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "bc601e3f46ea0032a5fd680f",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "bc601e3f46ea0032a5fd680f",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "7339169dab3d44aa26d031fb": {
+    "sample_id": "test_smiling_add_183361",
+    "direction": "Smiling/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "7339169dab3d44aa26d031fb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "7339169dab3d44aa26d031fb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "7339169dab3d44aa26d031fb",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "minor"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "ae6ff6568c13fd8751c7356f": {
+    "sample_id": "test_smiling_add_183361",
+    "direction": "Smiling/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "ae6ff6568c13fd8751c7356f",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "ae6ff6568c13fd8751c7356f",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "0f0eaf79727a0d0c2db712c4": {
+    "sample_id": "test_smiling_add_183361",
+    "direction": "Smiling/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "0f0eaf79727a0d0c2db712c4",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "0f0eaf79727a0d0c2db712c4",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "minor"
+    }
+  },
+  "a1f02fb73a15160b4105f8bb": {
+    "sample_id": "test_smiling_add_183361",
+    "direction": "Smiling/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "a1f02fb73a15160b4105f8bb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "a1f02fb73a15160b4105f8bb",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "f372c2a1ac8b07fe5019d40a": {
+    "sample_id": "test_smiling_add_197750",
+    "direction": "Smiling/add",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "f372c2a1ac8b07fe5019d40a",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "f372c2a1ac8b07fe5019d40a",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "ae50c4c8cafb072fae5ef2fe": {
+    "sample_id": "test_smiling_add_197750",
+    "direction": "Smiling/add",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "ae50c4c8cafb072fae5ef2fe",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "ae50c4c8cafb072fae5ef2fe",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "ae50c4c8cafb072fae5ef2fe",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    }
+  },
+  "258818b1885dfb18469f078f": {
+    "sample_id": "test_smiling_add_197750",
+    "direction": "Smiling/add",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "258818b1885dfb18469f078f",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "258818b1885dfb18469f078f",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "fa549055561f554abfbb45f2": {
+    "sample_id": "test_smiling_add_197750",
+    "direction": "Smiling/add",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "fa549055561f554abfbb45f2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "fa549055561f554abfbb45f2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "fa549055561f554abfbb45f2",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "a86c9db912bbd1c5ee57c40b": {
+    "sample_id": "test_smiling_add_197750",
+    "direction": "Smiling/add",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "a86c9db912bbd1c5ee57c40b",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "a86c9db912bbd1c5ee57c40b",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    }
+  },
+  "da48cae2efdc1e3f5d840c17": {
+    "sample_id": "test_smiling_add_197750",
+    "direction": "Smiling/add",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "da48cae2efdc1e3f5d840c17",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "da48cae2efdc1e3f5d840c17",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "da48cae2efdc1e3f5d840c17",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "7bebeeea5fa856a6949e27a6": {
+    "sample_id": "test_smiling_remove_201451",
+    "direction": "Smiling/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "7bebeeea5fa856a6949e27a6",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "7bebeeea5fa856a6949e27a6",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "7bebeeea5fa856a6949e27a6",
+      "attribute_correctness": "no",
+      "apparent_identity": "",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "cb35f010121190de200222c4": {
+    "sample_id": "test_smiling_remove_201451",
+    "direction": "Smiling/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "cb35f010121190de200222c4",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "cb35f010121190de200222c4",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "cb35f010121190de200222c4",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "65b057f97d671a906edbdab9": {
+    "sample_id": "test_smiling_remove_201451",
+    "direction": "Smiling/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "65b057f97d671a906edbdab9",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "65b057f97d671a906edbdab9",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "65b057f97d671a906edbdab9",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "d63aaf9ddbf7b4466be7c377": {
+    "sample_id": "test_smiling_remove_201451",
+    "direction": "Smiling/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "d63aaf9ddbf7b4466be7c377",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "d63aaf9ddbf7b4466be7c377",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "d63aaf9ddbf7b4466be7c377",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "21f57618a32df8d94d523bac": {
+    "sample_id": "test_smiling_remove_201451",
+    "direction": "Smiling/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "21f57618a32df8d94d523bac",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "21f57618a32df8d94d523bac",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "21f57618a32df8d94d523bac",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "734bda72cf4169238155cb24": {
+    "sample_id": "test_smiling_remove_201451",
+    "direction": "Smiling/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "734bda72cf4169238155cb24",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "734bda72cf4169238155cb24",
+      "attribute_correctness": "yes",
+      "apparent_identity": "retained",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "734bda72cf4169238155cb24",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "d420e445dcf7e5fa83087885": {
+    "sample_id": "test_smiling_remove_184461",
+    "direction": "Smiling/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "d420e445dcf7e5fa83087885",
+      "attribute_correctness": "no",
+      "apparent_identity": "retained",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "d420e445dcf7e5fa83087885",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "d420e445dcf7e5fa83087885",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "cc73bce88cbed4c1ebfbd1ec": {
+    "sample_id": "test_smiling_remove_184461",
+    "direction": "Smiling/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "cc73bce88cbed4c1ebfbd1ec",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "cc73bce88cbed4c1ebfbd1ec",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "5ff4c2cf5ca3c6f685d2d77d": {
+    "sample_id": "test_smiling_remove_184461",
+    "direction": "Smiling/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "5ff4c2cf5ca3c6f685d2d77d",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "5ff4c2cf5ca3c6f685d2d77d",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "a27ba5ce6645236b12ed4b9b": {
+    "sample_id": "test_smiling_remove_184461",
+    "direction": "Smiling/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "a27ba5ce6645236b12ed4b9b",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "a27ba5ce6645236b12ed4b9b",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "a27ba5ce6645236b12ed4b9b",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "af60382159e170f6ceceb78a": {
+    "sample_id": "test_smiling_remove_184461",
+    "direction": "Smiling/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "af60382159e170f6ceceb78a",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "af60382159e170f6ceceb78a",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "17456d595129d19505583eee": {
+    "sample_id": "test_smiling_remove_184461",
+    "direction": "Smiling/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "17456d595129d19505583eee",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "17456d595129d19505583eee",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "17456d595129d19505583eee",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "none"
+    }
+  },
+  "5118675a1da17a420967f2cd": {
+    "sample_id": "test_smiling_remove_192999",
+    "direction": "Smiling/remove",
+    "method": "original",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "5118675a1da17a420967f2cd",
+      "attribute_correctness": "no",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "5118675a1da17a420967f2cd",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "5118675a1da17a420967f2cd",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "bf963e2f6a6521bd70a36c79": {
+    "sample_id": "test_smiling_remove_192999",
+    "direction": "Smiling/remove",
+    "method": "original",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "bf963e2f6a6521bd70a36c79",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "bf963e2f6a6521bd70a36c79",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "adjudicator": null,
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    }
+  },
+  "9c77cebdd5eb66c3bc954560": {
+    "sample_id": "test_smiling_remove_192999",
+    "direction": "Smiling/remove",
+    "method": "direction_specific",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "9c77cebdd5eb66c3bc954560",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "9c77cebdd5eb66c3bc954560",
+      "attribute_correctness": "no",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "9c77cebdd5eb66c3bc954560",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "0ecd563750630f8de5e455b5": {
+    "sample_id": "test_smiling_remove_192999",
+    "direction": "Smiling/remove",
+    "method": "direction_specific",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "0ecd563750630f8de5e455b5",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "0ecd563750630f8de5e455b5",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "0ecd563750630f8de5e455b5",
+      "attribute_correctness": "",
+      "apparent_identity": "",
+      "artifacts": "none"
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "none"
+    }
+  },
+  "f962ddcfea2df819159ac3a2": {
+    "sample_id": "test_smiling_remove_192999",
+    "direction": "Smiling/remove",
+    "method": "adaptive",
+    "refinement_condition": "no_refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "f962ddcfea2df819159ac3a2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "f962ddcfea2df819159ac3a2",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "severe"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "f962ddcfea2df819159ac3a2",
+      "attribute_correctness": "",
+      "apparent_identity": "uncertain",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "severe"
+    }
+  },
+  "2816abacbc32050329e899f6": {
+    "sample_id": "test_smiling_remove_192999",
+    "direction": "Smiling/remove",
+    "method": "adaptive",
+    "refinement_condition": "refinement",
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "item_id": "2816abacbc32050329e899f6",
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "item_id": "2816abacbc32050329e899f6",
+      "attribute_correctness": "yes",
+      "apparent_identity": "uncertain",
+      "artifacts": "minor"
+    },
+    "adjudicator": {
+      "packet_id": "9d5472ae2e3c9cecb762b532",
+      "item_id": "2816abacbc32050329e899f6",
+      "attribute_correctness": "",
+      "apparent_identity": "changed",
+      "artifacts": ""
+    },
+    "final": {
+      "attribute_correctness": "yes",
+      "apparent_identity": "changed",
+      "artifacts": "minor"
+    }
+  }
+}

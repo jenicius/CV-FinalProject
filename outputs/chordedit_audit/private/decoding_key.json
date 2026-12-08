@@ -1,0 +1,2563 @@
+{
+  "manifest_id": "1b5ec5c45856c51afb00a9bd9c48e9a4b52d2a5f7257dbfe852ce9aec37ef33b",
+  "packets": {
+    "rater_1": {
+      "packet_id": "fb994411f898b6190ba7235e",
+      "order": [
+        "e2e64f66d69e8f4b2ad0891d",
+        "f1344cbce79fa0e8feed8331",
+        "d420e445dcf7e5fa83087885",
+        "aa32fdd58680fd0e45fb8896",
+        "8c7e12e02a4938837cc052e8",
+        "527bfc9fb24c072f6c06a365",
+        "8b37ec6b8a775a21d22674eb",
+        "9340fe80a1308f6d1a50eed1",
+        "448bf85de61ce5c5d1c3d202",
+        "29dffd785e73c3f3d61b6771",
+        "7b29e972aa88f180207a460f",
+        "94d67c1910d4ae4d341d1c4c",
+        "9a2072847330f016f69753bf",
+        "da24f0dce1f80f30f4015e14",
+        "4f55d4482a7f9690fd5e0137",
+        "5ca4d54cd9fffcb59497072a",
+        "529c27cb4a1f50bbffb2d9e6",
+        "e5583d25027ecafdecde40cd",
+        "d308fb01d60fd18dd38ee43e",
+        "27188577451e0bb22b0b74c7",
+        "f84c041eb1df2ddcb2af8093",
+        "d63aaf9ddbf7b4466be7c377",
+        "69e147add456102cc945f933",
+        "a27ba5ce6645236b12ed4b9b",
+        "991cff9beba1252b63388176",
+        "e1d34311c1a1ac8fa103e2f6",
+        "37a9739e5f51135b28eeee35",
+        "825d92dfea8724afed221074",
+        "5a3484165f616143ad4497db",
+        "a4389f79e2452dbd512b9fab",
+        "5118675a1da17a420967f2cd",
+        "7909fab8d675901a2f579838",
+        "963a1da20defe0acf72e37be",
+        "7c2de4e027ffc460160401bf",
+        "56242ed86c9da4c5b49fa843",
+        "ae6ff6568c13fd8751c7356f",
+        "c1ac47d3a681a9f6fe5492c4",
+        "98b1076b700b12ac6646b7f2",
+        "c389694607b6f187ae9b5ef6",
+        "160a2c063d53b23891867648",
+        "00aa456790c4ea1ceb89d70f",
+        "967a02e9cc7712b866d766c5",
+        "f03dfc9ae1b05ac4c98dc757",
+        "95281b9f85e8858f2a196ea1",
+        "38b1962db80410b0d1a98eb8",
+        "b416aaf1d83e5e393330da5b",
+        "bc601e3f46ea0032a5fd680f",
+        "734bda72cf4169238155cb24",
+        "9b2c7e51d7e4d2fec8f3041d",
+        "7339169dab3d44aa26d031fb",
+        "258818b1885dfb18469f078f",
+        "5200ca68b81947f1a336f092",
+        "21f57618a32df8d94d523bac",
+        "f372c2a1ac8b07fe5019d40a",
+        "6bfb3835fdcc5d597efca6ce",
+        "414df3d0e6fa1c926d8242df",
+        "af9b8694fdcb9a45f4205261",
+        "1e649765e1976b08d4c3b2d3",
+        "9c77cebdd5eb66c3bc954560",
+        "6a446217e7ea14895639815b",
+        "815eae746e4c16b8197f71aa",
+        "0e9d362019248b92813c43d9",
+        "955f3be64361846bd47ff9db",
+        "d80b8289f34313c07f6a4d96",
+        "79782d0436c8be7a9232afb5",
+        "3f1530bd87bdc7a7a08ab829",
+        "2816abacbc32050329e899f6",
+        "cc73bce88cbed4c1ebfbd1ec",
+        "11d810661007c619f6c5a275",
+        "b79ccf596af7b06f3033d72a",
+        "70d88f24361eedba35935391",
+        "7ec7ccc5a245a67f2b7e3a5b",
+        "7bebeeea5fa856a6949e27a6",
+        "73984d801b0bdda3c8c27a42",
+        "13d77f6f739dcc44fa394cc1",
+        "0f0eaf79727a0d0c2db712c4",
+        "552e9b97cfcd571f7a7e5ea0",
+        "9bf3e4f4e3cd675fff904dd2",
+        "af60382159e170f6ceceb78a",
+        "2b144b58c582f6bd5f282270",
+        "419379bbce934883ba0bb3b0",
+        "438003f9e20bd951af582d42",
+        "b2c0289148bc3fdf255cc7fe",
+        "fff0973c01839fb97c18176e",
+        "4f9b7240dae1c3809d612c2d",
+        "cb35f010121190de200222c4",
+        "59efdca00aefa37af6a33ec0",
+        "61d0c2614e56350d234db281",
+        "bd2efceac0866b95374642e0",
+        "fea17fbe7c5c65af8412e0dd",
+        "b94e4eef29e57cb63abc6bfe",
+        "893fe1ac0d03a216eb48301c",
+        "2140a5400e40aa46364c27f8",
+        "718ed64892fbade4b07bc4ff",
+        "17456d595129d19505583eee",
+        "a1f02fb73a15160b4105f8bb",
+        "675233458be04dd39079db36",
+        "91da5b636fd7c090d5535eae",
+        "cc0a489d0115650595efb1a8",
+        "69f94c523a1dd0d03a60abba",
+        "fc2df513fc4676fefd7f6f50",
+        "7012b15c28290ab2be6072fa",
+        "2fe25beb22975dc2d08b2830",
+        "957f24c3a7c5b9b3c75922a7",
+        "38507af1d1b2beaaaa80a2fb",
+        "f52d17076cac5ad229e13b42",
+        "875d322912cc826412614f06",
+        "8abdf343516a5125072f7429",
+        "66995f1f1f62ee9c316557bc",
+        "a86c9db912bbd1c5ee57c40b",
+        "a44b17fa95e36ea6da007788",
+        "d53398fc4ffd46804b43452d",
+        "df1f5cc9e6d0a3389302a38d",
+        "65b057f97d671a906edbdab9",
+        "cc517b77b36ae6fa0a4df3a2",
+        "e3ed3425f2f9dc3248cde2e9",
+        "81bf34b56c5a238dea8f3be1",
+        "215805bf5620331a290f1126",
+        "cf432ed5b4b778d8f7f220f7",
+        "ad6ed5088f2d0032f08ae749",
+        "fa549055561f554abfbb45f2",
+        "b4d11c825d0fc1381d1a69f4",
+        "2ea4e61e1df5c0bdcb2f13e4",
+        "bf963e2f6a6521bd70a36c79",
+        "83404008b14338307200166d",
+        "5ff4c2cf5ca3c6f685d2d77d",
+        "cadb812ea159d81c4875af83",
+        "da48cae2efdc1e3f5d840c17",
+        "ae50c4c8cafb072fae5ef2fe",
+        "2d2cd51dcd206009b4955d36",
+        "cfeb504709a0d4fc2f0280a3",
+        "0ecd563750630f8de5e455b5",
+        "fd38b7a56551642d6eb018bd",
+        "c25c6ab93a47c1a6a78953e1",
+        "035e2f89a900191494faedc9",
+        "f7cc728d1cc4eb898d5e15ee",
+        "f962ddcfea2df819159ac3a2",
+        "9a7ea1d96403daf8603b641d",
+        "d27dac5c8382f33f9971069d",
+        "846e4f77b64798713ed3cde8",
+        "8ebe4e13afdc63c69b927dc2",
+        "5e491826b8863f72775f2018",
+        "a9396e8f7338fd81ad6a4023",
+        "816e18756dd3d090eaac880a"
+      ]
+    },
+    "rater_2": {
+      "packet_id": "39af69c77279f1351985dc3c",
+      "order": [
+        "d63aaf9ddbf7b4466be7c377",
+        "2ea4e61e1df5c0bdcb2f13e4",
+        "5ff4c2cf5ca3c6f685d2d77d",
+        "d80b8289f34313c07f6a4d96",
+        "4f9b7240dae1c3809d612c2d",
+        "9340fe80a1308f6d1a50eed1",
+        "3f1530bd87bdc7a7a08ab829",
+        "e1d34311c1a1ac8fa103e2f6",
+        "e3ed3425f2f9dc3248cde2e9",
+        "f7cc728d1cc4eb898d5e15ee",
+        "17456d595129d19505583eee",
+        "c389694607b6f187ae9b5ef6",
+        "69e147add456102cc945f933",
+        "963a1da20defe0acf72e37be",
+        "b94e4eef29e57cb63abc6bfe",
+        "b2c0289148bc3fdf255cc7fe",
+        "e2e64f66d69e8f4b2ad0891d",
+        "94d67c1910d4ae4d341d1c4c",
+        "2816abacbc32050329e899f6",
+        "2fe25beb22975dc2d08b2830",
+        "ae6ff6568c13fd8751c7356f",
+        "8c7e12e02a4938837cc052e8",
+        "734bda72cf4169238155cb24",
+        "9bf3e4f4e3cd675fff904dd2",
+        "414df3d0e6fa1c926d8242df",
+        "37a9739e5f51135b28eeee35",
+        "160a2c063d53b23891867648",
+        "035e2f89a900191494faedc9",
+        "c1ac47d3a681a9f6fe5492c4",
+        "7bebeeea5fa856a6949e27a6",
+        "fff0973c01839fb97c18176e",
+        "79782d0436c8be7a9232afb5",
+        "d420e445dcf7e5fa83087885",
+        "7339169dab3d44aa26d031fb",
+        "f372c2a1ac8b07fe5019d40a",
+        "438003f9e20bd951af582d42",
+        "11d810661007c619f6c5a275",
+        "2b144b58c582f6bd5f282270",
+        "675233458be04dd39079db36",
+        "991cff9beba1252b63388176",
+        "cb35f010121190de200222c4",
+        "56242ed86c9da4c5b49fa843",
+        "0ecd563750630f8de5e455b5",
+        "2140a5400e40aa46364c27f8",
+        "a4389f79e2452dbd512b9fab",
+        "cc73bce88cbed4c1ebfbd1ec",
+        "448bf85de61ce5c5d1c3d202",
+        "4f55d4482a7f9690fd5e0137",
+        "215805bf5620331a290f1126",
+        "9b2c7e51d7e4d2fec8f3041d",
+        "a44b17fa95e36ea6da007788",
+        "5a3484165f616143ad4497db",
+        "aa32fdd58680fd0e45fb8896",
+        "957f24c3a7c5b9b3c75922a7",
+        "8abdf343516a5125072f7429",
+        "91da5b636fd7c090d5535eae",
+        "955f3be64361846bd47ff9db",
+        "00aa456790c4ea1ceb89d70f",
+        "73984d801b0bdda3c8c27a42",
+        "6a446217e7ea14895639815b",
+        "65b057f97d671a906edbdab9",
+        "ae50c4c8cafb072fae5ef2fe",
+        "fd38b7a56551642d6eb018bd",
+        "9c77cebdd5eb66c3bc954560",
+        "7b29e972aa88f180207a460f",
+        "98b1076b700b12ac6646b7f2",
+        "527bfc9fb24c072f6c06a365",
+        "b416aaf1d83e5e393330da5b",
+        "af9b8694fdcb9a45f4205261",
+        "8b37ec6b8a775a21d22674eb",
+        "d53398fc4ffd46804b43452d",
+        "a1f02fb73a15160b4105f8bb",
+        "cc0a489d0115650595efb1a8",
+        "f84c041eb1df2ddcb2af8093",
+        "69f94c523a1dd0d03a60abba",
+        "718ed64892fbade4b07bc4ff",
+        "5e491826b8863f72775f2018",
+        "875d322912cc826412614f06",
+        "cc517b77b36ae6fa0a4df3a2",
+        "258818b1885dfb18469f078f",
+        "bf963e2f6a6521bd70a36c79",
+        "af60382159e170f6ceceb78a",
+        "cfeb504709a0d4fc2f0280a3",
+        "ad6ed5088f2d0032f08ae749",
+        "1e649765e1976b08d4c3b2d3",
+        "d308fb01d60fd18dd38ee43e",
+        "cf432ed5b4b778d8f7f220f7",
+        "e5583d25027ecafdecde40cd",
+        "9a7ea1d96403daf8603b641d",
+        "da48cae2efdc1e3f5d840c17",
+        "f962ddcfea2df819159ac3a2",
+        "815eae746e4c16b8197f71aa",
+        "5118675a1da17a420967f2cd",
+        "6bfb3835fdcc5d597efca6ce",
+        "fa549055561f554abfbb45f2",
+        "d27dac5c8382f33f9971069d",
+        "38507af1d1b2beaaaa80a2fb",
+        "66995f1f1f62ee9c316557bc",
+        "b79ccf596af7b06f3033d72a",
+        "59efdca00aefa37af6a33ec0",
+        "a27ba5ce6645236b12ed4b9b",
+        "a9396e8f7338fd81ad6a4023",
+        "b4d11c825d0fc1381d1a69f4",
+        "fea17fbe7c5c65af8412e0dd",
+        "f03dfc9ae1b05ac4c98dc757",
+        "816e18756dd3d090eaac880a",
+        "0e9d362019248b92813c43d9",
+        "967a02e9cc7712b866d766c5",
+        "2d2cd51dcd206009b4955d36",
+        "da24f0dce1f80f30f4015e14",
+        "95281b9f85e8858f2a196ea1",
+        "21f57618a32df8d94d523bac",
+        "61d0c2614e56350d234db281",
+        "7909fab8d675901a2f579838",
+        "bc601e3f46ea0032a5fd680f",
+        "81bf34b56c5a238dea8f3be1",
+        "9a2072847330f016f69753bf",
+        "5ca4d54cd9fffcb59497072a",
+        "7012b15c28290ab2be6072fa",
+        "846e4f77b64798713ed3cde8",
+        "bd2efceac0866b95374642e0",
+        "419379bbce934883ba0bb3b0",
+        "f1344cbce79fa0e8feed8331",
+        "fc2df513fc4676fefd7f6f50",
+        "27188577451e0bb22b0b74c7",
+        "cadb812ea159d81c4875af83",
+        "7c2de4e027ffc460160401bf",
+        "552e9b97cfcd571f7a7e5ea0",
+        "529c27cb4a1f50bbffb2d9e6",
+        "7ec7ccc5a245a67f2b7e3a5b",
+        "83404008b14338307200166d",
+        "13d77f6f739dcc44fa394cc1",
+        "29dffd785e73c3f3d61b6771",
+        "38b1962db80410b0d1a98eb8",
+        "70d88f24361eedba35935391",
+        "893fe1ac0d03a216eb48301c",
+        "f52d17076cac5ad229e13b42",
+        "c25c6ab93a47c1a6a78953e1",
+        "8ebe4e13afdc63c69b927dc2",
+        "a86c9db912bbd1c5ee57c40b",
+        "825d92dfea8724afed221074",
+        "5200ca68b81947f1a336f092",
+        "0f0eaf79727a0d0c2db712c4",
+        "df1f5cc9e6d0a3389302a38d"
+      ]
+    }
+  },
+  "items": {
+    "b94e4eef29e57cb63abc6bfe": {
+      "sample_id": "test_eyeglasses_add_199649",
+      "direction": "Eyeglasses/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_eyeglasses_add_199649.png",
+      "sha256": "d7aaebf4c0a8ae84ae2ad0b7fc3c8d0f6a1d51ba5b8d4d0fba0ddd42ca241229",
+      "public": {
+        "item_id": "b94e4eef29e57cb63abc6bfe",
+        "source": "5ed19d4cf64f46b161790d43.png",
+        "edit": "b94e4eef29e57cb63abc6bfe.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "e2e64f66d69e8f4b2ad0891d": {
+      "sample_id": "test_eyeglasses_add_199649",
+      "direction": "Eyeglasses/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_eyeglasses_add_199649.png",
+      "sha256": "88577f269800a557b92e7175aef16f35da3b245c2032ad9f01207e7238a20198",
+      "public": {
+        "item_id": "e2e64f66d69e8f4b2ad0891d",
+        "source": "5ed19d4cf64f46b161790d43.png",
+        "edit": "e2e64f66d69e8f4b2ad0891d.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "59efdca00aefa37af6a33ec0": {
+      "sample_id": "test_eyeglasses_add_199649",
+      "direction": "Eyeglasses/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_eyeglasses_add_199649.png",
+      "sha256": "6cc4a0712b32ce9344df6822edb3c0296885d11d4274c954ce798f8b61d54c9f",
+      "public": {
+        "item_id": "59efdca00aefa37af6a33ec0",
+        "source": "5ed19d4cf64f46b161790d43.png",
+        "edit": "59efdca00aefa37af6a33ec0.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "9a7ea1d96403daf8603b641d": {
+      "sample_id": "test_eyeglasses_add_199649",
+      "direction": "Eyeglasses/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_eyeglasses_add_199649.png",
+      "sha256": "0c419ee9de6c1f1a5b56e0355bc5a7dc043860b1c3ef17b4b25fd4001ce6b488",
+      "public": {
+        "item_id": "9a7ea1d96403daf8603b641d",
+        "source": "5ed19d4cf64f46b161790d43.png",
+        "edit": "9a7ea1d96403daf8603b641d.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "3f1530bd87bdc7a7a08ab829": {
+      "sample_id": "test_eyeglasses_add_199649",
+      "direction": "Eyeglasses/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_eyeglasses_add_199649.png",
+      "sha256": "6cc4a0712b32ce9344df6822edb3c0296885d11d4274c954ce798f8b61d54c9f",
+      "public": {
+        "item_id": "3f1530bd87bdc7a7a08ab829",
+        "source": "5ed19d4cf64f46b161790d43.png",
+        "edit": "3f1530bd87bdc7a7a08ab829.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "8b37ec6b8a775a21d22674eb": {
+      "sample_id": "test_eyeglasses_add_199649",
+      "direction": "Eyeglasses/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_eyeglasses_add_199649.png",
+      "sha256": "0c419ee9de6c1f1a5b56e0355bc5a7dc043860b1c3ef17b4b25fd4001ce6b488",
+      "public": {
+        "item_id": "8b37ec6b8a775a21d22674eb",
+        "source": "5ed19d4cf64f46b161790d43.png",
+        "edit": "8b37ec6b8a775a21d22674eb.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "035e2f89a900191494faedc9": {
+      "sample_id": "test_eyeglasses_add_196716",
+      "direction": "Eyeglasses/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_eyeglasses_add_196716.png",
+      "sha256": "541852e1645d1de4f1239935565451522661230b8362a07324b15b5f9d8fe24f",
+      "public": {
+        "item_id": "035e2f89a900191494faedc9",
+        "source": "0f3247a1818acbcd4ecb5f18.png",
+        "edit": "035e2f89a900191494faedc9.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "7012b15c28290ab2be6072fa": {
+      "sample_id": "test_eyeglasses_add_196716",
+      "direction": "Eyeglasses/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_eyeglasses_add_196716.png",
+      "sha256": "99643ae7510b85138edea0772543930d3f646cc74e60503d997a0b97c4223aaf",
+      "public": {
+        "item_id": "7012b15c28290ab2be6072fa",
+        "source": "0f3247a1818acbcd4ecb5f18.png",
+        "edit": "7012b15c28290ab2be6072fa.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "963a1da20defe0acf72e37be": {
+      "sample_id": "test_eyeglasses_add_196716",
+      "direction": "Eyeglasses/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_eyeglasses_add_196716.png",
+      "sha256": "deabb5cb056dc8f733f483ddbd8c5793e2bf2f26bb4c282edbde541421da544d",
+      "public": {
+        "item_id": "963a1da20defe0acf72e37be",
+        "source": "0f3247a1818acbcd4ecb5f18.png",
+        "edit": "963a1da20defe0acf72e37be.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "675233458be04dd39079db36": {
+      "sample_id": "test_eyeglasses_add_196716",
+      "direction": "Eyeglasses/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_eyeglasses_add_196716.png",
+      "sha256": "6847097b808a6023d921e529117741282c8cd2aff41906734158ee38933b829b",
+      "public": {
+        "item_id": "675233458be04dd39079db36",
+        "source": "0f3247a1818acbcd4ecb5f18.png",
+        "edit": "675233458be04dd39079db36.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "aa32fdd58680fd0e45fb8896": {
+      "sample_id": "test_eyeglasses_add_196716",
+      "direction": "Eyeglasses/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_eyeglasses_add_196716.png",
+      "sha256": "deabb5cb056dc8f733f483ddbd8c5793e2bf2f26bb4c282edbde541421da544d",
+      "public": {
+        "item_id": "aa32fdd58680fd0e45fb8896",
+        "source": "0f3247a1818acbcd4ecb5f18.png",
+        "edit": "aa32fdd58680fd0e45fb8896.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "414df3d0e6fa1c926d8242df": {
+      "sample_id": "test_eyeglasses_add_196716",
+      "direction": "Eyeglasses/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_eyeglasses_add_196716.png",
+      "sha256": "6847097b808a6023d921e529117741282c8cd2aff41906734158ee38933b829b",
+      "public": {
+        "item_id": "414df3d0e6fa1c926d8242df",
+        "source": "0f3247a1818acbcd4ecb5f18.png",
+        "edit": "414df3d0e6fa1c926d8242df.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "438003f9e20bd951af582d42": {
+      "sample_id": "test_eyeglasses_add_191373",
+      "direction": "Eyeglasses/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_eyeglasses_add_191373.png",
+      "sha256": "79458afc21d0589affc0ba5ddb74e1e2faa9f3f359daeba0af464475bed0b8c9",
+      "public": {
+        "item_id": "438003f9e20bd951af582d42",
+        "source": "86099d13e574feeec6ab9077.png",
+        "edit": "438003f9e20bd951af582d42.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "56242ed86c9da4c5b49fa843": {
+      "sample_id": "test_eyeglasses_add_191373",
+      "direction": "Eyeglasses/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_eyeglasses_add_191373.png",
+      "sha256": "dc6c01b47652aecec3e5c34795f48a13f6d5eaeb62ed5405d62103ff8631eaf2",
+      "public": {
+        "item_id": "56242ed86c9da4c5b49fa843",
+        "source": "86099d13e574feeec6ab9077.png",
+        "edit": "56242ed86c9da4c5b49fa843.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "527bfc9fb24c072f6c06a365": {
+      "sample_id": "test_eyeglasses_add_191373",
+      "direction": "Eyeglasses/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_eyeglasses_add_191373.png",
+      "sha256": "de86aafaf93fc5613712d41a9cc9d9ac35aff579069cd65b151e2eb949fff7b7",
+      "public": {
+        "item_id": "527bfc9fb24c072f6c06a365",
+        "source": "86099d13e574feeec6ab9077.png",
+        "edit": "527bfc9fb24c072f6c06a365.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "fff0973c01839fb97c18176e": {
+      "sample_id": "test_eyeglasses_add_191373",
+      "direction": "Eyeglasses/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_eyeglasses_add_191373.png",
+      "sha256": "ac9dfc7f1ef81120bc0726e4f95d6c1faa61b25b1d4cfcb65b32e8d32dee8011",
+      "public": {
+        "item_id": "fff0973c01839fb97c18176e",
+        "source": "86099d13e574feeec6ab9077.png",
+        "edit": "fff0973c01839fb97c18176e.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "8ebe4e13afdc63c69b927dc2": {
+      "sample_id": "test_eyeglasses_add_191373",
+      "direction": "Eyeglasses/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_eyeglasses_add_191373.png",
+      "sha256": "de86aafaf93fc5613712d41a9cc9d9ac35aff579069cd65b151e2eb949fff7b7",
+      "public": {
+        "item_id": "8ebe4e13afdc63c69b927dc2",
+        "source": "86099d13e574feeec6ab9077.png",
+        "edit": "8ebe4e13afdc63c69b927dc2.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "d53398fc4ffd46804b43452d": {
+      "sample_id": "test_eyeglasses_add_191373",
+      "direction": "Eyeglasses/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_eyeglasses_add_191373.png",
+      "sha256": "ac9dfc7f1ef81120bc0726e4f95d6c1faa61b25b1d4cfcb65b32e8d32dee8011",
+      "public": {
+        "item_id": "d53398fc4ffd46804b43452d",
+        "source": "86099d13e574feeec6ab9077.png",
+        "edit": "d53398fc4ffd46804b43452d.png",
+        "prompt": "A portrait photo of a person wearing eyeglasses"
+      }
+    },
+    "2ea4e61e1df5c0bdcb2f13e4": {
+      "sample_id": "test_eyeglasses_remove_201082",
+      "direction": "Eyeglasses/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_eyeglasses_remove_201082.png",
+      "sha256": "cd19917341af696e0cf0214ed75c6d4aaef9d5b03770055c405e2a8bc3917938",
+      "public": {
+        "item_id": "2ea4e61e1df5c0bdcb2f13e4",
+        "source": "3347e2a4e3cd9885c5a48549.png",
+        "edit": "2ea4e61e1df5c0bdcb2f13e4.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "da24f0dce1f80f30f4015e14": {
+      "sample_id": "test_eyeglasses_remove_201082",
+      "direction": "Eyeglasses/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_eyeglasses_remove_201082.png",
+      "sha256": "1131c23591d43a64d8be3e16430aa2b38ff20564c7bfeb23d89faabb5e6886f6",
+      "public": {
+        "item_id": "da24f0dce1f80f30f4015e14",
+        "source": "3347e2a4e3cd9885c5a48549.png",
+        "edit": "da24f0dce1f80f30f4015e14.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "fea17fbe7c5c65af8412e0dd": {
+      "sample_id": "test_eyeglasses_remove_201082",
+      "direction": "Eyeglasses/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_eyeglasses_remove_201082.png",
+      "sha256": "d2c223cbdfb09009e71cc7565336fe5aa6d2f315a8e7fe89fb5c4900ce2491f9",
+      "public": {
+        "item_id": "fea17fbe7c5c65af8412e0dd",
+        "source": "3347e2a4e3cd9885c5a48549.png",
+        "edit": "fea17fbe7c5c65af8412e0dd.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "ad6ed5088f2d0032f08ae749": {
+      "sample_id": "test_eyeglasses_remove_201082",
+      "direction": "Eyeglasses/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_eyeglasses_remove_201082.png",
+      "sha256": "366a788fe3c29c4122ab88c10a2fd5fc31a1bae2e30f70a59e88f84c51533167",
+      "public": {
+        "item_id": "ad6ed5088f2d0032f08ae749",
+        "source": "3347e2a4e3cd9885c5a48549.png",
+        "edit": "ad6ed5088f2d0032f08ae749.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "419379bbce934883ba0bb3b0": {
+      "sample_id": "test_eyeglasses_remove_201082",
+      "direction": "Eyeglasses/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_eyeglasses_remove_201082.png",
+      "sha256": "d2c223cbdfb09009e71cc7565336fe5aa6d2f315a8e7fe89fb5c4900ce2491f9",
+      "public": {
+        "item_id": "419379bbce934883ba0bb3b0",
+        "source": "3347e2a4e3cd9885c5a48549.png",
+        "edit": "419379bbce934883ba0bb3b0.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "83404008b14338307200166d": {
+      "sample_id": "test_eyeglasses_remove_201082",
+      "direction": "Eyeglasses/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_eyeglasses_remove_201082.png",
+      "sha256": "366a788fe3c29c4122ab88c10a2fd5fc31a1bae2e30f70a59e88f84c51533167",
+      "public": {
+        "item_id": "83404008b14338307200166d",
+        "source": "3347e2a4e3cd9885c5a48549.png",
+        "edit": "83404008b14338307200166d.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "529c27cb4a1f50bbffb2d9e6": {
+      "sample_id": "test_eyeglasses_remove_201339",
+      "direction": "Eyeglasses/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_eyeglasses_remove_201339.png",
+      "sha256": "e92fd5dded6330cb52f2d9e6bb774ce4ba3e6a70e994877f566d2ec529f0f17d",
+      "public": {
+        "item_id": "529c27cb4a1f50bbffb2d9e6",
+        "source": "fb39297f0464d14832e973dc.png",
+        "edit": "529c27cb4a1f50bbffb2d9e6.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "cfeb504709a0d4fc2f0280a3": {
+      "sample_id": "test_eyeglasses_remove_201339",
+      "direction": "Eyeglasses/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_eyeglasses_remove_201339.png",
+      "sha256": "d2e239876daef92a82e11f1f3270ad8bb522fa1e8cad9c4afae2274156bf7529",
+      "public": {
+        "item_id": "cfeb504709a0d4fc2f0280a3",
+        "source": "fb39297f0464d14832e973dc.png",
+        "edit": "cfeb504709a0d4fc2f0280a3.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "c25c6ab93a47c1a6a78953e1": {
+      "sample_id": "test_eyeglasses_remove_201339",
+      "direction": "Eyeglasses/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_eyeglasses_remove_201339.png",
+      "sha256": "8ea5c8211bdcc107c4495cec218d632e345848a53a04b1b08e665807ae16beeb",
+      "public": {
+        "item_id": "c25c6ab93a47c1a6a78953e1",
+        "source": "fb39297f0464d14832e973dc.png",
+        "edit": "c25c6ab93a47c1a6a78953e1.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "fd38b7a56551642d6eb018bd": {
+      "sample_id": "test_eyeglasses_remove_201339",
+      "direction": "Eyeglasses/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_eyeglasses_remove_201339.png",
+      "sha256": "85f76232a3b5287a27ab8ec6944df90425457d2ae275bf4a44d9c2dc28538b1a",
+      "public": {
+        "item_id": "fd38b7a56551642d6eb018bd",
+        "source": "fb39297f0464d14832e973dc.png",
+        "edit": "fd38b7a56551642d6eb018bd.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "2d2cd51dcd206009b4955d36": {
+      "sample_id": "test_eyeglasses_remove_201339",
+      "direction": "Eyeglasses/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_eyeglasses_remove_201339.png",
+      "sha256": "8ea5c8211bdcc107c4495cec218d632e345848a53a04b1b08e665807ae16beeb",
+      "public": {
+        "item_id": "2d2cd51dcd206009b4955d36",
+        "source": "fb39297f0464d14832e973dc.png",
+        "edit": "2d2cd51dcd206009b4955d36.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "8c7e12e02a4938837cc052e8": {
+      "sample_id": "test_eyeglasses_remove_201339",
+      "direction": "Eyeglasses/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_eyeglasses_remove_201339.png",
+      "sha256": "85f76232a3b5287a27ab8ec6944df90425457d2ae275bf4a44d9c2dc28538b1a",
+      "public": {
+        "item_id": "8c7e12e02a4938837cc052e8",
+        "source": "fb39297f0464d14832e973dc.png",
+        "edit": "8c7e12e02a4938837cc052e8.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "d80b8289f34313c07f6a4d96": {
+      "sample_id": "test_eyeglasses_remove_201174",
+      "direction": "Eyeglasses/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_eyeglasses_remove_201174.png",
+      "sha256": "201f2b6b0566e7493d98e2deb2ef1abff2dd1f30895cd85edbb1273faeabad4b",
+      "public": {
+        "item_id": "d80b8289f34313c07f6a4d96",
+        "source": "42c7f8f3cf1fb2aa82f40e90.png",
+        "edit": "d80b8289f34313c07f6a4d96.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "5200ca68b81947f1a336f092": {
+      "sample_id": "test_eyeglasses_remove_201174",
+      "direction": "Eyeglasses/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_eyeglasses_remove_201174.png",
+      "sha256": "513042a64850511691ed9d96115c9ed5c70e02899829b86cdf3e37151981b8e5",
+      "public": {
+        "item_id": "5200ca68b81947f1a336f092",
+        "source": "42c7f8f3cf1fb2aa82f40e90.png",
+        "edit": "5200ca68b81947f1a336f092.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "957f24c3a7c5b9b3c75922a7": {
+      "sample_id": "test_eyeglasses_remove_201174",
+      "direction": "Eyeglasses/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_eyeglasses_remove_201174.png",
+      "sha256": "08f285e1368812d4d4773ec32c0f41f99f2600aab578a1ce0b8806ac47f32f13",
+      "public": {
+        "item_id": "957f24c3a7c5b9b3c75922a7",
+        "source": "42c7f8f3cf1fb2aa82f40e90.png",
+        "edit": "957f24c3a7c5b9b3c75922a7.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "bd2efceac0866b95374642e0": {
+      "sample_id": "test_eyeglasses_remove_201174",
+      "direction": "Eyeglasses/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_eyeglasses_remove_201174.png",
+      "sha256": "140e2f15bdf5a7c6cf73023e1c08b4b46ad66480c546c2af2c047983e38a6d38",
+      "public": {
+        "item_id": "bd2efceac0866b95374642e0",
+        "source": "42c7f8f3cf1fb2aa82f40e90.png",
+        "edit": "bd2efceac0866b95374642e0.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "73984d801b0bdda3c8c27a42": {
+      "sample_id": "test_eyeglasses_remove_201174",
+      "direction": "Eyeglasses/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_eyeglasses_remove_201174.png",
+      "sha256": "08f285e1368812d4d4773ec32c0f41f99f2600aab578a1ce0b8806ac47f32f13",
+      "public": {
+        "item_id": "73984d801b0bdda3c8c27a42",
+        "source": "42c7f8f3cf1fb2aa82f40e90.png",
+        "edit": "73984d801b0bdda3c8c27a42.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "5a3484165f616143ad4497db": {
+      "sample_id": "test_eyeglasses_remove_201174",
+      "direction": "Eyeglasses/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_eyeglasses_remove_201174.png",
+      "sha256": "140e2f15bdf5a7c6cf73023e1c08b4b46ad66480c546c2af2c047983e38a6d38",
+      "public": {
+        "item_id": "5a3484165f616143ad4497db",
+        "source": "42c7f8f3cf1fb2aa82f40e90.png",
+        "edit": "5a3484165f616143ad4497db.png",
+        "prompt": "A portrait photo of a person without eyeglasses"
+      }
+    },
+    "e3ed3425f2f9dc3248cde2e9": {
+      "sample_id": "test_hair_color_black_to_blond_198992",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_hair_color_black_to_blond_198992.png",
+      "sha256": "c293bbab05ee1850d2012b34cc655354d944bcbf53e243d0df3839b75164efaf",
+      "public": {
+        "item_id": "e3ed3425f2f9dc3248cde2e9",
+        "source": "d36b3edc8fea69bfa97a4e2d.png",
+        "edit": "e3ed3425f2f9dc3248cde2e9.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "955f3be64361846bd47ff9db": {
+      "sample_id": "test_hair_color_black_to_blond_198992",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_hair_color_black_to_blond_198992.png",
+      "sha256": "42bd6efe0f25576878139462c98bc5750874388030a86e796631380686f14148",
+      "public": {
+        "item_id": "955f3be64361846bd47ff9db",
+        "source": "d36b3edc8fea69bfa97a4e2d.png",
+        "edit": "955f3be64361846bd47ff9db.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "e5583d25027ecafdecde40cd": {
+      "sample_id": "test_hair_color_black_to_blond_198992",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_hair_color_black_to_blond_198992.png",
+      "sha256": "c293bbab05ee1850d2012b34cc655354d944bcbf53e243d0df3839b75164efaf",
+      "public": {
+        "item_id": "e5583d25027ecafdecde40cd",
+        "source": "d36b3edc8fea69bfa97a4e2d.png",
+        "edit": "e5583d25027ecafdecde40cd.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "160a2c063d53b23891867648": {
+      "sample_id": "test_hair_color_black_to_blond_198992",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_hair_color_black_to_blond_198992.png",
+      "sha256": "42bd6efe0f25576878139462c98bc5750874388030a86e796631380686f14148",
+      "public": {
+        "item_id": "160a2c063d53b23891867648",
+        "source": "d36b3edc8fea69bfa97a4e2d.png",
+        "edit": "160a2c063d53b23891867648.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "cadb812ea159d81c4875af83": {
+      "sample_id": "test_hair_color_black_to_blond_198992",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_hair_color_black_to_blond_198992.png",
+      "sha256": "c293bbab05ee1850d2012b34cc655354d944bcbf53e243d0df3839b75164efaf",
+      "public": {
+        "item_id": "cadb812ea159d81c4875af83",
+        "source": "d36b3edc8fea69bfa97a4e2d.png",
+        "edit": "cadb812ea159d81c4875af83.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "94d67c1910d4ae4d341d1c4c": {
+      "sample_id": "test_hair_color_black_to_blond_198992",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_hair_color_black_to_blond_198992.png",
+      "sha256": "42bd6efe0f25576878139462c98bc5750874388030a86e796631380686f14148",
+      "public": {
+        "item_id": "94d67c1910d4ae4d341d1c4c",
+        "source": "d36b3edc8fea69bfa97a4e2d.png",
+        "edit": "94d67c1910d4ae4d341d1c4c.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "70d88f24361eedba35935391": {
+      "sample_id": "test_hair_color_black_to_blond_189527",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_hair_color_black_to_blond_189527.png",
+      "sha256": "30bd652c98cb8b1656ea9ee28c4fc413ac31c5e409692a171d659052baf6f435",
+      "public": {
+        "item_id": "70d88f24361eedba35935391",
+        "source": "012eb077185740e5febd2554.png",
+        "edit": "70d88f24361eedba35935391.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "448bf85de61ce5c5d1c3d202": {
+      "sample_id": "test_hair_color_black_to_blond_189527",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_hair_color_black_to_blond_189527.png",
+      "sha256": "fce4a51e75b9dd9a4d6b2c2d6343c8672b019aa3cde8bb643b175ded28545a8b",
+      "public": {
+        "item_id": "448bf85de61ce5c5d1c3d202",
+        "source": "012eb077185740e5febd2554.png",
+        "edit": "448bf85de61ce5c5d1c3d202.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "6a446217e7ea14895639815b": {
+      "sample_id": "test_hair_color_black_to_blond_189527",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_hair_color_black_to_blond_189527.png",
+      "sha256": "30bd652c98cb8b1656ea9ee28c4fc413ac31c5e409692a171d659052baf6f435",
+      "public": {
+        "item_id": "6a446217e7ea14895639815b",
+        "source": "012eb077185740e5febd2554.png",
+        "edit": "6a446217e7ea14895639815b.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "38b1962db80410b0d1a98eb8": {
+      "sample_id": "test_hair_color_black_to_blond_189527",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_hair_color_black_to_blond_189527.png",
+      "sha256": "fce4a51e75b9dd9a4d6b2c2d6343c8672b019aa3cde8bb643b175ded28545a8b",
+      "public": {
+        "item_id": "38b1962db80410b0d1a98eb8",
+        "source": "012eb077185740e5febd2554.png",
+        "edit": "38b1962db80410b0d1a98eb8.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "7b29e972aa88f180207a460f": {
+      "sample_id": "test_hair_color_black_to_blond_189527",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_hair_color_black_to_blond_189527.png",
+      "sha256": "30bd652c98cb8b1656ea9ee28c4fc413ac31c5e409692a171d659052baf6f435",
+      "public": {
+        "item_id": "7b29e972aa88f180207a460f",
+        "source": "012eb077185740e5febd2554.png",
+        "edit": "7b29e972aa88f180207a460f.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "a44b17fa95e36ea6da007788": {
+      "sample_id": "test_hair_color_black_to_blond_189527",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_hair_color_black_to_blond_189527.png",
+      "sha256": "fce4a51e75b9dd9a4d6b2c2d6343c8672b019aa3cde8bb643b175ded28545a8b",
+      "public": {
+        "item_id": "a44b17fa95e36ea6da007788",
+        "source": "012eb077185740e5febd2554.png",
+        "edit": "a44b17fa95e36ea6da007788.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "f84c041eb1df2ddcb2af8093": {
+      "sample_id": "test_hair_color_black_to_blond_198160",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_hair_color_black_to_blond_198160.png",
+      "sha256": "31bc2ccd4a1f9acde9ff6058ac3d11f64789bbfece217ebc04d556977caefab7",
+      "public": {
+        "item_id": "f84c041eb1df2ddcb2af8093",
+        "source": "9c858a3620ac319cc17ecc01.png",
+        "edit": "f84c041eb1df2ddcb2af8093.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "893fe1ac0d03a216eb48301c": {
+      "sample_id": "test_hair_color_black_to_blond_198160",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_hair_color_black_to_blond_198160.png",
+      "sha256": "6b2fb4adbd8ad22c9e438db78169377452feb5eec5ff6748e55a7977d7ba0310",
+      "public": {
+        "item_id": "893fe1ac0d03a216eb48301c",
+        "source": "9c858a3620ac319cc17ecc01.png",
+        "edit": "893fe1ac0d03a216eb48301c.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "38507af1d1b2beaaaa80a2fb": {
+      "sample_id": "test_hair_color_black_to_blond_198160",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_hair_color_black_to_blond_198160.png",
+      "sha256": "31bc2ccd4a1f9acde9ff6058ac3d11f64789bbfece217ebc04d556977caefab7",
+      "public": {
+        "item_id": "38507af1d1b2beaaaa80a2fb",
+        "source": "9c858a3620ac319cc17ecc01.png",
+        "edit": "38507af1d1b2beaaaa80a2fb.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "11d810661007c619f6c5a275": {
+      "sample_id": "test_hair_color_black_to_blond_198160",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_hair_color_black_to_blond_198160.png",
+      "sha256": "6b2fb4adbd8ad22c9e438db78169377452feb5eec5ff6748e55a7977d7ba0310",
+      "public": {
+        "item_id": "11d810661007c619f6c5a275",
+        "source": "9c858a3620ac319cc17ecc01.png",
+        "edit": "11d810661007c619f6c5a275.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "7c2de4e027ffc460160401bf": {
+      "sample_id": "test_hair_color_black_to_blond_198160",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_hair_color_black_to_blond_198160.png",
+      "sha256": "31bc2ccd4a1f9acde9ff6058ac3d11f64789bbfece217ebc04d556977caefab7",
+      "public": {
+        "item_id": "7c2de4e027ffc460160401bf",
+        "source": "9c858a3620ac319cc17ecc01.png",
+        "edit": "7c2de4e027ffc460160401bf.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "a4389f79e2452dbd512b9fab": {
+      "sample_id": "test_hair_color_black_to_blond_198160",
+      "direction": "Hair_Color/black_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_hair_color_black_to_blond_198160.png",
+      "sha256": "6b2fb4adbd8ad22c9e438db78169377452feb5eec5ff6748e55a7977d7ba0310",
+      "public": {
+        "item_id": "a4389f79e2452dbd512b9fab",
+        "source": "9c858a3620ac319cc17ecc01.png",
+        "edit": "a4389f79e2452dbd512b9fab.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "13d77f6f739dcc44fa394cc1": {
+      "sample_id": "test_hair_color_brown_to_blond_191372",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_hair_color_brown_to_blond_191372.png",
+      "sha256": "be775b3b0163f8b4c6c307fb250f8d818fd284ad234d9f8f675a23b30bcdda02",
+      "public": {
+        "item_id": "13d77f6f739dcc44fa394cc1",
+        "source": "502ba58de67f3208b97ed777.png",
+        "edit": "13d77f6f739dcc44fa394cc1.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "61d0c2614e56350d234db281": {
+      "sample_id": "test_hair_color_brown_to_blond_191372",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_hair_color_brown_to_blond_191372.png",
+      "sha256": "e32eb18b7d854a9f7aceb53ab828767c4c3d5f195f219279d10daf9f6000c8d7",
+      "public": {
+        "item_id": "61d0c2614e56350d234db281",
+        "source": "502ba58de67f3208b97ed777.png",
+        "edit": "61d0c2614e56350d234db281.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "d27dac5c8382f33f9971069d": {
+      "sample_id": "test_hair_color_brown_to_blond_191372",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_hair_color_brown_to_blond_191372.png",
+      "sha256": "be775b3b0163f8b4c6c307fb250f8d818fd284ad234d9f8f675a23b30bcdda02",
+      "public": {
+        "item_id": "d27dac5c8382f33f9971069d",
+        "source": "502ba58de67f3208b97ed777.png",
+        "edit": "d27dac5c8382f33f9971069d.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "cc517b77b36ae6fa0a4df3a2": {
+      "sample_id": "test_hair_color_brown_to_blond_191372",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_hair_color_brown_to_blond_191372.png",
+      "sha256": "e32eb18b7d854a9f7aceb53ab828767c4c3d5f195f219279d10daf9f6000c8d7",
+      "public": {
+        "item_id": "cc517b77b36ae6fa0a4df3a2",
+        "source": "502ba58de67f3208b97ed777.png",
+        "edit": "cc517b77b36ae6fa0a4df3a2.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "9bf3e4f4e3cd675fff904dd2": {
+      "sample_id": "test_hair_color_brown_to_blond_191372",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_hair_color_brown_to_blond_191372.png",
+      "sha256": "be775b3b0163f8b4c6c307fb250f8d818fd284ad234d9f8f675a23b30bcdda02",
+      "public": {
+        "item_id": "9bf3e4f4e3cd675fff904dd2",
+        "source": "502ba58de67f3208b97ed777.png",
+        "edit": "9bf3e4f4e3cd675fff904dd2.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "0e9d362019248b92813c43d9": {
+      "sample_id": "test_hair_color_brown_to_blond_191372",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_hair_color_brown_to_blond_191372.png",
+      "sha256": "e32eb18b7d854a9f7aceb53ab828767c4c3d5f195f219279d10daf9f6000c8d7",
+      "public": {
+        "item_id": "0e9d362019248b92813c43d9",
+        "source": "502ba58de67f3208b97ed777.png",
+        "edit": "0e9d362019248b92813c43d9.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "f7cc728d1cc4eb898d5e15ee": {
+      "sample_id": "test_hair_color_brown_to_blond_185763",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_hair_color_brown_to_blond_185763.png",
+      "sha256": "04d703bd053e6f441c2c21cd0486335a28b323c5a1683f19d92ecd35c95fe5f6",
+      "public": {
+        "item_id": "f7cc728d1cc4eb898d5e15ee",
+        "source": "8ff45a8b20981c0ca780a328.png",
+        "edit": "f7cc728d1cc4eb898d5e15ee.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "df1f5cc9e6d0a3389302a38d": {
+      "sample_id": "test_hair_color_brown_to_blond_185763",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_hair_color_brown_to_blond_185763.png",
+      "sha256": "81584584c64bcf603a04f7d6da598e3cb985f88a38062c1628e0c001d5f57419",
+      "public": {
+        "item_id": "df1f5cc9e6d0a3389302a38d",
+        "source": "8ff45a8b20981c0ca780a328.png",
+        "edit": "df1f5cc9e6d0a3389302a38d.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "69f94c523a1dd0d03a60abba": {
+      "sample_id": "test_hair_color_brown_to_blond_185763",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_hair_color_brown_to_blond_185763.png",
+      "sha256": "04d703bd053e6f441c2c21cd0486335a28b323c5a1683f19d92ecd35c95fe5f6",
+      "public": {
+        "item_id": "69f94c523a1dd0d03a60abba",
+        "source": "8ff45a8b20981c0ca780a328.png",
+        "edit": "69f94c523a1dd0d03a60abba.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "552e9b97cfcd571f7a7e5ea0": {
+      "sample_id": "test_hair_color_brown_to_blond_185763",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_hair_color_brown_to_blond_185763.png",
+      "sha256": "81584584c64bcf603a04f7d6da598e3cb985f88a38062c1628e0c001d5f57419",
+      "public": {
+        "item_id": "552e9b97cfcd571f7a7e5ea0",
+        "source": "8ff45a8b20981c0ca780a328.png",
+        "edit": "552e9b97cfcd571f7a7e5ea0.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "9a2072847330f016f69753bf": {
+      "sample_id": "test_hair_color_brown_to_blond_185763",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_hair_color_brown_to_blond_185763.png",
+      "sha256": "04d703bd053e6f441c2c21cd0486335a28b323c5a1683f19d92ecd35c95fe5f6",
+      "public": {
+        "item_id": "9a2072847330f016f69753bf",
+        "source": "8ff45a8b20981c0ca780a328.png",
+        "edit": "9a2072847330f016f69753bf.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "27188577451e0bb22b0b74c7": {
+      "sample_id": "test_hair_color_brown_to_blond_185763",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_hair_color_brown_to_blond_185763.png",
+      "sha256": "81584584c64bcf603a04f7d6da598e3cb985f88a38062c1628e0c001d5f57419",
+      "public": {
+        "item_id": "27188577451e0bb22b0b74c7",
+        "source": "8ff45a8b20981c0ca780a328.png",
+        "edit": "27188577451e0bb22b0b74c7.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "5e491826b8863f72775f2018": {
+      "sample_id": "test_hair_color_brown_to_blond_191662",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_hair_color_brown_to_blond_191662.png",
+      "sha256": "ccfceee03e9ca81053c6224eaf2ff74087e19ef62843d18014efddd32a113b85",
+      "public": {
+        "item_id": "5e491826b8863f72775f2018",
+        "source": "fd3475c316fee2fa5d41e80c.png",
+        "edit": "5e491826b8863f72775f2018.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "215805bf5620331a290f1126": {
+      "sample_id": "test_hair_color_brown_to_blond_191662",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_hair_color_brown_to_blond_191662.png",
+      "sha256": "20d7e41e8ed6917bc4497a1b945614c9bce94ec1d696b7e835f86ddb2edbe198",
+      "public": {
+        "item_id": "215805bf5620331a290f1126",
+        "source": "fd3475c316fee2fa5d41e80c.png",
+        "edit": "215805bf5620331a290f1126.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "98b1076b700b12ac6646b7f2": {
+      "sample_id": "test_hair_color_brown_to_blond_191662",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_hair_color_brown_to_blond_191662.png",
+      "sha256": "ccfceee03e9ca81053c6224eaf2ff74087e19ef62843d18014efddd32a113b85",
+      "public": {
+        "item_id": "98b1076b700b12ac6646b7f2",
+        "source": "fd3475c316fee2fa5d41e80c.png",
+        "edit": "98b1076b700b12ac6646b7f2.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "95281b9f85e8858f2a196ea1": {
+      "sample_id": "test_hair_color_brown_to_blond_191662",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_hair_color_brown_to_blond_191662.png",
+      "sha256": "20d7e41e8ed6917bc4497a1b945614c9bce94ec1d696b7e835f86ddb2edbe198",
+      "public": {
+        "item_id": "95281b9f85e8858f2a196ea1",
+        "source": "fd3475c316fee2fa5d41e80c.png",
+        "edit": "95281b9f85e8858f2a196ea1.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "8abdf343516a5125072f7429": {
+      "sample_id": "test_hair_color_brown_to_blond_191662",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_hair_color_brown_to_blond_191662.png",
+      "sha256": "ccfceee03e9ca81053c6224eaf2ff74087e19ef62843d18014efddd32a113b85",
+      "public": {
+        "item_id": "8abdf343516a5125072f7429",
+        "source": "fd3475c316fee2fa5d41e80c.png",
+        "edit": "8abdf343516a5125072f7429.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "a9396e8f7338fd81ad6a4023": {
+      "sample_id": "test_hair_color_brown_to_blond_191662",
+      "direction": "Hair_Color/brown_to_blond",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_hair_color_brown_to_blond_191662.png",
+      "sha256": "20d7e41e8ed6917bc4497a1b945614c9bce94ec1d696b7e835f86ddb2edbe198",
+      "public": {
+        "item_id": "a9396e8f7338fd81ad6a4023",
+        "source": "fd3475c316fee2fa5d41e80c.png",
+        "edit": "a9396e8f7338fd81ad6a4023.png",
+        "prompt": "A portrait photo of a person with blond hair"
+      }
+    },
+    "1e649765e1976b08d4c3b2d3": {
+      "sample_id": "test_mustache_add_201246",
+      "direction": "Mustache/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_mustache_add_201246.png",
+      "sha256": "c7930a358cf3281766dc50b127b06f7ae71e23e239390ccab26822e0203b89ea",
+      "public": {
+        "item_id": "1e649765e1976b08d4c3b2d3",
+        "source": "8904206afd70dd0fc4d34040.png",
+        "edit": "1e649765e1976b08d4c3b2d3.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "37a9739e5f51135b28eeee35": {
+      "sample_id": "test_mustache_add_201246",
+      "direction": "Mustache/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_mustache_add_201246.png",
+      "sha256": "e8be644c7ade3639a50c3622518d8222f482f4d36df3a046287a2b4e1ec54dd5",
+      "public": {
+        "item_id": "37a9739e5f51135b28eeee35",
+        "source": "8904206afd70dd0fc4d34040.png",
+        "edit": "37a9739e5f51135b28eeee35.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "79782d0436c8be7a9232afb5": {
+      "sample_id": "test_mustache_add_201246",
+      "direction": "Mustache/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_mustache_add_201246.png",
+      "sha256": "cd9afdbcf3a9ae02b47e392532d4e0ecf556c61132a7b073f47daaaa6f60209a",
+      "public": {
+        "item_id": "79782d0436c8be7a9232afb5",
+        "source": "8904206afd70dd0fc4d34040.png",
+        "edit": "79782d0436c8be7a9232afb5.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "fc2df513fc4676fefd7f6f50": {
+      "sample_id": "test_mustache_add_201246",
+      "direction": "Mustache/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_mustache_add_201246.png",
+      "sha256": "6de873f19b5407025d97020323f018025ac730962a460230ad1e505091094bc8",
+      "public": {
+        "item_id": "fc2df513fc4676fefd7f6f50",
+        "source": "8904206afd70dd0fc4d34040.png",
+        "edit": "fc2df513fc4676fefd7f6f50.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "69e147add456102cc945f933": {
+      "sample_id": "test_mustache_add_201246",
+      "direction": "Mustache/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_mustache_add_201246.png",
+      "sha256": "c7930a358cf3281766dc50b127b06f7ae71e23e239390ccab26822e0203b89ea",
+      "public": {
+        "item_id": "69e147add456102cc945f933",
+        "source": "8904206afd70dd0fc4d34040.png",
+        "edit": "69e147add456102cc945f933.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "2fe25beb22975dc2d08b2830": {
+      "sample_id": "test_mustache_add_201246",
+      "direction": "Mustache/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_mustache_add_201246.png",
+      "sha256": "e8be644c7ade3639a50c3622518d8222f482f4d36df3a046287a2b4e1ec54dd5",
+      "public": {
+        "item_id": "2fe25beb22975dc2d08b2830",
+        "source": "8904206afd70dd0fc4d34040.png",
+        "edit": "2fe25beb22975dc2d08b2830.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "7909fab8d675901a2f579838": {
+      "sample_id": "test_mustache_add_198278",
+      "direction": "Mustache/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_mustache_add_198278.png",
+      "sha256": "c7c1a1225fec72f437119fc01b7e8adc7e3aabf76dcf29b7f2d8fb8bc5ad6829",
+      "public": {
+        "item_id": "7909fab8d675901a2f579838",
+        "source": "58d9e4ab121bb58b28d416fb.png",
+        "edit": "7909fab8d675901a2f579838.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "f1344cbce79fa0e8feed8331": {
+      "sample_id": "test_mustache_add_198278",
+      "direction": "Mustache/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_mustache_add_198278.png",
+      "sha256": "8078b14c80a4e14e40cf36132399e5bd85463b27e8892f02aa2cc495f833bf1b",
+      "public": {
+        "item_id": "f1344cbce79fa0e8feed8331",
+        "source": "58d9e4ab121bb58b28d416fb.png",
+        "edit": "f1344cbce79fa0e8feed8331.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "f03dfc9ae1b05ac4c98dc757": {
+      "sample_id": "test_mustache_add_198278",
+      "direction": "Mustache/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_mustache_add_198278.png",
+      "sha256": "421a118fbbdd53fe8c8d7b2d87310ec821f0cb2340a95c2e9776cbff680b1997",
+      "public": {
+        "item_id": "f03dfc9ae1b05ac4c98dc757",
+        "source": "58d9e4ab121bb58b28d416fb.png",
+        "edit": "f03dfc9ae1b05ac4c98dc757.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "b2c0289148bc3fdf255cc7fe": {
+      "sample_id": "test_mustache_add_198278",
+      "direction": "Mustache/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_mustache_add_198278.png",
+      "sha256": "9eed304eaf2f7f5efd7046d9f04fe6c70238a9a637621111628158640adb74ca",
+      "public": {
+        "item_id": "b2c0289148bc3fdf255cc7fe",
+        "source": "58d9e4ab121bb58b28d416fb.png",
+        "edit": "b2c0289148bc3fdf255cc7fe.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "991cff9beba1252b63388176": {
+      "sample_id": "test_mustache_add_198278",
+      "direction": "Mustache/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_mustache_add_198278.png",
+      "sha256": "c7c1a1225fec72f437119fc01b7e8adc7e3aabf76dcf29b7f2d8fb8bc5ad6829",
+      "public": {
+        "item_id": "991cff9beba1252b63388176",
+        "source": "58d9e4ab121bb58b28d416fb.png",
+        "edit": "991cff9beba1252b63388176.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "66995f1f1f62ee9c316557bc": {
+      "sample_id": "test_mustache_add_198278",
+      "direction": "Mustache/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_mustache_add_198278.png",
+      "sha256": "8078b14c80a4e14e40cf36132399e5bd85463b27e8892f02aa2cc495f833bf1b",
+      "public": {
+        "item_id": "66995f1f1f62ee9c316557bc",
+        "source": "58d9e4ab121bb58b28d416fb.png",
+        "edit": "66995f1f1f62ee9c316557bc.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "2b144b58c582f6bd5f282270": {
+      "sample_id": "test_mustache_add_191351",
+      "direction": "Mustache/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_mustache_add_191351.png",
+      "sha256": "1885610c5e160dfb9a2241d4c9b285ae57c9e959d46296c74c23ab2bdc0e2bc0",
+      "public": {
+        "item_id": "2b144b58c582f6bd5f282270",
+        "source": "a0baa525c5897dfcb359b5ed.png",
+        "edit": "2b144b58c582f6bd5f282270.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "967a02e9cc7712b866d766c5": {
+      "sample_id": "test_mustache_add_191351",
+      "direction": "Mustache/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_mustache_add_191351.png",
+      "sha256": "b688181bb5e78e9af26c8ebf69a90cde8a10ba9cd997a894d5c21c0a8201b4c5",
+      "public": {
+        "item_id": "967a02e9cc7712b866d766c5",
+        "source": "a0baa525c5897dfcb359b5ed.png",
+        "edit": "967a02e9cc7712b866d766c5.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "2140a5400e40aa46364c27f8": {
+      "sample_id": "test_mustache_add_191351",
+      "direction": "Mustache/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_mustache_add_191351.png",
+      "sha256": "4c462423695159a711b71b0b62b8af043c75a45350266a40ca204853464ee77c",
+      "public": {
+        "item_id": "2140a5400e40aa46364c27f8",
+        "source": "a0baa525c5897dfcb359b5ed.png",
+        "edit": "2140a5400e40aa46364c27f8.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "5ca4d54cd9fffcb59497072a": {
+      "sample_id": "test_mustache_add_191351",
+      "direction": "Mustache/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_mustache_add_191351.png",
+      "sha256": "218a574b64ad861c52c9335d6a81d1b48a6b8b9ee462ee2106c6216a99a70046",
+      "public": {
+        "item_id": "5ca4d54cd9fffcb59497072a",
+        "source": "a0baa525c5897dfcb359b5ed.png",
+        "edit": "5ca4d54cd9fffcb59497072a.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "b4d11c825d0fc1381d1a69f4": {
+      "sample_id": "test_mustache_add_191351",
+      "direction": "Mustache/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_mustache_add_191351.png",
+      "sha256": "1885610c5e160dfb9a2241d4c9b285ae57c9e959d46296c74c23ab2bdc0e2bc0",
+      "public": {
+        "item_id": "b4d11c825d0fc1381d1a69f4",
+        "source": "a0baa525c5897dfcb359b5ed.png",
+        "edit": "b4d11c825d0fc1381d1a69f4.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "af9b8694fdcb9a45f4205261": {
+      "sample_id": "test_mustache_add_191351",
+      "direction": "Mustache/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_mustache_add_191351.png",
+      "sha256": "b688181bb5e78e9af26c8ebf69a90cde8a10ba9cd997a894d5c21c0a8201b4c5",
+      "public": {
+        "item_id": "af9b8694fdcb9a45f4205261",
+        "source": "a0baa525c5897dfcb359b5ed.png",
+        "edit": "af9b8694fdcb9a45f4205261.png",
+        "prompt": "A portrait photo of a person with a mustache"
+      }
+    },
+    "d308fb01d60fd18dd38ee43e": {
+      "sample_id": "test_mustache_remove_196782",
+      "direction": "Mustache/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_mustache_remove_196782.png",
+      "sha256": "6588dcbd876a7e67b5b279ced41f9437ced86f7a5767ca06806afa94d45b2e69",
+      "public": {
+        "item_id": "d308fb01d60fd18dd38ee43e",
+        "source": "12f7ab7ef46c730f0849202f.png",
+        "edit": "d308fb01d60fd18dd38ee43e.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "91da5b636fd7c090d5535eae": {
+      "sample_id": "test_mustache_remove_196782",
+      "direction": "Mustache/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_mustache_remove_196782.png",
+      "sha256": "97742c66bc145938f69563f02affb68b585aaca24e1a424e8346b090a57461cf",
+      "public": {
+        "item_id": "91da5b636fd7c090d5535eae",
+        "source": "12f7ab7ef46c730f0849202f.png",
+        "edit": "91da5b636fd7c090d5535eae.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "cf432ed5b4b778d8f7f220f7": {
+      "sample_id": "test_mustache_remove_196782",
+      "direction": "Mustache/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_mustache_remove_196782.png",
+      "sha256": "1a28c503c9ed96c91c6de5725b4e349f16550f193ce209bdda4148bb5647d139",
+      "public": {
+        "item_id": "cf432ed5b4b778d8f7f220f7",
+        "source": "12f7ab7ef46c730f0849202f.png",
+        "edit": "cf432ed5b4b778d8f7f220f7.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "815eae746e4c16b8197f71aa": {
+      "sample_id": "test_mustache_remove_196782",
+      "direction": "Mustache/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_mustache_remove_196782.png",
+      "sha256": "32659296723373fb46f6bf9139335f921105ae9aa51141db6ac4b3177dd09c8d",
+      "public": {
+        "item_id": "815eae746e4c16b8197f71aa",
+        "source": "12f7ab7ef46c730f0849202f.png",
+        "edit": "815eae746e4c16b8197f71aa.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "b416aaf1d83e5e393330da5b": {
+      "sample_id": "test_mustache_remove_196782",
+      "direction": "Mustache/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_mustache_remove_196782.png",
+      "sha256": "21bd059d5378999ae69c0dd17285c86d24b8cbb6de40683e5fc763f01ed7a6e0",
+      "public": {
+        "item_id": "b416aaf1d83e5e393330da5b",
+        "source": "12f7ab7ef46c730f0849202f.png",
+        "edit": "b416aaf1d83e5e393330da5b.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "846e4f77b64798713ed3cde8": {
+      "sample_id": "test_mustache_remove_196782",
+      "direction": "Mustache/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_mustache_remove_196782.png",
+      "sha256": "6d804a90197660c689b6cbf19ed97efdc0f08e12af03fb8a6019572e54135bfb",
+      "public": {
+        "item_id": "846e4f77b64798713ed3cde8",
+        "source": "12f7ab7ef46c730f0849202f.png",
+        "edit": "846e4f77b64798713ed3cde8.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "9340fe80a1308f6d1a50eed1": {
+      "sample_id": "test_mustache_remove_189042",
+      "direction": "Mustache/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_mustache_remove_189042.png",
+      "sha256": "7bcfc09736de50dfe8bf5d215f7312c1473dc2c0d0d59c5642fec990d81d19a5",
+      "public": {
+        "item_id": "9340fe80a1308f6d1a50eed1",
+        "source": "785f1a6a2fa62569c3ff4252.png",
+        "edit": "9340fe80a1308f6d1a50eed1.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "c1ac47d3a681a9f6fe5492c4": {
+      "sample_id": "test_mustache_remove_189042",
+      "direction": "Mustache/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_mustache_remove_189042.png",
+      "sha256": "9130f37ff5a2c5d39883f88d0414d9e3e22a1353ef9a9162d69be8809351767d",
+      "public": {
+        "item_id": "c1ac47d3a681a9f6fe5492c4",
+        "source": "785f1a6a2fa62569c3ff4252.png",
+        "edit": "c1ac47d3a681a9f6fe5492c4.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "718ed64892fbade4b07bc4ff": {
+      "sample_id": "test_mustache_remove_189042",
+      "direction": "Mustache/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_mustache_remove_189042.png",
+      "sha256": "558ead0b6b3c7088cbb6ab4508a95a3a0af8ab414ef5eb8d25666db047631d87",
+      "public": {
+        "item_id": "718ed64892fbade4b07bc4ff",
+        "source": "785f1a6a2fa62569c3ff4252.png",
+        "edit": "718ed64892fbade4b07bc4ff.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "c389694607b6f187ae9b5ef6": {
+      "sample_id": "test_mustache_remove_189042",
+      "direction": "Mustache/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_mustache_remove_189042.png",
+      "sha256": "d61cfbec50305f9ef0d2f8a801901af0b165d5cfee3b320e042ab57f18f668a8",
+      "public": {
+        "item_id": "c389694607b6f187ae9b5ef6",
+        "source": "785f1a6a2fa62569c3ff4252.png",
+        "edit": "c389694607b6f187ae9b5ef6.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "81bf34b56c5a238dea8f3be1": {
+      "sample_id": "test_mustache_remove_189042",
+      "direction": "Mustache/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_mustache_remove_189042.png",
+      "sha256": "7bcfc09736de50dfe8bf5d215f7312c1473dc2c0d0d59c5642fec990d81d19a5",
+      "public": {
+        "item_id": "81bf34b56c5a238dea8f3be1",
+        "source": "785f1a6a2fa62569c3ff4252.png",
+        "edit": "81bf34b56c5a238dea8f3be1.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "4f55d4482a7f9690fd5e0137": {
+      "sample_id": "test_mustache_remove_189042",
+      "direction": "Mustache/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_mustache_remove_189042.png",
+      "sha256": "9130f37ff5a2c5d39883f88d0414d9e3e22a1353ef9a9162d69be8809351767d",
+      "public": {
+        "item_id": "4f55d4482a7f9690fd5e0137",
+        "source": "785f1a6a2fa62569c3ff4252.png",
+        "edit": "4f55d4482a7f9690fd5e0137.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "29dffd785e73c3f3d61b6771": {
+      "sample_id": "test_mustache_remove_200547",
+      "direction": "Mustache/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_mustache_remove_200547.png",
+      "sha256": "27a702c15e6f14d6d200cd2333fb7ddf176378da94b12a938211481a1740b2b4",
+      "public": {
+        "item_id": "29dffd785e73c3f3d61b6771",
+        "source": "aa6a2fe3dbb24d5e3cef2dac.png",
+        "edit": "29dffd785e73c3f3d61b6771.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "875d322912cc826412614f06": {
+      "sample_id": "test_mustache_remove_200547",
+      "direction": "Mustache/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_mustache_remove_200547.png",
+      "sha256": "9660806c36b019efb6a620ce170af744e2f59ddec8c9425c1b7aa0d579df834f",
+      "public": {
+        "item_id": "875d322912cc826412614f06",
+        "source": "aa6a2fe3dbb24d5e3cef2dac.png",
+        "edit": "875d322912cc826412614f06.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "816e18756dd3d090eaac880a": {
+      "sample_id": "test_mustache_remove_200547",
+      "direction": "Mustache/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_mustache_remove_200547.png",
+      "sha256": "9a5fd6b2e8f935cbedc34262393904c02f9a2a1965701bf35a3c351964cb99a4",
+      "public": {
+        "item_id": "816e18756dd3d090eaac880a",
+        "source": "aa6a2fe3dbb24d5e3cef2dac.png",
+        "edit": "816e18756dd3d090eaac880a.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "00aa456790c4ea1ceb89d70f": {
+      "sample_id": "test_mustache_remove_200547",
+      "direction": "Mustache/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_mustache_remove_200547.png",
+      "sha256": "01e0ca8a21c5502ff865871565116aa72ad352df3111e4c55907dd57130566e4",
+      "public": {
+        "item_id": "00aa456790c4ea1ceb89d70f",
+        "source": "aa6a2fe3dbb24d5e3cef2dac.png",
+        "edit": "00aa456790c4ea1ceb89d70f.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "4f9b7240dae1c3809d612c2d": {
+      "sample_id": "test_mustache_remove_200547",
+      "direction": "Mustache/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_mustache_remove_200547.png",
+      "sha256": "27a702c15e6f14d6d200cd2333fb7ddf176378da94b12a938211481a1740b2b4",
+      "public": {
+        "item_id": "4f9b7240dae1c3809d612c2d",
+        "source": "aa6a2fe3dbb24d5e3cef2dac.png",
+        "edit": "4f9b7240dae1c3809d612c2d.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "7ec7ccc5a245a67f2b7e3a5b": {
+      "sample_id": "test_mustache_remove_200547",
+      "direction": "Mustache/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_mustache_remove_200547.png",
+      "sha256": "9660806c36b019efb6a620ce170af744e2f59ddec8c9425c1b7aa0d579df834f",
+      "public": {
+        "item_id": "7ec7ccc5a245a67f2b7e3a5b",
+        "source": "aa6a2fe3dbb24d5e3cef2dac.png",
+        "edit": "7ec7ccc5a245a67f2b7e3a5b.png",
+        "prompt": "A portrait photo of a person without a mustache"
+      }
+    },
+    "6bfb3835fdcc5d597efca6ce": {
+      "sample_id": "test_smiling_add_199657",
+      "direction": "Smiling/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_smiling_add_199657.png",
+      "sha256": "240bd0dad1289c3c9215080e03b467a2a58f8bcd9522ef730a48e0b3b875c7e2",
+      "public": {
+        "item_id": "6bfb3835fdcc5d597efca6ce",
+        "source": "1ce39aec7fb2102128b543ab.png",
+        "edit": "6bfb3835fdcc5d597efca6ce.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "f52d17076cac5ad229e13b42": {
+      "sample_id": "test_smiling_add_199657",
+      "direction": "Smiling/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_smiling_add_199657.png",
+      "sha256": "19ad4fcecf45122fe6d0f1d78defc49c56d50dbb203ed47ae12607ac01b58aa1",
+      "public": {
+        "item_id": "f52d17076cac5ad229e13b42",
+        "source": "1ce39aec7fb2102128b543ab.png",
+        "edit": "f52d17076cac5ad229e13b42.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "825d92dfea8724afed221074": {
+      "sample_id": "test_smiling_add_199657",
+      "direction": "Smiling/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_smiling_add_199657.png",
+      "sha256": "c7ba80d22585e7ac36a94d7e0ac843c046a61bf98985897bb5e172c48f12b010",
+      "public": {
+        "item_id": "825d92dfea8724afed221074",
+        "source": "1ce39aec7fb2102128b543ab.png",
+        "edit": "825d92dfea8724afed221074.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "cc0a489d0115650595efb1a8": {
+      "sample_id": "test_smiling_add_199657",
+      "direction": "Smiling/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_smiling_add_199657.png",
+      "sha256": "5072d65e89bee5759d2719b7d6e221db914932fc564682b8f8b1fec2ee47df28",
+      "public": {
+        "item_id": "cc0a489d0115650595efb1a8",
+        "source": "1ce39aec7fb2102128b543ab.png",
+        "edit": "cc0a489d0115650595efb1a8.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "9b2c7e51d7e4d2fec8f3041d": {
+      "sample_id": "test_smiling_add_199657",
+      "direction": "Smiling/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_smiling_add_199657.png",
+      "sha256": "c7ba80d22585e7ac36a94d7e0ac843c046a61bf98985897bb5e172c48f12b010",
+      "public": {
+        "item_id": "9b2c7e51d7e4d2fec8f3041d",
+        "source": "1ce39aec7fb2102128b543ab.png",
+        "edit": "9b2c7e51d7e4d2fec8f3041d.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "e1d34311c1a1ac8fa103e2f6": {
+      "sample_id": "test_smiling_add_199657",
+      "direction": "Smiling/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_smiling_add_199657.png",
+      "sha256": "5072d65e89bee5759d2719b7d6e221db914932fc564682b8f8b1fec2ee47df28",
+      "public": {
+        "item_id": "e1d34311c1a1ac8fa103e2f6",
+        "source": "1ce39aec7fb2102128b543ab.png",
+        "edit": "e1d34311c1a1ac8fa103e2f6.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "b79ccf596af7b06f3033d72a": {
+      "sample_id": "test_smiling_add_183361",
+      "direction": "Smiling/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_smiling_add_183361.png",
+      "sha256": "a7b1cca989870b3a64e833a7f0b73d3b83b18571a3cc939241fdf2ef2881847a",
+      "public": {
+        "item_id": "b79ccf596af7b06f3033d72a",
+        "source": "1a7fa82859b3f95248119da3.png",
+        "edit": "b79ccf596af7b06f3033d72a.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "bc601e3f46ea0032a5fd680f": {
+      "sample_id": "test_smiling_add_183361",
+      "direction": "Smiling/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_smiling_add_183361.png",
+      "sha256": "06a5966d3f47277bfb04e4ca74f969f385b3c4fcb4d55be5a00b2fd1fe848e87",
+      "public": {
+        "item_id": "bc601e3f46ea0032a5fd680f",
+        "source": "1a7fa82859b3f95248119da3.png",
+        "edit": "bc601e3f46ea0032a5fd680f.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "7339169dab3d44aa26d031fb": {
+      "sample_id": "test_smiling_add_183361",
+      "direction": "Smiling/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_smiling_add_183361.png",
+      "sha256": "f6a936c853cc98068a8522cd389506fc4e6c7b981224c9861fd24959af50f48c",
+      "public": {
+        "item_id": "7339169dab3d44aa26d031fb",
+        "source": "1a7fa82859b3f95248119da3.png",
+        "edit": "7339169dab3d44aa26d031fb.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "ae6ff6568c13fd8751c7356f": {
+      "sample_id": "test_smiling_add_183361",
+      "direction": "Smiling/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_smiling_add_183361.png",
+      "sha256": "20e10a7a3b91cdc309eec0d9768313c8dc78d23a2651319a79dae84a344d8f77",
+      "public": {
+        "item_id": "ae6ff6568c13fd8751c7356f",
+        "source": "1a7fa82859b3f95248119da3.png",
+        "edit": "ae6ff6568c13fd8751c7356f.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "0f0eaf79727a0d0c2db712c4": {
+      "sample_id": "test_smiling_add_183361",
+      "direction": "Smiling/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_smiling_add_183361.png",
+      "sha256": "0238ec664efbfa8fb351ea1decec3eef78503f43c5c4595560c8e3dfbce023b4",
+      "public": {
+        "item_id": "0f0eaf79727a0d0c2db712c4",
+        "source": "1a7fa82859b3f95248119da3.png",
+        "edit": "0f0eaf79727a0d0c2db712c4.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "a1f02fb73a15160b4105f8bb": {
+      "sample_id": "test_smiling_add_183361",
+      "direction": "Smiling/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_smiling_add_183361.png",
+      "sha256": "c404557394553b82cf318fa6f42b4507f5d86980036fd22e7af096b661b90df9",
+      "public": {
+        "item_id": "a1f02fb73a15160b4105f8bb",
+        "source": "1a7fa82859b3f95248119da3.png",
+        "edit": "a1f02fb73a15160b4105f8bb.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "f372c2a1ac8b07fe5019d40a": {
+      "sample_id": "test_smiling_add_197750",
+      "direction": "Smiling/add",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_smiling_add_197750.png",
+      "sha256": "d6b8d280f474aa31d67d24fc5c31ddf219e6d749ccdc91f85689891af1a86eb8",
+      "public": {
+        "item_id": "f372c2a1ac8b07fe5019d40a",
+        "source": "3aad3194f27f30353df36481.png",
+        "edit": "f372c2a1ac8b07fe5019d40a.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "ae50c4c8cafb072fae5ef2fe": {
+      "sample_id": "test_smiling_add_197750",
+      "direction": "Smiling/add",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_smiling_add_197750.png",
+      "sha256": "c99d5a78b60f02aa40e5cbac019a940f0aad4cc44e4c72c9b6842427b7629468",
+      "public": {
+        "item_id": "ae50c4c8cafb072fae5ef2fe",
+        "source": "3aad3194f27f30353df36481.png",
+        "edit": "ae50c4c8cafb072fae5ef2fe.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "258818b1885dfb18469f078f": {
+      "sample_id": "test_smiling_add_197750",
+      "direction": "Smiling/add",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_smiling_add_197750.png",
+      "sha256": "e85965aac0514493723b8426ee60ae4c006dd88d9d8c0ac454cd473c93d3adc5",
+      "public": {
+        "item_id": "258818b1885dfb18469f078f",
+        "source": "3aad3194f27f30353df36481.png",
+        "edit": "258818b1885dfb18469f078f.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "fa549055561f554abfbb45f2": {
+      "sample_id": "test_smiling_add_197750",
+      "direction": "Smiling/add",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_smiling_add_197750.png",
+      "sha256": "0235138f6d844086722ac23e027b3f47940eec22e8a35ead6a4fda7b9929cd69",
+      "public": {
+        "item_id": "fa549055561f554abfbb45f2",
+        "source": "3aad3194f27f30353df36481.png",
+        "edit": "fa549055561f554abfbb45f2.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "a86c9db912bbd1c5ee57c40b": {
+      "sample_id": "test_smiling_add_197750",
+      "direction": "Smiling/add",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_smiling_add_197750.png",
+      "sha256": "e85965aac0514493723b8426ee60ae4c006dd88d9d8c0ac454cd473c93d3adc5",
+      "public": {
+        "item_id": "a86c9db912bbd1c5ee57c40b",
+        "source": "3aad3194f27f30353df36481.png",
+        "edit": "a86c9db912bbd1c5ee57c40b.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "da48cae2efdc1e3f5d840c17": {
+      "sample_id": "test_smiling_add_197750",
+      "direction": "Smiling/add",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_smiling_add_197750.png",
+      "sha256": "0235138f6d844086722ac23e027b3f47940eec22e8a35ead6a4fda7b9929cd69",
+      "public": {
+        "item_id": "da48cae2efdc1e3f5d840c17",
+        "source": "3aad3194f27f30353df36481.png",
+        "edit": "da48cae2efdc1e3f5d840c17.png",
+        "prompt": "A portrait photo of a person smiling"
+      }
+    },
+    "7bebeeea5fa856a6949e27a6": {
+      "sample_id": "test_smiling_remove_201451",
+      "direction": "Smiling/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_smiling_remove_201451.png",
+      "sha256": "a3da940eb33d8eff798b7b8e388c9e6d1d713c6ac3c9a7252d1139ace379d75c",
+      "public": {
+        "item_id": "7bebeeea5fa856a6949e27a6",
+        "source": "33bd3740dc4ce65920f88a57.png",
+        "edit": "7bebeeea5fa856a6949e27a6.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "cb35f010121190de200222c4": {
+      "sample_id": "test_smiling_remove_201451",
+      "direction": "Smiling/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_smiling_remove_201451.png",
+      "sha256": "f413744d6e61a86531910f0e27336a333080f8c851d8cb48428bb9d7157fcebd",
+      "public": {
+        "item_id": "cb35f010121190de200222c4",
+        "source": "33bd3740dc4ce65920f88a57.png",
+        "edit": "cb35f010121190de200222c4.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "65b057f97d671a906edbdab9": {
+      "sample_id": "test_smiling_remove_201451",
+      "direction": "Smiling/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_smiling_remove_201451.png",
+      "sha256": "a3da940eb33d8eff798b7b8e388c9e6d1d713c6ac3c9a7252d1139ace379d75c",
+      "public": {
+        "item_id": "65b057f97d671a906edbdab9",
+        "source": "33bd3740dc4ce65920f88a57.png",
+        "edit": "65b057f97d671a906edbdab9.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "d63aaf9ddbf7b4466be7c377": {
+      "sample_id": "test_smiling_remove_201451",
+      "direction": "Smiling/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_smiling_remove_201451.png",
+      "sha256": "f413744d6e61a86531910f0e27336a333080f8c851d8cb48428bb9d7157fcebd",
+      "public": {
+        "item_id": "d63aaf9ddbf7b4466be7c377",
+        "source": "33bd3740dc4ce65920f88a57.png",
+        "edit": "d63aaf9ddbf7b4466be7c377.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "21f57618a32df8d94d523bac": {
+      "sample_id": "test_smiling_remove_201451",
+      "direction": "Smiling/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_smiling_remove_201451.png",
+      "sha256": "a3da940eb33d8eff798b7b8e388c9e6d1d713c6ac3c9a7252d1139ace379d75c",
+      "public": {
+        "item_id": "21f57618a32df8d94d523bac",
+        "source": "33bd3740dc4ce65920f88a57.png",
+        "edit": "21f57618a32df8d94d523bac.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "734bda72cf4169238155cb24": {
+      "sample_id": "test_smiling_remove_201451",
+      "direction": "Smiling/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_smiling_remove_201451.png",
+      "sha256": "f413744d6e61a86531910f0e27336a333080f8c851d8cb48428bb9d7157fcebd",
+      "public": {
+        "item_id": "734bda72cf4169238155cb24",
+        "source": "33bd3740dc4ce65920f88a57.png",
+        "edit": "734bda72cf4169238155cb24.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "d420e445dcf7e5fa83087885": {
+      "sample_id": "test_smiling_remove_184461",
+      "direction": "Smiling/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_smiling_remove_184461.png",
+      "sha256": "41cbf0bb9fde19e91bd68fc66c540e90af478b2975585d9da21131e8b4baa4cd",
+      "public": {
+        "item_id": "d420e445dcf7e5fa83087885",
+        "source": "9c01d1e282294d2ee1974632.png",
+        "edit": "d420e445dcf7e5fa83087885.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "cc73bce88cbed4c1ebfbd1ec": {
+      "sample_id": "test_smiling_remove_184461",
+      "direction": "Smiling/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_smiling_remove_184461.png",
+      "sha256": "108067ea9736a8b0f30ae8a0784cfaed1d960f3a2490c6999eb1b3153ce0aad9",
+      "public": {
+        "item_id": "cc73bce88cbed4c1ebfbd1ec",
+        "source": "9c01d1e282294d2ee1974632.png",
+        "edit": "cc73bce88cbed4c1ebfbd1ec.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "5ff4c2cf5ca3c6f685d2d77d": {
+      "sample_id": "test_smiling_remove_184461",
+      "direction": "Smiling/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_smiling_remove_184461.png",
+      "sha256": "41cbf0bb9fde19e91bd68fc66c540e90af478b2975585d9da21131e8b4baa4cd",
+      "public": {
+        "item_id": "5ff4c2cf5ca3c6f685d2d77d",
+        "source": "9c01d1e282294d2ee1974632.png",
+        "edit": "5ff4c2cf5ca3c6f685d2d77d.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "a27ba5ce6645236b12ed4b9b": {
+      "sample_id": "test_smiling_remove_184461",
+      "direction": "Smiling/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_smiling_remove_184461.png",
+      "sha256": "108067ea9736a8b0f30ae8a0784cfaed1d960f3a2490c6999eb1b3153ce0aad9",
+      "public": {
+        "item_id": "a27ba5ce6645236b12ed4b9b",
+        "source": "9c01d1e282294d2ee1974632.png",
+        "edit": "a27ba5ce6645236b12ed4b9b.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "af60382159e170f6ceceb78a": {
+      "sample_id": "test_smiling_remove_184461",
+      "direction": "Smiling/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_smiling_remove_184461.png",
+      "sha256": "41cbf0bb9fde19e91bd68fc66c540e90af478b2975585d9da21131e8b4baa4cd",
+      "public": {
+        "item_id": "af60382159e170f6ceceb78a",
+        "source": "9c01d1e282294d2ee1974632.png",
+        "edit": "af60382159e170f6ceceb78a.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "17456d595129d19505583eee": {
+      "sample_id": "test_smiling_remove_184461",
+      "direction": "Smiling/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_smiling_remove_184461.png",
+      "sha256": "108067ea9736a8b0f30ae8a0784cfaed1d960f3a2490c6999eb1b3153ce0aad9",
+      "public": {
+        "item_id": "17456d595129d19505583eee",
+        "source": "9c01d1e282294d2ee1974632.png",
+        "edit": "17456d595129d19505583eee.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "5118675a1da17a420967f2cd": {
+      "sample_id": "test_smiling_remove_192999",
+      "direction": "Smiling/remove",
+      "method": "original",
+      "refinement_condition": "no_refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/no_refinement/test_smiling_remove_192999.png",
+      "sha256": "93d6a9b7c86db8a882cab0d63709c1c5f9780f18365c17460cf946310c8f7493",
+      "public": {
+        "item_id": "5118675a1da17a420967f2cd",
+        "source": "3c7fd8d1a830a9bd36f6602d.png",
+        "edit": "5118675a1da17a420967f2cd.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "bf963e2f6a6521bd70a36c79": {
+      "sample_id": "test_smiling_remove_192999",
+      "direction": "Smiling/remove",
+      "method": "original",
+      "refinement_condition": "refinement",
+      "archive": "baseline_outputs.zip",
+      "member": "outputs/baseline/test/refinement/test_smiling_remove_192999.png",
+      "sha256": "404cd07b202ac4246b46efd70e5c2ad76ebfa7910d2713e4b02e48de68f44a28",
+      "public": {
+        "item_id": "bf963e2f6a6521bd70a36c79",
+        "source": "3c7fd8d1a830a9bd36f6602d.png",
+        "edit": "bf963e2f6a6521bd70a36c79.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "9c77cebdd5eb66c3bc954560": {
+      "sample_id": "test_smiling_remove_192999",
+      "direction": "Smiling/remove",
+      "method": "direction_specific",
+      "refinement_condition": "no_refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/no_refinement/test_smiling_remove_192999.png",
+      "sha256": "93d6a9b7c86db8a882cab0d63709c1c5f9780f18365c17460cf946310c8f7493",
+      "public": {
+        "item_id": "9c77cebdd5eb66c3bc954560",
+        "source": "3c7fd8d1a830a9bd36f6602d.png",
+        "edit": "9c77cebdd5eb66c3bc954560.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "0ecd563750630f8de5e455b5": {
+      "sample_id": "test_smiling_remove_192999",
+      "direction": "Smiling/remove",
+      "method": "direction_specific",
+      "refinement_condition": "refinement",
+      "archive": "tuning_test_images.zip",
+      "member": "direction_specific/refinement/test_smiling_remove_192999.png",
+      "sha256": "404cd07b202ac4246b46efd70e5c2ad76ebfa7910d2713e4b02e48de68f44a28",
+      "public": {
+        "item_id": "0ecd563750630f8de5e455b5",
+        "source": "3c7fd8d1a830a9bd36f6602d.png",
+        "edit": "0ecd563750630f8de5e455b5.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "f962ddcfea2df819159ac3a2": {
+      "sample_id": "test_smiling_remove_192999",
+      "direction": "Smiling/remove",
+      "method": "adaptive",
+      "refinement_condition": "no_refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/no_refinement/test_smiling_remove_192999.png",
+      "sha256": "93d6a9b7c86db8a882cab0d63709c1c5f9780f18365c17460cf946310c8f7493",
+      "public": {
+        "item_id": "f962ddcfea2df819159ac3a2",
+        "source": "3c7fd8d1a830a9bd36f6602d.png",
+        "edit": "f962ddcfea2df819159ac3a2.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    },
+    "2816abacbc32050329e899f6": {
+      "sample_id": "test_smiling_remove_192999",
+      "direction": "Smiling/remove",
+      "method": "adaptive",
+      "refinement_condition": "refinement",
+      "archive": "controller_test_images.zip",
+      "member": "outputs/transport/adaptive/test/refinement/test_smiling_remove_192999.png",
+      "sha256": "404cd07b202ac4246b46efd70e5c2ad76ebfa7910d2713e4b02e48de68f44a28",
+      "public": {
+        "item_id": "2816abacbc32050329e899f6",
+        "source": "3c7fd8d1a830a9bd36f6602d.png",
+        "edit": "2816abacbc32050329e899f6.png",
+        "prompt": "A portrait photo of a person with a neutral expression"
+      }
+    }
+  },
+  "sources": {
+    "test_eyeglasses_add_199649": {
+      "file": "199649.jpg",
+      "sha256": "a36acf5476d27f488004cdfceeff3cf3235fd60e2e3643c2346fd491f536ba94"
+    },
+    "test_eyeglasses_add_196716": {
+      "file": "196716.jpg",
+      "sha256": "4d5e8a2ca8cea02cdbcca92ed71ca9fb169082df6d77e0e834d4dc605e7e243e"
+    },
+    "test_eyeglasses_add_191373": {
+      "file": "191373.jpg",
+      "sha256": "86f2a62b3c1411206ae0b49736ebab4b57192cddfcb56100c42619fe7068f5e9"
+    },
+    "test_eyeglasses_remove_201082": {
+      "file": "201082.jpg",
+      "sha256": "de4955f4eb6bca88e1a686a5a23576139645d0abbaa843a743ce03c7b532fc28"
+    },
+    "test_eyeglasses_remove_201339": {
+      "file": "201339.jpg",
+      "sha256": "79db76e1af5ee6aa69ef1a1a64e45a18bb3d0df893a9a8a5a0dc9be305b84e96"
+    },
+    "test_eyeglasses_remove_201174": {
+      "file": "201174.jpg",
+      "sha256": "674e6261a67d277f7a1cc1694c3bba30a6111dfea5bd6e96c278edf16b75b953"
+    },
+    "test_hair_color_black_to_blond_198992": {
+      "file": "198992.jpg",
+      "sha256": "1053b996ed1946d34093c3fdb28fb2e665d9d3c226e2bdceeb0e876988cd048e"
+    },
+    "test_hair_color_black_to_blond_189527": {
+      "file": "189527.jpg",
+      "sha256": "6958878e3da301b3332057775845cad83cc0cc1ffd7b1ab651d1ecb14050980c"
+    },
+    "test_hair_color_black_to_blond_198160": {
+      "file": "198160.jpg",
+      "sha256": "9be81c54ce6dc84974ce00b09e76d502fcee38edf15ed5c19d934e115dbbc28d"
+    },
+    "test_hair_color_brown_to_blond_191372": {
+      "file": "191372.jpg",
+      "sha256": "069371f585e6387e25bd7ed8f5c1d9c62e789e6c81ec8dc9ad86ede37b4ff120"
+    },
+    "test_hair_color_brown_to_blond_185763": {
+      "file": "185763.jpg",
+      "sha256": "4db326dcec8390f4da74f210568fd12335dcf99fddb7d8813c76a007961964fd"
+    },
+    "test_hair_color_brown_to_blond_191662": {
+      "file": "191662.jpg",
+      "sha256": "c73a094ac4f8ffcb3d4a9ab7acec85087ea42ecba5daadfbee159cf340c43f46"
+    },
+    "test_mustache_add_201246": {
+      "file": "201246.jpg",
+      "sha256": "7d0c5e4a7150c2e91456762e6f5a156dc5165e7ece5d06eb5c865457966c0203"
+    },
+    "test_mustache_add_198278": {
+      "file": "198278.jpg",
+      "sha256": "eb20f107db9056b44c19b4f2c40dd10d60ec567b3117215209e23b40e770953d"
+    },
+    "test_mustache_add_191351": {
+      "file": "191351.jpg",
+      "sha256": "40b2a88a331ee676f4efad85827199f1fa6f68bea66688a6bfb36435aa479de9"
+    },
+    "test_mustache_remove_196782": {
+      "file": "196782.jpg",
+      "sha256": "b74c2452366256a9119cc0c36b40157661c017cb6880da1403dc3a02e0617840"
+    },
+    "test_mustache_remove_189042": {
+      "file": "189042.jpg",
+      "sha256": "f6a2269b63707e738f1ebf3217805c8a1ecfec6f910b320bd36ad652b2ef7713"
+    },
+    "test_mustache_remove_200547": {
+      "file": "200547.jpg",
+      "sha256": "5ac6b780d708e823e13c56538c95a6f6506830a0431779c936f11bf62f220a31"
+    },
+    "test_smiling_add_199657": {
+      "file": "199657.jpg",
+      "sha256": "cec0168dedec7a5652fa510b3ae2de86dce0fc5ef10a4cd0cfb5be555e3f4e07"
+    },
+    "test_smiling_add_183361": {
+      "file": "183361.jpg",
+      "sha256": "de3156a54ddb09be6a6fa27d9784e26e4cab56eb2ac5fbc0efa9f174bbe819b2"
+    },
+    "test_smiling_add_197750": {
+      "file": "197750.jpg",
+      "sha256": "6a504988bbec8e8db09b6cbdf1884aafe53ef937fa26ca3751981f88fa4a6f9c"
+    },
+    "test_smiling_remove_201451": {
+      "file": "201451.jpg",
+      "sha256": "76df21b03c253031f3716c4e974e90a7644dfab9d9c903be703e420bbb930476"
+    },
+    "test_smiling_remove_184461": {
+      "file": "184461.jpg",
+      "sha256": "7f57dc69341ac983fc1380cace6560e59aa9fb3fb8ef1b06891a5083821ffd02"
+    },
+    "test_smiling_remove_192999": {
+      "file": "192999.jpg",
+      "sha256": "7f37b4b867dfe5ada71e8ff1ee8c08401bb236c853885ae4dc956ec3cce3a3f1"
+    }
+  }
+}

@@ -3,5 +3,7 @@
 __pycache__/
 *.pyc
 configs/paths.local.json
-outputs/
 kaggle_output/
+outputs/chordedit_audit/adjudication_packet/images
+outputs/chordedit_audit/rating_packets/rater_1/images
+outputs/chordedit_audit/rating_packets/rater_2/images
