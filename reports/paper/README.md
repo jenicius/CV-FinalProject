@@ -11,7 +11,9 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 tectonic main.tex
 ```
 
-Tectonic can fetch missing TeX dependencies on the first run. For an authorized local build with the portrait comparison, regenerate the qualitative panel first. A checkout with no local panel builds the paper with the quantitative figures and a text description of the four qualitative observations.
+Tectonic can fetch missing TeX dependencies on the first run. A clean checkout builds the public-source paper with the quantitative figures and the text descriptions of the qualitative comparisons. To include the portraits in an authorized research environment, regenerate the image panels before building. Each qualitative figure is loaded individually when its PNG is present, and its text description remains available when the PNG is absent.
+
+For Overleaf, use `main.tex` as the main document and pdfLaTeX as the compiler. Include `main.tex`, `IEEEtran.cls`, `references.bib`, the complete `appendices/` directory (including `generated_tables.tex`), and the five vector PDFs under `figures/`. Include the five qualitative PNGs only in an authorized private project whose storage and sharing are compatible with the CelebA agreement. The plotting scripts and raw records are only needed to regenerate assets. A standard TeX installation supplies `IEEEtran.bst`.
 
 ## Regenerate the figures
 
@@ -30,14 +32,25 @@ To independently recompute the table figures and agreement statistics from the p
 python scripts/paper_results.py --ratings outputs/chordedit_audit/private/reconciled_ratings.json --output outputs/chordedit_audit/paper/results.json
 ```
 
-The `human` object of that result reproduces `human_audit_aggregates.json`. The same command recomputes the automatic and benchmark aggregates from the per-request records. Omit `--ratings` if only those two sets of records are available. Latency excludes loading, disk I/O, and scoring. The reported two-output request time sums the pipeline calls and includes one controller invocation for ATC. Memory is peak PyTorch-allocated memory, including resident models.
+The `human` object reproduces `human_audit_aggregates.json`, including counts of uncertain identity judgments and the confusion matrix. The same command recomputes the automatic and benchmark aggregates from the per-request records. Omit `--ratings` if only those two sets of records are available. Latency excludes loading, disk I/O, and scoring. The two-output request time sums the pipeline calls and includes one controller invocation for ATC. Memory is peak PyTorch-allocated memory, including resident models.
+
+Regenerate the appendix tables and optionally write machine-readable paired estimates and interval endpoints from the repository root.
+
+```sh
+python scripts/build_paper_appendix.py
+python scripts/build_paper_appendix.py --json outputs/chordedit_audit/paper/paired.json
+```
+
+The script joins the committed score records by source request and compares matched outcomes. It performs 20,000 direction-stratified bootstrap replicates with seed 20261208, resampling each request's paired difference as a unit. Identity comparisons use common valid face pairs. The script also reads the aggregate human and offline workload records. Run it with `--kaggle kaggle_output` to verify the offline counts, matching scored records, and summed generation-call timings against both recovered candidate grids. The archive-backed verification requires `controller_train_candidates.zip`, `controller_scores_and_ckpt.zip`, `tuning_validation.zip`, and `validation_scores/measurements.jsonl` beneath that path.
 
 ## Local qualitative comparison
 
-Use the aligned CelebA image ZIP or an authorized, extracted JPEG directory and the three recovered test-output archives listed in [the selection record](qualitative_selection.md). The default location for the test archives is `kaggle_output/`. Pass `--kaggle` to use another directory. No model rerun is required.
+Use the aligned CelebA image ZIP or an authorized, extracted JPEG directory and the three recovered test-output archives. The default location for those archives is `kaggle_output/`. Pass `--kaggle` to use another directory. The builder reads the archived images and generation records directly. [Selection and archive paths](qualitative_selection.md)
 
 ```sh
 python scripts/build_paper_qualitative.py --celeba "/path/to/img_align_celeba.zip" --ratings outputs/chordedit_audit/private/reconciled_ratings.json
 ```
 
-`--ratings` is optional for panel rendering. Supplying it includes the existing judgments in the local provenance ledger. The `figures/qualitative_examples.png` panel, `main.pdf`, and the local audit directory are Git-ignored. The [CelebA agreement](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) restricts further copying, publishing, and distribution. Keep the portrait-bearing panel and PDF in the authorized local research environment. The Git source and vector figures provide a build without portraits.
+`--ratings` is optional for panel rendering. Supplying it adds available judgments to the local provenance ledger. The builder produces `figures/qualitative_examples.png` for the main paper and four `figures/qualitative_gallery_*.png` figures for Appendix A. All five PNGs, `main.pdf`, and the local audit directory are Git-ignored. Keep these inputs, portrait-inclusive outputs, and the audit ledger in the authorized environment. [CelebA agreement](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html)
+
+The audit was designed with concealed labels, but the decoding map and completed exports were previously pushed together. The current tree omits those private files, while copies remain reachable in earlier history. Appendix D records the available chronology and treats the ratings as descriptive under potentially compromised blinding.

@@ -1,0 +1,32 @@
+\section{Efficiency and Reproducibility Details}
+\label{app:efficiency}
+
+\subsection{Offline workload}
+
+The training and validation grids each combine six transport actions with two refinement settings. Table~\ref{tab:offline-work} reports the actual output totals. The training grid provides 2,400 paired soft-target utilities. The single shared validation grid provides 480 utilities used for global and direction-specific tuning and controller checkpoint selection. Each grid is counted once. These are the candidate experiments, separate from the held-out evaluation and the latency benchmark.
+
+\begin{table}[!htbp]
+\caption{Offline generation and scoring workload}
+\label{tab:offline-work}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Grid & Req. & Gen. & Scored & Paired & Call hrs. \\
+\midrule
+\OfflineWorkRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Paired counts are request--action utilities after combining refinement states.
+Call hours sum per-output ChordEdit timers. These timings exclude image saving and scoring.}
+\end{table}
+
+The candidate-call totals come from the recovered generation journals. They include the output construction inside each ChordEdit call. Source reading, seed reset, file writing, scoring, and job setup are outside those timers. The evaluator scores the target attribute and attempts face detection and ArcFace scoring on each generated output. Eight training candidates and three validation candidates had unusable face pairs and received the face-failure utility. The MLP training stage then caches frozen CLIP features and fits the 400-request controller, using the shared validation utilities for model selection. We report this workload and the selected epoch because a standalone training or scoring wall time could not be established for the full offline pipeline. The online benchmark excludes these development costs.
+
+\subsection{Online measurement protocol}
+
+All three benchmarked policies use a Tesla T4, CUDA, Python 3.13.16, PyTorch 2.11.0+cu130, and FP32 weights. Seed 42 is used for generation. Each policy runs four warm-up requests with both refinement states before two repetitions of all 120 test requests. Each repetition uses the same seeded request order across policies. Policies run sequentially, and paired timing rows are repeated observations on the same source requests.
+
+The benchmark synchronizes CUDA before and after each timed segment. It times ChordEdit pipeline calls including PIL output construction, and excludes model loading, source I/O, PNG writes, and evaluation. For ATC, one synchronized segment measures CLIP preprocessing and encoding, and another measures the direction-feature assembly, MLP prediction, and argmax. The resulting overhead is charged once when producing both refinement variants. Per-call memory is the peak allocated PyTorch memory after resetting peak statistics immediately before measurement. A request peak is the maximum over its timed stages and includes resident models. It does not measure total physical GPU memory.

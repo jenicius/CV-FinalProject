@@ -7,6 +7,9 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{flafter}
+\usepackage{placeins}
+\usepackage{flushend}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Adaptive Transport Control for Facial Attribute Editing with ChordEdit},
@@ -18,6 +21,7 @@
 \graphicspath{{figures/}}
 \newif\ifportraits
 \IfFileExists{figures/qualitative_examples.png}{\portraitstrue}{\portraitsfalse}
+\input{appendices/generated_tables}
 
 \begin{document}
 
@@ -29,7 +33,7 @@ Ho Chi Minh City, Vietnam}}
 
 \begin{abstract}
 
-Facial attribute editing requires modifying a requested visual property while preserving the subject's identity and minimizing unintended changes. ChordEdit enables inversion-free editing through a low-energy transport field derived from a pretrained diffusion model, but its default transport parameters are fixed across images and editing tasks. We propose \textbf{Adaptive Transport Control (ATC)}, a learned image-conditioned policy that selects ChordEdit's transport strength and effective editing timestep from six configurations without fine-tuning the generator. ATC combines frozen SD-Turbo generation with a separately trained lightweight parameter-selection network. The controller is supervised offline by attribute-correctness and facial-identity measurements and compared against the original ChordEdit configuration and validation-selected fixed policies. Experiments cover 120 held-out CelebA requests spanning eight editing directions, with and without proximal refinement. Automatic evaluation is complemented by a blinded human audit of 144 outputs and a controlled GPU efficiency benchmark. Without refinement, adaptive control achieves 58/120 automatic attribute successes, compared with 56/120 for direction-specific tuning, but yields slightly lower mean ArcFace similarity (0.719 versus 0.727). With refinement, the corresponding success counts are 73/120 and 74/120. Human judgments do not establish a consistent adaptive advantage. Refinement substantially reduces severe visual artifacts but also decreases apparent identity retention. The controller adds approximately 11.4 ms per request and 0.328 GiB of allocated GPU memory on a Tesla T4. These results establish ATC as a practical method for per-image transport selection, while demonstrating that this implementation does not consistently outperform strong validation-tuned fixed baselines.
+Facial attribute editing requires modifying the target attribute while preserving identity and limiting unintended changes. ChordEdit performs inversion-free editing with transport parameters that are fixed by default. We propose \textbf{Adaptive Transport Control (ATC)}, a learned image-conditioned policy that selects transport strength and effective timestep from six configurations without fine-tuning the generator. The controller learns from offline attribute and identity scores. On 120 held-out CelebA requests, ATC achieves 58/120 automatic attribute successes without refinement, compared with 56/120 for direction-specific tuning, with mean ArcFace cosine 0.719 versus 0.727. With refinement, the success counts are 73/120 and 74/120. A descriptive human audit of 144 outputs used concealed labels but had potentially compromised blinding. Its recorded ratings show fewer severe artifacts and fewer retained-identity judgments after refinement. In a controlled Tesla T4 benchmark, ATC adds 11.4 ms per request and 0.328 GiB of peak allocated GPU memory. This online cost excludes offline generation, scoring, and controller fitting. The experiments establish the feasibility of learned per-image transport selection, with no consistent advantage over validation-tuned direction-specific tuning.
 
 \end{abstract}
 
@@ -49,7 +53,7 @@ An adaptive policy is not necessarily preferable to a fixed policy. If useful pa
 
 We develop and train ATC for four CelebA attribute families: hair color, smiling, eyeglasses, and mustache editing. The backbone and evaluation models remain frozen. Only our proposed parameter-selection network is trained.
 
-Our contributions are threefold. \textbf{First}, we propose ATC, a lightweight learned method for selecting transport strength and effective timestep from frozen visual features and edit-direction encodings, trained with offline edit-quality supervision without fine-tuning ChordEdit. \textbf{Second}, we systematically compare ATC against the original and validation-tuned fixed policies, including direction-specific tuning, under independent refinement conditions. \textbf{Third}, we assess the method using held-out automatic scores, a blinded human audit, and controlled GPU latency and memory measurements, documenting both its capabilities and its negative results.
+Our contributions are threefold. \textbf{First}, we propose ATC, a lightweight learned method for selecting transport strength and effective timestep from frozen visual features and edit-direction encodings, trained with offline edit-quality supervision without fine-tuning ChordEdit. \textbf{Second}, we systematically compare ATC against the original and validation-tuned fixed policies, including direction-specific tuning, under paired refinement conditions. \textbf{Third}, we assess the method using held-out automatic scores, a descriptive human audit, and controlled GPU latency and memory measurements.
 
 Our results do not demonstrate a consistent advantage for adaptive control. Instead, they reveal that direction-specific tuning is a competitive baseline, that proximal refinement induces a substantial quality--identity trade-off, and that the controller's computational overhead is small relative to the underlying editing pipeline.
 
@@ -73,7 +77,7 @@ ChordEdit~\cite{chordedit} constructs a low-energy latent transport field from p
 
 CLIP~\cite{clip} supplies transferable visual representations used in our controller and attribute evaluator. FaceNet~\cite{facenet} helped establish face-embedding similarity as a metric-learning approach to identity comparison. ArcFace~\cite{arcface} uses an additive angular-margin objective for discriminative facial identity embeddings. These representations enable scalable evaluation. Their agreement with perceptual judgments is an empirical question.
 
-This matters because the same class of automatic scores supplies ATC's offline supervision and held-out evaluation. Improvements could reflect genuine editing quality, evaluator preferences, or both. We therefore additionally use blinded human judgments and report agreement and disagreements between measurement sources.
+This matters because the same class of automatic scores supplies ATC's offline supervision and held-out evaluation. Improvements could reflect genuine editing quality, evaluator preferences, or both. We also examine human judgments and describe the reliability and integrity limitations of that audit.
 
 \section{Methodology}
 
@@ -283,6 +287,8 @@ The fixed direction-specific configurations are selected using their respective 
 
 The tuned policies, controller checkpoint, and automatic evaluator are frozen before held-out test evaluation.
 
+Appendix~\ref{app:controller} records the controller configuration, checkpoint selection, and action frequencies by direction.
+
 \subsection{Automatic Evaluation}
 
 Target-attribute correctness is measured using a frozen CLIP-based linear attribute classifier with validation-fixed thresholds. The primary reported statistic is the number of outputs classified as satisfying the requested target attribute.
@@ -291,15 +297,15 @@ Identity preservation is measured using ArcFace cosine similarity between source
 
 These quantities provide complementary information but should not be collapsed into a single notion of successful editing. In particular, high identity similarity can result from an output that barely changes the source and fails the requested edit.
 
-\subsection{Blinded Human Audit}
+\subsection{Human Audit}
 
 A fixed subset of 24 held-out requests, three per editing direction, was selected independently of the automatic scores.
 
-Two raters independently assessed 144 outputs from the original, direction-specific, and adaptive policies, each with refinement disabled and enabled. Method labels were concealed and presentation order randomized.
+Two raters completed separately randomized packets of the same 144 outputs from the original, direction-specific, and adaptive policies with both refinement states. The packets conceal policy and refinement labels. The retained records establish the packet design and separate exports, but cannot verify maintained blinding or independence.
 
 Each output was assessed for target-attribute correctness (yes or no), apparent identity (retained, changed, or uncertain), and visual artifacts (none, minor, or severe).
 
-A third teammate adjudicated disputed judgments while preserving the independent ratings. The 144 output items yielded 288 initial rating records, with disagreements on 59 image items involving 69 individual judgment fields.
+A third teammate adjudicated disagreements while preserving both initial rating sets. The 144 output items yielded 288 initial rating records, with disagreements on 59 items and 69 fields. The decoding map was pushed in the same commit as the completed exports. We treat the audit as potentially compromised because the chronology of submission and access cannot be verified (Appendix~\ref{app:human}).
 
 \subsection{Efficiency Benchmark}
 
@@ -310,6 +316,8 @@ For each of the original, direction-specific, and adaptive policies, the benchma
 CUDA synchronization was performed around measured execution. Source-image loading, output file writing, and offline evaluator execution were excluded from pipeline timings, while pipeline output construction was included.
 
 For the adaptive method, CLIP feature extraction and MLP prediction were measured separately. Memory was reported using peak PyTorch-allocated GPU memory, including resident model parameters.
+
+The benchmark measures warmed online execution. Appendix~\ref{app:efficiency} specifies its timing boundaries and accounts separately for offline work.
 
 \section{Results}
 
@@ -348,7 +356,7 @@ With refinement enabled, original and direction-specific policies achieve 74 suc
 
 These aggregate results do not establish that adaptive selection improves the attribute--identity trade-off. Differences of one or two successes among 120 requests are especially limited evidence, and the ArcFace measurements remain perceptual proxies.
 
-In the matched comparison with direction-specific tuning, ATC gains three and loses one attribute success with refinement off. With refinement on, it gains two and loses three. The mean paired ArcFace differences (ATC minus direction-specific) are $-0.0080$ across 120 valid pairs with refinement off and $+0.0029$ across 119 common valid pairs with refinement on.
+In the matched comparison with direction-specific tuning, ATC gains three and loses one attribute success with refinement off ($+1.67$ percentage points) and gains two and loses three with refinement on ($-0.83$ points). The mean paired ArcFace differences (ATC minus direction-specific) are $-0.0080$ across 120 common valid pairs without refinement and $+0.0029$ across 119 with refinement. The descriptive 95\% bootstrap intervals for each of these contrasts include zero. Appendix~\ref{app:quantitative} gives the interval endpoints and the within-policy refinement contrasts.
 
 Fig.~\ref{fig:automatic} shows the corresponding trade-offs for all four policies.
 
@@ -361,7 +369,7 @@ Fig.~\ref{fig:automatic} shows the corresponding trade-offs for all four policie
 
 \subsection{Dependence on Editing Direction}
 
-Results vary substantially across the eight editing directions.
+Results vary substantially across the eight editing directions (Appendix~\ref{app:quantitative}).
 
 Eyeglasses addition is comparatively successful: all four methods achieve at least 13/15 successes without refinement and 14/15 with refinement. In contrast, eyeglasses removal records zero automatic successes out of 15 for every method and both refinement conditions.
 
@@ -388,7 +396,7 @@ The original default $(1.0,0.75)$ is selected for 69/120 requests (57.5\%), and 
 
 Within several editing directions, the controller produces different parameter choices for different images, demonstrating input-dependent decisions. However, the predominance of two configurations and the similarity between adaptive and direction-specific results indicate that this conditional flexibility does not reliably translate into measurable editing gains.
 
-\subsection{Blinded Human Evaluation}
+\subsection{Descriptive Human Evaluation}
 
 Table~\ref{tab:human} presents the adjudicated human evaluations.
 
@@ -415,7 +423,7 @@ ATC                & Off & 12 & 17 & 16 & 3 \\
 
 \emph{Joint satisfactory denotes attribute correctness, retained apparent identity, and no severe artifacts simultaneously.}
 
-The human audit provides a different perspective from the automatic measurements.
+The observed ratings complement the automatic measurements. They come from an audit with potentially compromised blinding and are interpreted descriptively.
 
 First, refinement consistently reduces severe artifacts. For original ChordEdit, severe-artifact judgments fall from 20/24 without refinement to 3/24 with refinement. Direction-specific tuning decreases from 13/24 to 2/24, and adaptive control from 16/24 to 2/24.
 
@@ -446,7 +454,7 @@ These disagreements were concentrated in hair-color and smiling edits. Many invo
 
 ArcFace cosine also tracked apparent human identity retention at an aggregate level: human-retained outputs had higher mean similarity than uncertain or changed outputs. Nevertheless, refinement condition affects both ArcFace scores and the distribution of human identity judgments. This prevents a pooled association from establishing a refinement-independent calibration of identity quality.
 
-The audit therefore supports using automatic measurements for scalable comparison while cautioning against treating them as definitive ground truth.
+The recorded agreements describe this audit round. Appendix~\ref{app:human} gives the confusion matrix and details the integrity and dependence limitations.
 
 \subsection{Computational Efficiency}
 
@@ -491,6 +499,8 @@ Peak allocated GPU memory increases from 5.787 GiB for fixed policies to 6.115 G
 
 The measured overhead (Fig.~\ref{fig:efficiency}) suggests that adaptive parameter selection is computationally feasible on the tested GPU. Whether this extra cost is worthwhile depends on an improvement in editing quality, which the present experiments do not consistently demonstrate.
 
+Offline development includes ChordEdit generation and scoring of 4,800 training candidates and 960 shared validation candidates. The validation grid is reused for the fixed policies and for controller model selection. Fitting the MLP and caching frozen features are additional offline stages with no verified standalone wall time in the recovered records. The low prediction overhead measures deployment cost and does not characterize training cost (Appendix~\ref{app:efficiency}).
+
 \subsection{Qualitative Comparison}
 \ifportraits
 Fig.~\ref{fig:qualitative} illustrates the refinement trade-off, the retained eyeglasses failure, and a stronger and a weaker target edit under ATC. The mustache-addition improvement over direction-specific tuning occurs when ATC selects the original default. For smile addition, the direction-specific output shows a larger expression change, but both outputs meet the human criterion for a smile. These examples illustrate individual outcomes under matched conditions.
@@ -503,6 +513,8 @@ Fig.~\ref{fig:qualitative} illustrates the refinement trade-off, the retained ey
 \else
 In local comparison panels, refinement reduced visible artifacts around the mouth and chin while changing facial appearance. In an eyeglasses-removal request, ATC and direction-specific tuning left the black frames in place in byte-identical outputs with ArcFace cosine 0.964. ATC produced a stronger mustache than direction-specific tuning in one addition request where ATC reproduced the original default. Direction-specific tuning produced a stronger smile in another request, for which the classifier accepted only the direction-specific edit and human adjudication accepted both. The matched portraits are available in the authorized local build.
 \fi
+
+Appendix~\ref{app:qualitative} extends the matched comparisons to all eight editing directions.
 
 \section{Discussion}
 
@@ -522,7 +534,7 @@ ATC provides a feasible, lightweight learned policy for transport-parameter sele
 
 Across all policies, proximal refinement generally increases automatic attribute success while reducing ArcFace similarity. In the human audit, refinement strongly reduces severe visual artifacts but also reduces the number of outputs judged to retain apparent identity.
 
-This reveals an important distinction between three desirable outcomes: satisfying the requested attribute, retaining the subject's identity, and producing an artifact-free image. These outcomes do not necessarily move together.
+When paired by request, refinement raises automatic success by 12.5--15.0 percentage points across policies, while mean paired ArcFace cosine falls by 0.339--0.388 on common valid face pairs (Appendix~\ref{app:quantitative}). The descriptive audit shows that satisfying the requested attribute, retaining apparent identity, and avoiding severe artifacts need not move together.
 
 In particular, an output can be visually cleaner after refinement yet differ more from the source person's appearance. Conversely, an unrefined output can preserve the source face more closely while containing severe artifacts or failing the requested edit.
 
@@ -530,7 +542,7 @@ For face-editing applications, a single classifier score or identity similarity 
 
 \subsection{Limits of Transport Parameter Selection}
 
-The failure to remove eyeglasses across all evaluated policies is a concrete example of a limitation shared by the selected transport actions.
+The failure to remove eyeglasses across all evaluated policies is a concrete example of a limitation shared by the selected transport actions. Appendix~\ref{app:qualitative} shows similar failures for thin frames and dark lenses.
 
 For such requests, reducing transport strength may improve ArcFace similarity without producing the desired modification. An automatic utility containing both attribute correctness and identity similarity can still rank such outputs. A selection policy can only produce an effective edit when at least one available action succeeds. We evaluated the outputs selected by each policy on the test requests, so other actions in the grid remain untested for some of those requests.
 
@@ -550,30 +562,35 @@ Several limitations affect interpretation.
 
 \textbf{Repeated outputs.} ATC and direction-specific tuning produce byte-identical PNGs on 81 of 120 requests in each refinement condition. Across the audit, some visually identical images also received differing identity or artifact judgments, providing further evidence of measurement noise.
 
-\textbf{Audit blinding.} The completed round's decoding map appears in the repository history alongside its rating records. The timeline of any rater access to the map before submission is unknown.
+\textbf{Audit integrity.} The decoding map and completed exports were pushed together. The captured exports existed by the first recorded push, but the available records cannot establish rater access or submission times. The ratings remain descriptive evidence from a potentially compromised audit.
+
+\textbf{Image-conditioning ablation.} ATC produces nonconstant decisions within some directions. A learned direction-only controller was not evaluated, so the experiment does not isolate the causal contribution of CLIP image features relative to direction encoding.
 
 \textbf{Design changes from the proposal.} The implemented fixed policy is selected per editing direction rather than per attribute family. The controller uses CLIP image features and direction one-hot encoding without an explicit source--target text-embedding difference. The timestep grid uses $\{0.65,0.75\}$ rather than the initial illustrative $\{0.70,0.75\}$. These choices were frozen before final test evaluation and are documented to distinguish the executed experiment from the proposed design.
 
 \textbf{Efficiency measurement.} GPU timings describe warmed inference in one software and hardware configuration. Peak allocated PyTorch memory is not equivalent to total physical VRAM usage. Benchmark runs were sequential, and loading time, storage I/O, and evaluator execution were excluded.
 
-Finally, facial image manipulation raises concerns about consent, privacy, representation, and misuse. Prior work documented demographic performance disparities in commercial facial-analysis systems~\cite{gendershades}, motivating caution about subgroup reliability. We did not measure subgroup bias in our ArcFace evaluator or assess suitability for identity-sensitive applications. The public release contains permissible code, configurations, aggregate results, and quantitative visualizations. The qualitative images and audit records remain local under the applicable access terms.
+Finally, facial image manipulation raises concerns about consent, privacy, representation, and misuse. Prior work documented demographic performance disparities in commercial facial-analysis systems~\cite{gendershades}, motivating caution about subgroup reliability. We did not measure subgroup bias in our ArcFace evaluator or assess suitability for identity-sensitive applications. The current source tree uses shareable code, aggregate data, and quantitative figures. Portrait panels are generated locally. Sensitive audit materials remain reachable in earlier Git history despite removal from the current tree.
 
 \section{Conclusion}
 
 We introduced \textbf{Adaptive Transport Control (ATC)}, a learned image-conditioned method for selecting ChordEdit transport parameters without fine-tuning the pretrained generator. The controller learned nonconstant parameter choices and imposed only a small latency overhead, but it did not consistently outperform a simpler validation-tuned direction-specific policy.
 
-The most pronounced experimental effect came from proximal refinement, which improved target-attribute success and reduced severe visual artifacts while lowering automatic and human-assessed identity preservation. Difficult cases such as eyeglasses removal further demonstrated that preserving the source image and successfully performing the requested edit are distinct objectives.
+The most pronounced experimental effect came from proximal refinement, which improved automatic target-attribute success while lowering ArcFace similarity. The descriptive human audit recorded fewer severe artifacts and fewer retained-identity judgments after refinement. Difficult cases such as eyeglasses removal further demonstrated that preserving the source image and successfully performing the requested edit are distinct objectives.
 
 Our proposed adaptive transport-selection method is computationally practical and makes image-dependent decisions, but the tested controller does not establish a better editing--preservation trade-off than well-tuned fixed alternatives. Future work should determine when image-level adaptation provides information beyond editing direction, improve the reliability of candidate-quality supervision, and investigate whether richer transport actions can overcome failures shared by all current configurations.
+
+\appendices
+\input{appendices/qualitative}
+\input{appendices/quantitative}
+\input{appendices/controller_details}
+\input{appendices/human_evaluation}
+\input{appendices/efficiency}
+\FloatBarrier
 
 \begingroup
 \raggedright
 \interlinepenalty=10000
-\ifportraits
-  \IEEEtriggeratref{21}
-\else
-  \IEEEtriggeratref{10}
-\fi
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \endgroup

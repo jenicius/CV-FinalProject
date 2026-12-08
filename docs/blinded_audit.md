@@ -4,6 +4,12 @@ The audit follows Section 6.2 of *Learning Adaptive Transport Control for ChordE
 
 The recovered fixed policy selects a pair per **edit direction**. The proposal's Section 5.2 describes a pair per **edit family**. Identify the implementation as direction-specific when reporting the audit. The packet uses the archived held-out outputs of that policy.
 
+The final paper includes the completed audit under a potentially compromised blinding qualification, the controlled Section 6.3 benchmark, and the paired analysis. The recovery-time dependencies below describe what remained at packet preparation. [Paper and build instructions](../reports/paper/README.md)
+
+## Recorded exposure chronology
+
+On 8 December 2026 (UTC+07:00), the first commit containing the decoding map and the completed exports was recorded at 15:32:54. The local remote-tracking reflog records that push at 15:33:06 and a later push removing the tracked copies from the current tree at 15:49:45. The copies remain reachable in historical commits. The local export-file timestamps precede the first recorded push. The CSV exports contain neither a submission timestamp nor an access log, so the recorded push follows the existence of the captured exports without establishing the times of rating or rater access. Separately ordered packets and exports document the intended procedure. The final analysis treats maintenance of blinding and independence as unverified.
+
 ## Recovery verification
 
 The local inventory covers 34 files totaling 2.41 GB. All seven ZIPs passed CRC verification. The verifier decoded all 960 held-out PNGs at 512 × 512 and all 120 aligned source JPEGs. It checked the official partition, unique request/condition keys, expected filenames, recorded seed and settings, and consistent generation results and measurements. For the grids, it checked exact image member coverage and CRCs. The baseline and global replay matched byte for byte for all 240 test outputs.

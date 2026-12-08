@@ -1,0 +1,30 @@
+\section{Controller and Training Details}
+\label{app:controller}
+
+The frozen image encoder is the vision branch of \texttt{openai/clip-vit-base-patch32}. It processes an RGB portrait into a projected, $\ell_2$-normalized vector of dimension 512. An eight-dimensional one-hot direction vector gives a 520-dimensional controller input. The MLP has two hidden layers of width 128, each followed by a rectified linear unit and dropout with probability 0.1. The final layer emits six logits. Dropout is disabled during validation and at inference.
+
+The six outputs follow the action order in Table~\ref{tab:actions-direction}. For each action we generate both refinement states and score each output with the shared frozen evaluator. The utility in~\eqref{eq:utility} rewards target-attribute success, adds 0.25 times the clipped signed classifier margin, and adds 0.5 times the clipped ArcFace cosine. The failure utilities are $-1$ for missing usable face detections and $-2$ for failed generation. Mean paired utilities in~\eqref{eq:paired} yield soft action targets with temperature 0.25 through~\eqref{eq:soft}. The MLP minimizes mean KL divergence as in~\eqref{eq:loss}.
+
+There are 400 training requests and 80 validation requests, balanced at 50 and 10 requests per direction. One frozen feature vector is cached per request. AdamW uses a learning rate of $10^{-3}$, weight decay of $10^{-4}$, batch size 64, and seed 42. The limit is 100 epochs with early stopping after 10 epochs without improvement in validation KL. The saved checkpoint (\texttt{controller.pt}) was selected at epoch 12 with validation KL 0.231018. The checkpoint and training code establish model selection and the stopping rule. A full epoch trace and fitting wall time were unavailable in the recovered records.
+
+At inference, ATC takes the argmax once per request and uses that pair for both refinement states. The direction-specific policy instead uses the single action with maximum mean validation utility for that direction. Table~\ref{tab:actions-direction} shows that some directions use a single ATC action, while others show several choices for the same direction. The design does not isolate the contribution of CLIP features from direction encoding through a learned direction-only control.
+
+\begin{table}[!htbp]
+\caption{Fixed action and ATC selections by direction (15 requests per row)}
+\label{tab:actions-direction}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lr*{6}{r}@{}}
+\toprule
+& & \multicolumn{6}{c}{ATC count by action index} \\
+\cmidrule(lr){3-8}
+Direction & Fixed & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+\ActionRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Indices 1--6 represent $(0.50,0.65)$, $(0.50,0.75)$, $(0.70,0.65)$,
+$(0.70,0.75)$, $(1.00,0.65)$, and $(1.00,0.75)$ in order. Fixed gives the direction-specific index.}
+\end{table}

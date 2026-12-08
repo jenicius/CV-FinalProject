@@ -40,6 +40,14 @@ def load_scores():
     return requests, scores
 
 
+def score_totals(rows):
+    faces = [r["arcface_cosine_sim"] for r in rows if r["arcface_cosine_sim"] is not None]
+    return {
+        "n": len(rows), "success": sum(r["attribute_success"] for r in rows),
+        "arcface": mean(faces) if faces else None, "valid": len(faces),
+    }
+
+
 def automatic_results(requests, scores):
     # The recovery verifier independently checked all original/global output bytes.
     recovery = read_json(REPO_ROOT / "docs/chordedit_recovery_checksums.json")
@@ -56,11 +64,7 @@ def automatic_results(requests, scores):
         result[name] = {}
         for condition in CONDITIONS:
             rows = [scores[method][sid, condition] for sid in requests]
-            faces = [r["arcface_cosine_sim"] for r in rows if r["arcface_cosine_sim"] is not None]
-            result[name][condition] = {
-                "n": len(rows), "success": sum(r["attribute_success"] for r in rows),
-                "arcface": mean(faces), "valid": len(faces),
-            }
+            result[name][condition] = score_totals(rows)
     counts = Counter()
     for sid in requests:
         action = tuple(scores["adaptive"][sid, OFF][key] for key in ("lambda", "tau"))
@@ -113,6 +117,7 @@ def human_results(path, scores):
                 "n": len(final),
                 "correct": sum(r["attribute_correctness"] == "yes" for r in final),
                 "retained": sum(r["apparent_identity"] == "retained" for r in final),
+                "uncertain": sum(r["apparent_identity"] == "uncertain" for r in final),
                 "severe": sum(r["artifacts"] == "severe" for r in final),
                 "joint": sum(r["attribute_correctness"] == "yes" and r["apparent_identity"] == "retained"
                              and r["artifacts"] != "severe" for r in final),
@@ -127,6 +132,8 @@ def human_results(path, scores):
         "inter_rater": {f: kappa([(r["rater_1"][f], r["rater_2"][f]) for r in rows]) for f in fields},
         "human_automatic": {**kappa(human_automatic),
                             "agree": sum(h == a for h, a in human_automatic),
+                            "both_correct": human_automatic.count((True, True)),
+                            "both_incorrect": human_automatic.count((False, False)),
                             "human_only": human_automatic.count((True, False)),
                             "automatic_only": human_automatic.count((False, True))},
     }

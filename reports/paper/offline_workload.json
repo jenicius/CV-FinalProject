@@ -1,0 +1,18 @@
+{
+  "training": {
+    "requests": 400,
+    "generated": 4800,
+    "scored": 4800,
+    "paired_actions": 2400,
+    "pipeline_seconds": 12908.959374430979,
+    "face_detection_failures": 8
+  },
+  "validation": {
+    "requests": 80,
+    "generated": 960,
+    "scored": 960,
+    "paired_actions": 480,
+    "pipeline_seconds": 2624.503370961003,
+    "face_detection_failures": 3
+  }
+}

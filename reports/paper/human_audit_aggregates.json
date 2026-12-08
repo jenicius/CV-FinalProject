@@ -5,6 +5,7 @@
         "n": 24,
         "correct": 12,
         "retained": 16,
+        "uncertain": 8,
         "severe": 20,
         "joint": 2
       },
@@ -12,6 +13,7 @@
         "n": 24,
         "correct": 18,
         "retained": 10,
+        "uncertain": 5,
         "severe": 3,
         "joint": 6
       }
@@ -21,6 +23,7 @@
         "n": 24,
         "correct": 12,
         "retained": 17,
+        "uncertain": 7,
         "severe": 13,
         "joint": 6
       },
@@ -28,6 +31,7 @@
         "n": 24,
         "correct": 17,
         "retained": 11,
+        "uncertain": 5,
         "severe": 2,
         "joint": 5
       }
@@ -37,6 +41,7 @@
         "n": 24,
         "correct": 12,
         "retained": 17,
+        "uncertain": 7,
         "severe": 16,
         "joint": 3
       },
@@ -44,6 +49,7 @@
         "n": 24,
         "correct": 18,
         "retained": 11,
+        "uncertain": 5,
         "severe": 2,
         "joint": 6
       }
@@ -71,6 +77,8 @@
     "agreement": 0.881944,
     "kappa": 0.763889,
     "agree": 127,
+    "both_correct": 72,
+    "both_incorrect": 55,
     "human_only": 17,
     "automatic_only": 0
   }

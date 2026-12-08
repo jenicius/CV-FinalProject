@@ -1,0 +1,56 @@
+\section{Human Audit Protocol and Reliability}
+\label{app:human}
+
+Before inspecting automatic scores or outputs for the audit, the script sorted the 15 manifest request IDs within each direction using SHA-256 of the ASCII string consisting of seed 42, a colon, and the request ID. It selected the first three per direction, giving 24 requests. Each was represented by both refinement states for Original, Direction-specific, and ATC, yielding 144 source--edit items per rater. Global was excluded from this round because it reproduces Original's outputs.
+
+The offline form displayed the source portrait, edited portrait, and requested target prompt. Each of the two initial raters received a separately randomized packet with opaque identifiers and no policy or refinement labels. The instructions asked for yes or no on target correctness, retained/changed/uncertain on whether the edit appeared to show the same person, and none/minor/severe for artifacts. Minor artifacts were noticeable on inspection. Severe artifacts were distracting or substantially distorted the image. Uncertain identity judgments remained a separate category and did not count as retained or satisfy the joint criterion.
+
+There are 288 original item-level rating records for 144 items. For 59 disputed items, a third teammate received only the disputed fields in a separate packet and supplied 69 field decisions. The adjudicated outcomes use the common initial response when the two agree and the third judgment for disputed fields. Table~\ref{tab:audit-agreement} uses the two original rating sets before adjudication. Table~\ref{tab:audit-confusion} compares the adjudicated correctness outcomes with the automatic classifier. Table~\ref{tab:audit-uncertain} preserves the uncertainty category in the final identity judgments.
+
+\begin{table}[!htbp]
+\caption{Agreement of the two initial rating sets on 144 items}
+\label{tab:audit-agreement}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Criterion & Agreement & Cohen's $\kappa$ \\
+\midrule
+\AuditAgreementRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Adjudicated human vs. automatic attribute decisions}
+\label{tab:audit-confusion}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Adjudicated human & Classifier correct & Classifier incorrect \\
+\midrule
+\AuditConfusionRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\caption{Adjudicated uncertain identity counts out of 24}
+\label{tab:audit-uncertain}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Refinement off & Refinement on \\
+\midrule
+\AuditUncertainRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Blinding integrity}
+
+The first tracked snapshot containing the decode map and completed rating exports was recorded on 8 December 2026 at 15:32:54 (UTC+07:00). The remote-tracking reflog records an update by push at 15:33:06. The tracked copies were removed from the current tree by a later push the same day. Historical copies remain reachable. The checked-in exports were already populated in the first recorded exposure commit. The local file times predate that push but are filesystem metadata, and the form exports no submission or access timestamps. Thus the recorded push followed the existence of the captured exports, but the records do not establish when judgments were made or submitted, whether the map was available through another route, or whether anyone accessed it. Separate packets and exports document the intended independent procedure. Maintained blinding and independence cannot be verified.
+
+We treat the results as descriptive judgments from a potentially compromised audit. Each source appears in both refinement states, and different policies sometimes produce identical images. The 144 items come from 24 requests. The limited request count, repeated edits, and uncertainty around blinding limit the strength of the human evidence.

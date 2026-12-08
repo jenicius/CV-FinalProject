@@ -1,0 +1,50 @@
+\section{Extended Qualitative Evaluation}
+\label{app:qualitative}
+
+The gallery adds 16 distinct held-out requests to the four main-text examples, with two additional requests per edit direction. We screened the source and the six Original, Direction-specific, and ATC variants for each candidate, using both refinement conditions. Archived generation records match source, target prompt, seed, and requested direction. We checked automatic measurements, available audit judgments, and byte equality before selecting the cases. Each panel shows either a policy comparison at fixed refinement or both refinement states under one policy. The selected cases illustrate observed behaviors and failure modes. The direction-level frequencies are in Appendix~\ref{app:quantitative}.
+
+\newif\ifgallery
+\newcommand{\GalleryGroup}[3]{%
+  \IfFileExists{figures/qualitative_gallery_#1.png}{%
+    \global\gallerytrue
+    \begin{figure*}[p]
+      \centering
+      \includegraphics[width=0.91\textwidth]{qualitative_gallery_#1}
+      \caption{#2. #3}
+      \label{fig:gallery-#1}
+    \end{figure*}%
+  }{%
+    \subsection{#2}
+    #3\par
+  }%
+}
+
+\GalleryGroup{hair}{Hair color}{
+(a) On a black-to-blond request, the refined edit has lighter streaks and smoother contours around the eyes. The face also changes and ArcFace cosine falls from 0.680 to 0.338.
+(b) In another black-to-blond request, warm highlights leave much of the hair dark. The audit accepts the color edit and the classifier rejects it in both conditions.
+(c) On a brown-to-blond request, both ATC outputs visibly lighten the hair. The bright edges around the mouth and eyes are reduced with refinement, which also changes the face.
+(d) For another brown-to-blond request, the refined hair still appears mostly brown. The audit accepts the refined edit while the classifier rejects it, illustrating a borderline color judgment.
+}
+
+\GalleryGroup{smile}{Smiles}{
+(a) Both Original edits add a visible smile. Refinement reduces irregular bright contours around the eyes and teeth.
+(b) All three unrefined edits add a smile with visible distortions. The Direction-specific and ATC PNGs are byte-identical.
+(c) Both outputs pass the classifier for smile removal. The off output has a distorted mouth, whereas the refined output shows a visibly more neutral expression.
+(d) Refinement weakens the grin in a different smile-removal request. The audit accepts the refined edit while the classifier rejects it. A residual smile remains plausible on visual inspection.
+}
+
+\GalleryGroup{eyeglasses}{Eyeglasses}{
+(a) In an addition request, refinement yields a visible eyeglass frame around a previously distorted eye region and changes facial appearance.
+(b) For another addition request, all three refined edits add visible frames and the Direction-specific and ATC PNGs are byte-identical.
+(c) On removal, the thin frames persist across methods. The two tuned outputs are byte-identical and suppress the strongest contour artifacts visible in the Original output.
+(d) Neither Direction-specific output removes the dark lenses. Refinement smooths the face and lowers ArcFace cosine even though the attribute stays unchanged.
+}
+
+\GalleryGroup{mustache}{Mustaches}{
+(a) For a refined addition, ATC adds a dark mustache while Direction-specific tuning leaves the upper lip largely unchanged. ATC reproduces the original default in this case.
+(b) In another refined addition, Direction-specific tuning produces a more visible mustache than ATC and also introduces a beard beyond the target request.
+(c) For unrefined removal, ATC weakens the bright distortion over the upper lip and passes the classifier. Visible facial hair remains, so the image gives limited evidence of complete removal.
+(d) All three unrefined edits retain upper-lip hair. ATC remains close to the source under ArcFace similarity without accomplishing the requested edit.
+}
+
+\ifgallery\clearpage\fi

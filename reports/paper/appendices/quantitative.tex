@@ -1,0 +1,60 @@
+\section{Detailed Quantitative Results}
+\label{app:quantitative}
+
+Tables~\ref{tab:direction-off} and~\ref{tab:direction-on} give the direction-level outcomes for both refinement conditions. Each direction contains 15 requests. Original and Global share a column because they replay the same output bytes. The last column compares ATC and Direction-specific tuning on the same 15 requests. A gain is an automatic attribute success unique to ATC, and a loss is a success unique to Direction-specific tuning.
+
+\newcommand{\DirectionTable}[3]{%
+\begin{table}[!htbp]
+\caption{Direction-level held-out outcomes with refinement #1}
+\label{tab:direction-#1}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Direction & Orig./Glob. & Dir. & ATC & G/L \\
+\midrule
+#2
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{\columnwidth}{\footnotesize Cells show classifier successes out of 15 / mean ArcFace cosine ($n$ usable pairs).
+G/L gives ATC gains/losses vs. Direction-specific (Dir.). #3}
+\end{table}%
+}
+
+\DirectionTable{off}{\DirectionOffRows}{Every generated output has a usable ArcFace pair in this condition.}
+\DirectionTable{on}{\DirectionOnRows}{One mustache-addition request lacks a usable ArcFace pair for Original, Global, and ATC. Direction-specific has all 15 usable pairs.}
+
+Automatic attribute failure and missing ArcFace data are separate fields. All held-out generation calls returned images. The only unusable test face pairs occurred for the same refined mustache-addition request under Original, its Global replay, and ATC. The classifier also rejected that output. A missing ArcFace cosine excludes that pair from the identity mean while the recorded attribute decision remains in the success count.
+
+Eyeglasses removal has no classifier successes under any evaluated policy, even though the unrefined tuned outputs reach mean cosine 0.930. Off-refinement mustache removal accounts for two of the net two ATC gains across the entire test set. Gains and losses elsewhere partly cancel. Several directions have identical method outputs or identical classifier decisions despite different-looking edits. Appendix~\ref{app:qualitative} shows examples of these cases.
+
+\subsection{Paired differences and variability}
+
+We computed within-request differences between ATC and Direction-specific tuning separately with refinement off and on. We also compared refinement on versus off for each policy within the same request. Every attribute comparison uses 120 requests. Identity comparisons use requests with a usable ArcFace cosine in both outputs. Each of the 20,000 bootstrap replicates samples with replacement within each edit direction, keeping the observed stratum sizes for each metric. The pseudorandom seed is 20261208. Each draw resamples a request and its two matched outcomes together. The intervals in Table~\ref{tab:paired-bootstrap} are the empirical 2.5th and 97.5th percentiles, computed by linear interpolation.
+
+\begin{table*}[!t]
+\caption{Request-level paired differences and descriptive 95\% bootstrap intervals}
+\label{tab:paired-bootstrap}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrlrl@{}}
+\toprule
+Comparison & $n$ & Gains / losses & Success change (pp) [bounds] & $n$ & ArcFace change [bounds] \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{ATC minus Direction-specific, at fixed refinement}} \\
+\PolicyPairedRows
+\addlinespace[4pt]
+\multicolumn{6}{@{}l}{\textit{Refinement on minus off, at fixed policy}} \\
+\RefinementPairedRows
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.93\textwidth}{Counts are paired success changes. A gain moves from failure to success in the indicated contrast.
+Attribute changes are in percentage points (pp). Identity changes are cosine differences on common valid pairs.
+Original also represents Global because their outputs coincide.}
+\end{table*}
+
+These intervals describe variability under resampling of the recorded request set, conditional on its directions, deterministic selection, and generation seed. A byte-identical pair contributes one observed zero, and each refinement comparison uses one paired difference per source request. Repeated outputs and repeated timing runs add no new source requests. The design does not provide population coverage or a test of statistical significance. With 15 requests per direction and many ties, per-direction intervals can collapse to a single value, so we report the underlying directional counts. We likewise retain descriptive counts for the small human audit given its repeated outputs and the uncertainty around blinding.
