@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 configs/paths.local.json
 outputs/
+kaggle_output/

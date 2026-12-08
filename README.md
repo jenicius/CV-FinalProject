@@ -174,6 +174,8 @@ If you want to force a fresh run and overwrite existing outputs, pass `--overwri
 
 The [integrated transport workflow](docs/transport_experiments.md) covers the validation sweep, shared offline evaluation, fixed selections, adaptive controller training, and paired inference.
 
+The [recovery and blinded audit workflow](docs/blinded_audit.md) verifies the archived Kaggle runs and builds local rating packets for the revised proposal.
+
 # Citation
 If you find our work helpful, please **star 🌟** this repo and **cite 📑** our paper. Thanks for your support!
 ```
