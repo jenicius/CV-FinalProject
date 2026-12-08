@@ -30,3 +30,8 @@ rater_[0-9]*.csv
 /reports/paper/main.out
 /reports/paper/main.synctex.gz
 /reports/paper/figures/qualitative_*.png
+
+# Local slide builds, especially portrait-inclusive decks and previews.
+/presentation/.build/
+/presentation/slides-local.pptx
+/presentation/renders/
