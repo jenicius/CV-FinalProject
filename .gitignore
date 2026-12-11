@@ -38,3 +38,6 @@ rater_[0-9]*.csv
 /presentation/slides-local.pptx
 /presentation/preview.pdf
 /presentation/renders/
+
+# Private course submission, including student IDs and restricted portraits.
+/submission/
